@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"from PIL import Image; print\\('PIL available'\\)\")",
+      "Bash(python -c \"from PIL import Image; print\\('PIL available'\\)\")",
+      "Bash(python3 *)",
+      "WebSearch",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080/rendering/three-scene.js)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080/rendering/materials.js)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080/rendering/utils.js)",
+      "Bash(curl -s -I \"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js\")",
+      "Bash(file \"Screenshot 2026-06-25 170642.png\" \"Screenshot 2026-06-25 120351.png\")",
+      "Bash(identify \"Screenshot 2026-06-25 170642.png\")",
+      "Bash(python3 -c \"from PIL import Image; img=Image.open\\('Screenshot 2026-06-25 170642.png'\\); print\\(f'{img.size} {img.mode}'\\)\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/SSAOShader.js\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/SSAOPass.js\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/OutputPass.js\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/CopyShader.js\")",
+      "Bash(npx skills *)",
+      "Bash(npx *)"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+rendering/
+skills-lock.json
+*.backup.*
+node_modules/
+.DS_Store
