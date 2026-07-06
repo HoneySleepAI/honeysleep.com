@@ -266,6 +266,77 @@ h1 {
 }
 
 /* ═══════════════════════════════════════════════════════
+   SPECS STRIP — Full-width data band
+   ═══════════════════════════════════════════════════════ */
+
+.specs-strip {
+  margin: 80px 0 40px;
+  padding: 0 5vw;
+  position: relative;
+  z-index: 1;
+}
+
+.specs-strip__inner {
+  max-width: 80vw;
+  margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  gap: 0;
+  padding: 48px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 3px,
+      rgba(255,255,255,0.008) 3px,
+      rgba(255,255,255,0.008) 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.004) 2px,
+      rgba(255,255,255,0.004) 3px
+    );
+}
+
+.specs-strip__item {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 10px;
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+
+.specs-strip__value {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 3.5vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  line-height: 1;
+}
+
+.specs-strip__unit {
+  font-size: 0.55em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: rgba(245,245,247,0.4);
+}
+
+.specs-strip__label {
+  font-size: 0.68rem;
+  color: rgba(245,245,247,0.3);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.specs-strip__divider {
+  width: 1px; height: 48px;
+  background: rgba(255,255,255,0.06);
+  flex: none;
+}
+
+/* ═══════════════════════════════════════════════════════
    PRODUCT REVEAL — Image + headline + description
    ═══════════════════════════════════════════════════════ */
 
@@ -354,6 +425,7 @@ h1 {
 }
 
 .bento-card--temp .bento-card__visual { aspect-ratio: 2 / 1; }
+.bento-card--companion .bento-card__visual { aspect-ratio: 4 / 3; }
 
 .bento-card__copy {
   padding: 28px 28px 32px;
@@ -920,10 +992,16 @@ h1 {
 .nosub-copy p + p { margin-top: 16px; }
 
 /* ═══════════════════════════════════════════════════════
+   SLEEP QUALITY COMPARISON
+   ═══════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════════════════════ */
 
 @media (max-width: 900px) {
+  .specs-strip__inner { max-width: calc(100% - 48px); }
+  .specs-strip__value { font-size: clamp(1.8rem, 3vw, 2.4rem); }
   .bento { grid-template-columns: 1fr 1fr; }
   .bento-card--temp { grid-column: span 2; }
 
@@ -962,6 +1040,9 @@ h1 {
   .hero__promise { white-space: normal; }
   .hero__content { width: calc(100% - 40px); padding: 20px 0 32px; }
 
+  .specs-strip__inner { flex-wrap: wrap; gap: 20px; padding: 32px 0; }
+  .specs-strip__divider { display: none; }
+  .specs-strip__value { font-size: 1.6rem; }
   .bento { grid-template-columns: 1fr; }
   .bento-card--temp { grid-column: span 1; }
 

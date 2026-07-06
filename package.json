@@ -1,0 +1,13 @@
+{
+  "name": "honeysleep-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HoneySleep — Private Preview Site",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "express-basic-auth": "^1.2.1"
+  }
+}
