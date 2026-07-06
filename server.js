@@ -18,7 +18,7 @@ users[username] = password;
 const authMiddleware = basicAuth({
   users,
   challenge: true,
-  realm: "HoneySleep — Private Preview",
+  realm: "HoneySleep - Private Preview",
 });
 
 // Health check bypasses auth (Render needs this)
