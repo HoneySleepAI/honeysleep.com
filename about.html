@@ -3,16 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About | HoneySleep</title>
+    <meta name="description" content="HoneySlee was started in 2025 by Tony Zhao, from a small office in Shenzhen. Four people, one belief: great sleep should be private, intelligent, and yours." />
+    <meta property="og:title" content="About | HoneySlee" />
+    <meta property="og:description" content="Four people in Shenzhen building sleep tech that stays local. No cloud, no subscription, no data leaving your bedroom." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./logo_text.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#050507" />
+    <title>About | HoneySlee</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <a href="#about-content" class="skip-link">Skip to content</a>
+
+    <!-- Nav Ribbon -->
     <header class="top-ribbon" aria-label="Primary navigation">
       <a class="brand" href="./index.html#hero" aria-label="HoneySlee home">
         <img class="brand__logo" src="./logo_draw.png" alt="" aria-hidden="true" />
@@ -22,11 +32,225 @@
         <a class="nav-link" href="./product.html">Product</a>
         <a class="nav-link" href="./support.html">Support</a>
         <a class="nav-link" href="./blogs.html">Blogs</a>
-        <a class="nav-link" href="./about.html">About</a>
+        <a class="nav-link nav-link--active" href="./about.html">About</a>
       </nav>
     </header>
-    <main class="page-shell">
-      <h1>About</h1>
-    </main>
+
+    <div id="about-content" style="position:relative; z-index:2; background:var(--bg);">
+
+      <!-- ════════════ HERO: Asymmetric Split ════════════ -->
+      <section class="about-hero" aria-labelledby="about-headline">
+        <div class="about-hero__grid">
+          <div class="about-hero__text">
+            <h1 class="about-hero__headline" id="about-headline">It started because one person couldn't sleep</h1>
+            <div class="about-hero__body">
+              <p>In mid 2025, Tony Zhao was tired of waking up tired. He tried the gadgets, the apps, the routines. The devices that showed real promise locked his sleep data behind a monthly fee. The simple ones didn't do enough.</p>
+              <p>So he started HoneySlee from a small office in Shenzhen's Nanshan District, with a team of four and a conviction: great sleep should be private, intelligent, and owned by the person doing the sleeping.</p>
+            </div>
+          </div>
+          <div class="about-hero__image">
+            <!-- TODO: Replace with Tony / workspace photo, 3:4 portrait -->
+            <img src="https://picsum.photos/seed/honeyslee-founder/600/800" alt="HoneySlee workspace in Shenzhen" class="about-hero__img" />
+            <div class="about-hero__image-caption">Nanshan District, Shenzhen</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ BELIEFS: Editorial Bands ════════════ -->
+      <section class="section section--alt" aria-labelledby="beliefs-heading">
+        <div class="section__inner">
+          <p class="section__eyebrow">What We Believe</p>
+          <h2 class="section__heading" id="beliefs-heading" style="margin-bottom:80px; font-size:clamp(2.8rem,5vw,4.2rem); max-width:none; white-space:nowrap;">Three things that guide every decision we make</h2>
+
+          <!-- Belief 01 -->
+          <div class="about-belief-band">
+            <div class="about-belief-band__text">
+              <p class="about-belief-band__num">01</p>
+              <h3 class="about-belief-band__title">Privacy Is the Architecture</h3>
+              <p class="about-belief-band__desc">When data never leaves the device, there is nothing to leak, nothing to sell, and nothing to subpoena. That's not a privacy policy. That's physics. We designed the system so your sleep data stays in the room because it literally has nowhere else to go.</p>
+            </div>
+            <div class="about-belief-band__image">
+              <!-- TODO: Replace with processor / circuit detail shot -->
+              <img src="https://picsum.photos/seed/edge-processor/800/480" alt="Edge AI processor" class="about-belief-band__img" />
+            </div>
+          </div>
+
+          <!-- Belief 02 -->
+          <div class="about-belief-band about-belief-band--reverse">
+            <div class="about-belief-band__image">
+              <!-- TODO: Replace with clean bedroom / product lifestyle shot -->
+              <img src="https://picsum.photos/seed/clean-sleep/800/480" alt="Clean, calm bedroom" class="about-belief-band__img" />
+            </div>
+            <div class="about-belief-band__text">
+              <p class="about-belief-band__num">02</p>
+              <h3 class="about-belief-band__title">Intelligence shouldn't rent-seek</h3>
+              <p class="about-belief-band__desc">You buy the hardware once. The intelligence lives inside it. No monthly fee, no cloud dependency, no expired subscription standing between you and rest. A mattress doesn't charge you rent. Neither should the technology that makes it better.</p>
+            </div>
+          </div>
+
+          <!-- Belief 03 -->
+          <div class="about-belief-band">
+            <div class="about-belief-band__text">
+              <p class="about-belief-band__num">03</p>
+              <h3 class="about-belief-band__title">If You Notice It, We Failed</h3>
+              <p class="about-belief-band__desc">It's a biological need, not a SaaS metric. Building for it demands restraint. The technology should fade into the background, learn quietly, and leave you to your rest. If you notice the tech, we haven't done our job.</p>
+            </div>
+            <div class="about-belief-band__image">
+              <!-- TODO: Replace with peaceful sleeping photography -->
+              <img src="https://picsum.photos/seed/peaceful-rest/800/480" alt="Person sleeping peacefully" class="about-belief-band__img" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ MISSION: Statement + Wide Image ════════════ -->
+      <section class="section" aria-labelledby="mission-heading" style="padding-top:140px; padding-bottom:80px;">
+        <div class="section__inner">
+          <div class="about-mission">
+            <h2 class="about-mission__headline" id="mission-heading">A Bedroom Without a Phone</h2>
+            <div class="about-mission__body">
+              <p>The long bet is simple. As the system gets smarter, you bring fewer devices into the bedroom. No phone on the nightstand. No app to check. No dashboard to obsess over. Just a bed that knows what you need and does it quietly.</p>
+              <p>We're building toward a sleep environment that works as a concierge, not a gadget. You don't configure it. You don't optimize it. You just sleep. It handles the rest.</p>
+            </div>
+          </div>
+          <div class="about-mission__image">
+            <!-- TODO: Replace with real photo - a calm dark bedroom, companion on nightstand, no phone -->
+            <img src="https://picsum.photos/seed/calm-bedroom-night/1400/560" alt="A calm, dark bedroom with warm light, no phone on the nightstand" class="about-mission__img" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ TEAM: Image + Text Split ════════════ -->
+      <section class="section section--alt" aria-labelledby="team-heading" style="padding-top:120px; padding-bottom:120px;">
+        <div class="section__inner">
+          <div class="about-team">
+            <div class="about-team__image">
+              <!-- TODO: Replace with Shenzhen office / team photo -->
+              <img src="https://picsum.photos/seed/shenzhen-office/700/500" alt="HoneySlee office in Nanshan, Shenzhen" class="about-team__img" />
+            </div>
+            <div class="about-team__text">
+              <h2 class="section__heading" id="team-heading" style="margin-bottom:24px;">Shenzhen, Nanshan.<br />Four people.</h2>
+              <div class="about-team__body">
+                <p>We design, prototype, and test in the hardware capital of the world. A small team with tight feedback loops and an obsessive attention to detail. Every decision about the cover - the fabric, the sensors, the processor, the sound - happens within walking distance of the factories that build it.</p>
+                <p>Being in Shenzhen means we iterate faster. A design change doesn't wait for a transoceanic shipment. It happens in the morning and is in our hands by afternoon. That speed shows up in the product.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ CTA ════════════ -->
+      <section class="section" aria-labelledby="cta-heading" style="padding-top:140px; padding-bottom:120px;">
+        <div class="section__inner" style="text-align:center;">
+          <h2 class="section__heading" id="cta-heading" style="margin-bottom:20px; max-width:none;">We're just getting started</h2>
+          <p style="font-size:1.05rem; color:rgba(245,245,247,0.5); line-height:1.65; max-width:46ch; margin:0 auto 0;">
+            The cover is the first piece. More is coming. If you believe sleep should be private, intelligent, and yours, join the waitlist.
+          </p>
+          <a class="cta" href="./index.html#waitlistFooter" style="margin-top:40px;">Join Waitlist</a>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer" role="contentinfo">
+        <div class="footer__inner">
+          <div class="footer__brand">
+            <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
+            <div class="waitlist" id="waitlistFooter">
+              <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" autocomplete="off" novalidate>
+                <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
+                <button class="cta waitlist__submit" type="submit">Get Early Access</button>
+              </form>
+              <p class="waitlist__success" id="waitlistSuccessFooter">You're on the list!</p>
+              <p class="waitlist__error" id="waitlistErrorFooter"></p>
+            </div>
+          </div>
+          <nav class="footer__cols" aria-label="Footer navigation">
+            <div class="footer__col">
+              <h3 class="footer__heading">About us</h3>
+              <ul class="footer__links">
+                <li><a href="./about.html">Brand page</a></li>
+                <li><a href="./blogs.html">Sleep Science</a></li>
+                <li><a href="./blogs.html">Women Health</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h3 class="footer__heading">Support</h3>
+              <ul class="footer__links">
+                <li><a href="./support.html">Speak to a specialist</a></li>
+                <li><a href="#">Member login</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h3 class="footer__heading">Policy</h3>
+              <ul class="footer__links">
+                <li><a href="./support.html">Return Policy</a></li>
+                <li><a href="./support.html">Warranty Policy</a></li>
+                <li><a href="./support.html">Privacy Policy</a></li>
+                <li><a href="./support.html">HSA/FSA</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Waitlist Script -->
+    <script>
+      (() => {
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQbO6m3_LerO7w4s-tCNcxxXpcfrExXzbJyl6lHvuiUEN7aZm2xpdypB5EJX1P_eQl/exec";
+        const form = document.getElementById("waitlistFormFooter");
+        const input = document.getElementById("waitlistEmailFooter");
+        const submitBtn = form.querySelector(".waitlist__submit");
+        const success = document.getElementById("waitlistSuccessFooter");
+        const error = document.getElementById("waitlistErrorFooter");
+        const FALLBACK_KEY = "honeysleep_waitlist";
+
+        function saveFallback(email) {
+          try {
+            const list = JSON.parse(localStorage.getItem(FALLBACK_KEY) || "[]");
+            list.push({ email, at: new Date().toISOString() });
+            localStorage.setItem(FALLBACK_KEY, JSON.stringify(list));
+          } catch (_) {}
+        }
+
+        async function submitEmail(email) {
+          if (GOOGLE_SCRIPT_URL) {
+            try {
+              await fetch(GOOGLE_SCRIPT_URL + "?email=" + encodeURIComponent(email), { mode: "no-cors" });
+              saveFallback(email);
+              return true;
+            } catch (_) {
+              saveFallback(email);
+              return true;
+            }
+          }
+          saveFallback(email);
+          return true;
+        }
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = input.value.trim();
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            error.textContent = "Please enter a valid email address.";
+            error.style.display = "block";
+            return;
+          }
+          error.style.display = "none";
+          submitBtn.textContent = "Sending...";
+          submitBtn.disabled = true;
+          const ok = await submitEmail(email);
+          if (ok) {
+            form.style.display = "none";
+            success.style.display = "block";
+          } else {
+            error.textContent = "Something went wrong. Please try again.";
+            error.style.display = "block";
+            submitBtn.textContent = "Get Early Access";
+            submitBtn.disabled = false;
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
