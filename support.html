@@ -28,5 +28,89 @@
     <main class="page-shell">
       <h1>Support</h1>
     </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
+          <div class="waitlist" id="waitlistFooter">
+            <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" autocomplete="off" novalidate>
+              <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
+              <button class="cta waitlist__submit" type="submit">Get Early Access</button>
+            </form>
+            <p class="waitlist__success" id="waitlistSuccessFooter">You're on the list!</p>
+            <p class="waitlist__error" id="waitlistErrorFooter"></p>
+          </div>
+        </div>
+        <nav class="footer__cols" aria-label="Footer navigation">
+          <div class="footer__col">
+            <h3 class="footer__heading">About us</h3>
+            <ul class="footer__links">
+              <li><a href="./about.html">Brand page</a></li>
+              <li><a href="./blogs.html">Sleep Science</a></li>
+              <li><a href="./blogs.html">Women Health</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h3 class="footer__heading">Support</h3>
+            <ul class="footer__links">
+              <li><a href="./support.html">Speak to a specialist</a></li>
+              <li><a href="#">Member login</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h3 class="footer__heading">Policy</h3>
+            <ul class="footer__links">
+              <li><a href="./support.html">Return Policy</a></li>
+              <li><a href="./support.html">Warranty Policy</a></li>
+              <li><a href="./support.html">Privacy Policy</a></li>
+              <li><a href="./support.html">HSA/FSA</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Waitlist Script -->
+    <script>
+      (() => {
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQbO6m3_LerO7w4s-tCNcxxXpcfrExXzbJyl6lHvuiUEN7aZm2xpdypB5EJX1P_eQl/exec";
+        const form = document.getElementById("waitlistFormFooter");
+        const input = document.getElementById("waitlistEmailFooter");
+        const submitBtn = form.querySelector(".waitlist__submit");
+        const success = document.getElementById("waitlistSuccessFooter");
+        const error = document.getElementById("waitlistErrorFooter");
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = input.value.trim();
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            error.textContent = "Please enter a valid email address.";
+            error.style.display = "block";
+            return;
+          }
+          error.style.display = "none";
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Joining...";
+          try {
+            const resp = await fetch(GOOGLE_SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: "email=" + encodeURIComponent(email),
+            });
+            form.classList.remove("waitlist__form--visible");
+            success.style.display = "block";
+          } catch (err) {
+            error.textContent = "Something went wrong. Please try again.";
+            error.style.display = "block";
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Get Early Access";
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
