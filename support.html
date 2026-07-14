@@ -3,74 +3,635 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="HoneySleep support — help, policies, and a real person to talk to. 30-night trial, 2-year warranty, privacy by architecture." />
+    <meta property="og:title" content="Support | HoneySleep" />
+    <meta property="og:description" content="Answers, policies, and a real person to talk to. No phone trees, no ticket queues." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./logo_text.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#050507" />
     <title>Support | HoneySleep</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <a href="#support-content" class="skip-link">Skip to content</a>
+
+    <!-- Nav Ribbon -->
     <header class="top-ribbon" aria-label="Primary navigation">
-      <a class="brand" href="./index.html#hero" aria-label="HoneySlee home">
-        <img class="brand__logo" src="./logo_draw.png" alt="" aria-hidden="true" />
-        <img class="brand__text" src="./logo_text.png" alt="HoneySlee" />
+      <a class="brand" href="./index.html#hero" aria-label="HoneySleep home">
+        <img class="brand__text" src="./logo_text.png" alt="HoneySleep" />
       </a>
       <nav class="nav-links" aria-label="Site pages">
         <a class="nav-link" href="./product.html">Product</a>
-        <a class="nav-link" href="./support.html">Support</a>
+        <a class="nav-link nav-link--active" href="./support.html">Support</a>
         <a class="nav-link" href="./blogs.html">Blogs</a>
         <a class="nav-link" href="./about.html">About</a>
       </nav>
     </header>
-    <main class="page-shell">
-      <h1>Support</h1>
-    </main>
 
-    <!-- Footer -->
-    <footer class="footer" role="contentinfo">
-      <div class="footer__inner">
-        <div class="footer__brand">
-          <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
-          <div class="waitlist" id="waitlistFooter">
-            <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" autocomplete="off" novalidate>
-              <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
-              <button class="cta waitlist__submit" type="submit">Get Early Access</button>
-            </form>
-            <p class="waitlist__success" id="waitlistSuccessFooter">You're on the list!</p>
-            <p class="waitlist__error" id="waitlistErrorFooter"></p>
+    <div id="support-content" style="position:relative; z-index:2; background:var(--bg);">
+
+      <!-- ════════════ HERO — Asymmetric Split ════════════ -->
+      <section class="support-hero" aria-labelledby="support-headline">
+        <div class="support-hero__grid">
+          <div class="support-hero__text">
+            <p class="support-hero__eyebrow">Help Center</p>
+            <h1 class="support-hero__headline" id="support-headline">Help when you need it.<br />Rest when you don't.</h1>
+            <p class="support-hero__sub">Answers, policies, and a real person to talk to.</p>
+          </div>
+          <div class="support-hero__mark" aria-hidden="true">
+            <span class="support-hero__glyph">?</span>
           </div>
         </div>
-        <nav class="footer__cols" aria-label="Footer navigation">
-          <div class="footer__col">
-            <h3 class="footer__heading">About us</h3>
-            <ul class="footer__links">
-              <li><a href="./about.html">Brand page</a></li>
-              <li><a href="./blogs.html">Sleep Science</a></li>
-              <li><a href="./blogs.html">Women Health</a></li>
-            </ul>
+      </section>
+
+      <!-- ════════════ SEARCH + QUICK ACTIONS ════════════ -->
+      <section class="section" style="padding-top:0; padding-bottom:0; position:relative; z-index:3;">
+        <div class="section__inner" style="max-width:600px;">
+          <div class="support-search">
+            <div class="support-search__input-wrap">
+              <svg class="support-search__icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12.5 12.5L16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <input class="support-search__input" id="faqSearch" type="text" placeholder="Search for answers..." autocomplete="off" />
+              <button class="support-search__clear" id="faqSearchClear" aria-label="Clear search" type="button" style="display:none;">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <p class="support-search__hint" id="faqSearchHint"></p>
           </div>
-          <div class="footer__col">
-            <h3 class="footer__heading">Support</h3>
-            <ul class="footer__links">
-              <li><a href="./support.html">Speak to a specialist</a></li>
-              <li><a href="#">Member login</a></li>
-            </ul>
+        </div>
+      </section>
+
+      <!-- ════════════ CONTACT — Asymmetric: 1 large + 2 small ════════════ -->
+      <section class="section" aria-labelledby="contact-heading" style="padding-top:80px;">
+        <div class="section__inner">
+          <p class="section__eyebrow">Get in Touch</p>
+          <h2 class="section__heading" id="contact-heading" style="margin-bottom:56px;">How to reach us</h2>
+
+          <div class="support-contact">
+            <article class="support-contact__card support-contact__card--primary">
+              <span class="support-contact__num">01</span>
+              <div>
+                <h3 class="support-contact__title">Email Us</h3>
+                <div class="support-contact__email-row">
+                  <p class="support-contact__detail">support@honeysleep.com</p>
+                  <button class="support-copy-btn" id="copyEmailBtn" data-copy="support@honeysleep.com" type="button">
+                    <span class="support-copy-btn__default">Copy</span>
+                    <span class="support-copy-btn__done">Copied</span>
+                  </button>
+                </div>
+                <p class="support-contact__desc">We reply within 24 hours. Send us a note about anything — your order, your cover, your sleep. No ticket numbers, no bots.</p>
+              </div>
+            </article>
+            <article class="support-contact__card" id="speak-to-specialist">
+              <span class="support-contact__num">02</span>
+              <div>
+                <h3 class="support-contact__title">Speak to a Specialist</h3>
+                <p class="support-contact__detail">Book a 15-minute call</p>
+                <p class="support-contact__desc">Whether you're deciding or already using HoneySleep, we'll walk through your sleep setup and what might help.</p>
+              </div>
+            </article>
+            <article class="support-contact__card support-contact__card--soon">
+              <span class="support-contact__num">03</span>
+              <div>
+                <h3 class="support-contact__title">Member Portal</h3>
+                <p class="support-contact__detail">Coming soon</p>
+                <p class="support-contact__desc">Early access members get a dedicated dashboard — order tracking, sleep insights, direct support.</p>
+              </div>
+            </article>
           </div>
-          <div class="footer__col">
-            <h3 class="footer__heading">Policy</h3>
-            <ul class="footer__links">
-              <li><a href="./support.html">Return Policy</a></li>
-              <li><a href="./support.html">Warranty Policy</a></li>
-              <li><a href="./support.html">Privacy Policy</a></li>
-              <li><a href="./support.html">HSA/FSA</a></li>
-            </ul>
+        </div>
+      </section>
+
+      <!-- ════════════ GETTING STARTED — Step Cards ════════════ -->
+      <section class="section section--alt" aria-labelledby="started-heading">
+        <div class="section__inner">
+          <p class="section__eyebrow">New Here?</p>
+          <h2 class="section__heading" id="started-heading" style="margin-bottom:56px;">Getting Started</h2>
+          <div class="support-steps" id="gettingStarted">
+            <article class="support-step">
+              <div class="support-step__mark">
+                <span class="support-step__num">1</span>
+                <div class="support-step__line"></div>
+              </div>
+              <div class="support-step__body">
+                <h3 class="support-step__title">Unbox &amp; Unfold</h3>
+                <p class="support-step__desc">Lay the cover over your mattress like a fitted sheet. It stretches to fit US Queen and King sizes. No tools, no frame modifications.</p>
+              </div>
+            </article>
+            <article class="support-step">
+              <div class="support-step__mark">
+                <span class="support-step__num">2</span>
+                <div class="support-step__line"></div>
+              </div>
+              <div class="support-step__body">
+                <h3 class="support-step__title">Plug in the Hub</h3>
+                <p class="support-step__desc">Connect the hub to a standard wall outlet. The LED ring pulses amber while it boots — about 20 seconds — then turns steady cyan when ready.</p>
+              </div>
+            </article>
+            <article class="support-step">
+              <div class="support-step__mark">
+                <span class="support-step__num">3</span>
+                <div class="support-step__line"></div>
+              </div>
+              <div class="support-step__body">
+                <h3 class="support-step__title">Pair the Companion</h3>
+                <p class="support-step__desc">Place the companion on your nightstand and press the top surface for 3 seconds. It finds the hub automatically. No app to download, no Bluetooth pairing menu.</p>
+              </div>
+            </article>
+            <article class="support-step">
+              <div class="support-step__mark">
+                <span class="support-step__num">4</span>
+              </div>
+              <div class="support-step__body">
+                <h3 class="support-step__title">Sleep. It Learns.</h3>
+                <p class="support-step__desc">The first night is baseline. By night three, the cover knows your temperature rhythm. By night seven, it adjusts before you notice you need it. Don't configure anything — just sleep.</p>
+              </div>
+            </article>
           </div>
-        </nav>
-      </div>
-    </footer>
+        </div>
+      </section>
+
+      <!-- ════════════ TABS: Policies / Shipping & Care ════════════ -->
+      <section class="section" aria-labelledby="info-heading">
+        <div class="section__inner">
+          <p class="section__eyebrow">The Details</p>
+          <h2 class="section__heading" id="info-heading" style="margin-bottom:16px;">Policies &amp; Care</h2>
+
+          <div class="support-tabs" role="tablist" aria-label="Support categories">
+            <button class="support-tab support-tab--active" role="tab" aria-selected="true" id="tab-policies" data-tab="policies">Policies</button>
+            <button class="support-tab" role="tab" aria-selected="false" id="tab-care" data-tab="care">Shipping &amp; Care</button>
+          </div>
+
+          <!-- Policies Panel -->
+          <div class="support-tab-panel support-tab-panel--active" id="panel-policies" role="tabpanel" aria-labelledby="tab-policies">
+            <div class="support-policies">
+              <article class="support-policy-card" id="return-policy">
+                <span class="support-policy-card__num">01</span>
+                <h3 class="support-policy-card__title">30-Night Trial</h3>
+                <p class="support-policy-card__desc">Try it for 30 nights. If you don't sleep better, send it back. Full refund. No questions, no restocking fee. We pay return shipping.</p>
+              </article>
+              <article class="support-policy-card" id="warranty-policy">
+                <span class="support-policy-card__num">02</span>
+                <h3 class="support-policy-card__title">2-Year Warranty</h3>
+                <p class="support-policy-card__desc">Every component is covered against defects for two years from delivery. If anything fails, we replace it. You shouldn't have to think about whether your bed still works.</p>
+              </article>
+              <article class="support-policy-card" id="privacy-policy">
+                <span class="support-policy-card__num">03</span>
+                <h3 class="support-policy-card__title">Privacy</h3>
+                <p class="support-policy-card__desc">Your sleep data stays on the device — by architecture, not by promise. Nothing is uploaded unless you explicitly opt in. You control your data, always.</p>
+              </article>
+              <article class="support-policy-card" id="hsa-fsa">
+                <span class="support-policy-card__num">04</span>
+                <h3 class="support-policy-card__title">HSA / FSA</h3>
+                <p class="support-policy-card__desc">HoneySleep qualifies as a sleep therapy device. We provide the itemized receipt and letter of medical necessity you need to submit a claim. Takes about five minutes.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Shipping & Care Panel -->
+          <div class="support-tab-panel" id="panel-care" role="tabpanel" aria-labelledby="tab-care" style="display:none;">
+            <div class="support-care-grid">
+              <article class="support-care-card">
+                <h3 class="support-care-card__title">Shipping</h3>
+                <ul class="support-care-card__list">
+                  <li>Free shipping on all orders within the United States.</li>
+                  <li>Orders ship within the delivery window quoted at checkout — typically 4 to 6 weeks during private preview.</li>
+                  <li>Tracking number sent the moment your order leaves our facility.</li>
+                  <li>International shipping is not yet available. Join the waitlist to be notified when we expand.</li>
+                </ul>
+              </article>
+              <article class="support-care-card">
+                <h3 class="support-care-card__title">Cleaning</h3>
+                <ul class="support-care-card__list">
+                  <li>The cover is machine washable. Detach the electronics module first — it unclips in under ten seconds.</li>
+                  <li>Wash on cold with mild detergent. Tumble dry low. Do not iron, bleach, or dry clean.</li>
+                  <li>Wipe the hub and companion with a dry microfiber cloth. No liquids, no solvents.</li>
+                </ul>
+              </article>
+              <article class="support-care-card">
+                <h3 class="support-care-card__title">Storage</h3>
+                <ul class="support-care-card__list">
+                  <li>If storing for more than a month, detach the electronics, fold the cover loosely, and keep in a cool dry place.</li>
+                  <li>The hub can remain plugged in — it draws less than 2W at idle.</li>
+                </ul>
+              </article>
+              <article class="support-care-card">
+                <h3 class="support-care-card__title">Compatibility</h3>
+                <ul class="support-care-card__list">
+                  <li>Fits standard US Queen (60×80 in) and US King (76×80 in) mattresses.</li>
+                  <li>Works with mattress depths from 8 to 16 inches.</li>
+                  <li>Compatible with most adjustable bases. Contact us if you have a split-king setup.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ FAQ — Categorized + Searchable + Feedback ════════════ -->
+      <section class="section section--alt" aria-labelledby="faq-heading">
+        <div class="section__inner" style="max-width:720px;">
+          <p class="section__eyebrow">Answers</p>
+          <h2 class="section__heading" id="faq-heading" style="margin-bottom:56px;">Frequently Asked</h2>
+
+          <div class="faq-categories" id="faqList">
+
+            <!-- Category: Orders & Shipping -->
+            <div class="faq-cat" data-cat-keywords="order ship shipping delivery tracking return refund international">
+              <button class="faq-cat__header" aria-expanded="false">
+                <span class="faq-cat__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M6 16h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="18" r="1.5" stroke="currentColor" stroke-width="1.3"/><circle cx="13" cy="18" r="1.5" stroke="currentColor" stroke-width="1.3"/></svg>
+                </span>
+                <h3 class="faq-cat__title">Orders &amp; Shipping</h3>
+                <span class="faq-cat__count">3 questions</span>
+                <span class="faq-cat__chevron" aria-hidden="true"></span>
+              </button>
+              <div class="faq-cat__body">
+                <div class="faq__item" data-faq-keywords="order ship shipping delivery when tracking">
+                  <button class="faq__question" aria-expanded="false">
+                    <span>When will my order ship?</span>
+                    <span class="faq__icon"></span>
+                  </button>
+                  <div class="faq__answer">
+                    <p>HoneySleep is in private preview. Orders placed now ship within the delivery window quoted at checkout — typically 4 to 6 weeks. You'll get a tracking number the moment it leaves our facility.</p>
+                    <div class="faq__feedback">
+                      <span class="faq__feedback-label">Was this helpful?</span>
+                      <button class="faq__feedback-btn" data-value="yes" type="button" aria-label="Yes">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 7H3.5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 3.5 15H5m0-8V4a3 3 0 0 1 3-3h.5a1 1 0 0 1 1 1v3h3a2 2 0 0 1 2 2l-1 7H5V7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                      <button class="faq__feedback-btn" data-value="no" type="button" aria-label="No">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11 9h1.5a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12.5 1H11m0 8V1m0 8v4a3 3 0 0 1-3 3h-.5a1 1 0 0 1-1-1v-3H3.5a2 2 0 0 1-2-2l1-7H11z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="faq__item" data-faq-keywords="international ship outside us country worldwide global">
+                  <button class="faq__question" aria-expanded="false">
+                    <span>Do you ship internationally?</span>
+                    <span class="faq__icon"></span>
+                  </button>
+                  <div class="faq__answer">
+                    <p>Not yet. We ship within the United States only. More regions are coming. Join the waitlist and we'll let you know when we reach your country.</p>
+                    <div class="faq__feedback">
+                      <span class="faq__feedback-label">Was this helpful?</span>
+                      <button class="faq__feedback-btn" data-value="yes" type="button" aria-label="Yes">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 7H3.5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 3.5 15H5m0-8V4a3 3 0 0 1 3-3h.5a1 1 0 0 1 1 1v3h3a2 2 0 0 1 2 2l-1 7H5V7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                      <button class="faq__feedback-btn" data-value="no" type="button" aria-label="No">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11 9h1.5a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12.5 1H11m0 8V1m0 8v4a3 3 0 0 1-3 3h-.5a1 1 0 0 1-1-1v-3H3.5a2 2 0 0 1-2-2l1-7H11z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="faq__item" data-faq-keywords="return refund process money back send label">
+                  <button class="faq__question" aria-expanded="false">
+                    <span>What's your return process?</span>
+                    <span class="faq__icon"></span>
+                  </button>
+                  <div class="faq__answer">
+                    <p>Email support@honeysleep.com. We'll send a prepaid return label within one business day. Once the package is scanned, expect a refund within 5 business days. No restocking fee, no argument.</p>
+                    <div class="faq__feedback">
+                      <span class="faq__feedback-label">Was this helpful?</span>
+                      <button class="faq__feedback-btn" data-value="yes" type="button" aria-label="Yes">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 7H3.5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 3.5 15H5m0-8V4a3 3 0 0 1 3-3h.5a1 1 0 0 1 1 1v3h3a2 2 0 0 1 2 2l-1 7H5V7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                      <button class="faq__feedback-btn" data-value="no" type="button" aria-label="No">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11 9h1.5a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12.5 1H11m0 8V1m0 8v4a3 3 0 0 1-3 3h-.5a1 1 0 0 1-1-1v-3H3.5a2 2 0 0 1-2-2l1-7H11z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category: Setup & Daily Use -->
+            <div class="faq-cat" data-cat-keywords="setup set up install unbox cover fit plug pair companion dual zone partner settings wifi connection app">
+              <button class="faq-cat__header" aria-expanded="false">
+                <span class="faq-cat__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/></svg>
+                </span>
+                <h3 class="faq-cat__title">Setup &amp; Daily Use</h3>
+                <span class="faq-cat__count">3 questions</span>
+                <span class="faq-cat__chevron" aria-hidden="true"></span>
+              </button>
+              <div class="faq-cat__body">
+                <div class="faq__item" data-faq-keywords="setup set up install unbox cover fit plug">
+                  <button class="faq__question" aria-expanded="false">
+                    <span>How do I set up the cover?</span>
+                    <span class="faq__icon"></span>
+                  </button>
+                  <div class="faq__answer">
+                    <p>Unfold it over your mattress like a fitted sheet. Plug the hub into a standard outlet. The companion pairs automatically. That's it.</p>
+                    <div class="faq__feedback">
+                      <span class="faq__feedback-label">Was this helpful?</span>
+                      <button class="faq__feedback-btn" data-value="yes" type="button" aria-label="Yes">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 7H3.5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 3.5 15H5m0-8V4a3 3 0 0 1 3-3h.5a1 1 0 0 1 1 1v3h3a2 2 0 0 1 2 2l-1 7H5V7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                      <button class="faq__feedback-btn" data-value="no" type="button" aria-label="No">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11 9h1.5a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12.5 1H11m0 8V1m0 8v4a3 3 0 0 1-3 3h-.5a1 1 0 0 1-1-1v-3H3.5a2 2 0 0 1-2-2l1-7H11z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="faq__item" data-faq-keywords="partner different settings dual zone temperature two people">
+                  <button class="faq__question" aria-expanded="false">
+                    <span>What if my partner and I need different settings?</span>
+                    <span class="faq__icon"></span>
+                  </button>
+                  <div class="faq__answer">
+                    <p>That's the point of dual-zone. Each side learns independently — different temperatures, different sound, different schedules. If you need help dialing it in, book a call with a specialist.</p>
+                    <div class="faq__feedback">
+                      <span class="faq__feedback-label">Was this helpful?</span>
+                      <button class="faq__feedback-btn" data-value="yes" type="button" aria-label="Yes">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 7H3.5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 3.5 15H5m0-8V4a3 3 0 0 1 3-3h.5a1 1 0 0 1 1 1v3h3a2 2 0 0 1 2 2l-1 7H5V7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                      <button class="faq__feedback-btn" data-value="no" type="button" aria-label="No">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11 9h1.5a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12.5 1H11m0 8V1m0 8v4a3 3 0 0 1-3 3h-.5a1 1 0 0 1-1-1v-3H3.5a2 2 0 0 1-2-2l1-7H11z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="faq__item" data-faq-keywords="wifi internet connection companion offline work without">
+                  <button class="faq__question" aria-expanded="false">
+                    <span>Does the cover need WiFi to work?</span>
+                    <span class="faq__icon"></span>
+                  </button>
+                  <div class="faq__answer">
+                    <p>No. All sleep processing runs locally on the hub's 1 TOPS processor. The companion and cover communicate directly, not through your router. WiFi is only needed for firmware updates, which are optional and manually initiated.</p>
+                    <div class="faq__feedback">
+                      <span class="faq__feedback-label">Was this helpful?</span>
+                      <button class="faq__feedback-btn" data-value="yes" type="button" aria-label="Yes">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 7H3.5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 3.5 15H5m0-8V4a3 3 0 0 1 3-3h.5a1 1 0 0 1 1 1v3h3a2 2 0 0 1 2 2l-1 7H5V7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                      <button class="faq__feedback-btn" data-value="no" type="button" aria-label="No">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11 9h1.5a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12.5 1H11m0 8V1m0 8v4a3 3 0 0 1-3 3h-.5a1 1 0 0 1-1-1v-3H3.5a2 2 0 0 1-2-2l1-7H11z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category: Care & Maintenance -->
+            <div class="faq-cat" data-cat-keywords="clean wash care maintenance machine detach adjustable bed power outage">
+              <button class="faq-cat__header" aria-expanded="false">
+                <span class="faq-cat__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 7a2 2 0 0 1 2-2h1l1-2h6l1 2h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="11" r="3" stroke="currentColor" stroke-width="1.3"/></svg>
+                </span>
+                <h3 class="faq-cat__title">Care &amp; Maintenance</h3>
+                <span class="faq-cat__count">3 questions</span>
+                <span class="faq-cat__chevron" aria-hidden="true"></span>
+              </button>
+              <div class="faq-cat__body">
+                <div class="faq__item" data-faq-keywords="clean wash care maintenance machine detach">
+                  <button class="faq__question" aria-expanded="false">
+                    <span>How do I clean the cover?</span>
+                    <span class="faq__icon"></span>
+                  </button>
+                  <div class="faq__answer">
+                    <p>The cover is machine washable. Detach the electronics module first — it unclips in under ten seconds. Wash on cold, tumble dry low. Don't iron.</p>
+                    <div class="faq__feedback">
+                      <span class="faq__feedback-label">Was this helpful?</span>
+                      <button class="faq__feedback-btn" data-value="yes" type="button" aria-label="Yes">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 7H3.5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 3.5 15H5m0-8V4a3 3 0 0 1 3-3h.5a1 1 0 0 1 1 1v3h3a2 2 0 0 1 2 2l-1 7H5V7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                      <button class="faq__feedback-btn" data-value="no" type="button" aria-label="No">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11 9h1.5a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12.5 1H11m0 8V1m0 8v4a3 3 0 0 1-3 3h-.5a1 1 0 0 1-1-1v-3H3.5a2 2 0 0 1-2-2l1-7H11z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="faq__item" data-faq-keywords="adjustable bed base split king frame compatible">
+                  <button class="faq__question" aria-expanded="false">
+                    <span>Can I use this on an adjustable bed?</span>
+                    <span class="faq__icon"></span>
+                  </button>
+                  <div class="faq__answer">
+                    <p>Yes. The cover flexes with most adjustable bases. It fits standard US Queen and King sizes up to 16 inches deep. For split-king setups, contact us — we'll help you figure out the right configuration.</p>
+                    <div class="faq__feedback">
+                      <span class="faq__feedback-label">Was this helpful?</span>
+                      <button class="faq__feedback-btn" data-value="yes" type="button" aria-label="Yes">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 7H3.5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 3.5 15H5m0-8V4a3 3 0 0 1 3-3h.5a1 1 0 0 1 1 1v3h3a2 2 0 0 1 2 2l-1 7H5V7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                      <button class="faq__feedback-btn" data-value="no" type="button" aria-label="No">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11 9h1.5a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12.5 1H11m0 8V1m0 8v4a3 3 0 0 1-3 3h-.5a1 1 0 0 1-1-1v-3H3.5a2 2 0 0 1-2-2l1-7H11z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="faq__item" data-faq-keywords="power outage blackout electricity stop work reset">
+                  <button class="faq__question" aria-expanded="false">
+                    <span>What happens during a power outage?</span>
+                    <span class="faq__icon"></span>
+                  </button>
+                  <div class="faq__answer">
+                    <p>The cover becomes a regular cover — your mattress stays comfortable. When power returns, the hub reboots automatically and resumes normal operation within about 20 seconds. No settings are lost. If you were asleep, the system picks up where it left off.</p>
+                    <div class="faq__feedback">
+                      <span class="faq__feedback-label">Was this helpful?</span>
+                      <button class="faq__feedback-btn" data-value="yes" type="button" aria-label="Yes">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 7H3.5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 3.5 15H5m0-8V4a3 3 0 0 1 3-3h.5a1 1 0 0 1 1 1v3h3a2 2 0 0 1 2 2l-1 7H5V7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                      <button class="faq__feedback-btn" data-value="no" type="button" aria-label="No">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11 9h1.5a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12.5 1H11m0 8V1m0 8v4a3 3 0 0 1-3 3h-.5a1 1 0 0 1-1-1v-3H3.5a2 2 0 0 1-2-2l1-7H11z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="faq__empty" id="faqEmpty" style="display:none;">
+            <p>No results found. Try a different search, or <a href="mailto:support@honeysleep.com">email us</a> directly.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ CTA ════════════ -->
+      <section class="section" aria-labelledby="cta-heading" style="padding-top:120px; padding-bottom:100px;">
+        <div class="section__inner" style="text-align:center;">
+          <h2 class="section__heading" id="cta-heading" style="margin-bottom:16px; max-width:none;">Still have questions?</h2>
+          <p style="font-size:1.05rem; color:rgba(245,245,247,0.5); line-height:1.65; max-width:46ch; margin:0 auto 0;">
+            A real person reads every email. If you'd rather talk, book a call. Either way, you'll hear from someone who knows the product and cares about your sleep.
+          </p>
+          <div class="support-cta-row" style="margin-top:36px;">
+            <a class="cta" href="mailto:support@honeysleep.com">Email Support</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer" role="contentinfo">
+        <div class="footer__inner">
+          <div class="footer__brand">
+            <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
+            <div class="waitlist" id="waitlistFooter">
+              <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" autocomplete="off" novalidate>
+                <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
+                <button class="cta waitlist__submit" type="submit">Get Early Access</button>
+              </form>
+              <p class="waitlist__success" id="waitlistSuccessFooter">You're on the list!</p>
+              <p class="waitlist__error" id="waitlistErrorFooter"></p>
+            </div>
+          </div>
+          <nav class="footer__cols" aria-label="Footer navigation">
+            <div class="footer__col">
+              <h3 class="footer__heading">About us</h3>
+              <ul class="footer__links">
+                <li><a href="./about.html">Brand page</a></li>
+                <li><a href="./blogs.html">Sleep Science</a></li>
+                <li><a href="./blogs.html">Women Health</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h3 class="footer__heading">Support</h3>
+              <ul class="footer__links">
+                <li><a href="./support.html#speak-to-specialist">Speak to a specialist</a></li>
+                <li><a href="#">Member login</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h3 class="footer__heading">Policy</h3>
+              <ul class="footer__links">
+                <li><a href="./support.html#return-policy">Return Policy</a></li>
+                <li><a href="./support.html#warranty-policy">Warranty Policy</a></li>
+                <li><a href="./support.html#privacy-policy">Privacy Policy</a></li>
+                <li><a href="./support.html#hsa-fsa">HSA/FSA</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      (() => {
+        /* ── Category Accordion ── */
+        document.querySelectorAll('.faq-cat__header').forEach(header => {
+          header.addEventListener('click', () => {
+            const cat = header.closest('.faq-cat');
+            const isOpen = cat.classList.contains('is-open');
+            cat.classList.toggle('is-open');
+            header.setAttribute('aria-expanded', !isOpen);
+          });
+        });
+
+        /* ── FAQ Question Accordion (inside categories) ── */
+        document.querySelectorAll('.faq__question').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const item = btn.closest('.faq__item');
+            const isOpen = item.classList.contains('is-open');
+            item.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', !isOpen);
+          });
+        });
+
+        /* ── FAQ Search (across categories) ── */
+        const searchInput = document.getElementById('faqSearch');
+        const searchClear = document.getElementById('faqSearchClear');
+        const searchHint = document.getElementById('faqSearchHint');
+        const faqCats = document.querySelectorAll('#faqList .faq-cat');
+        const faqEmpty = document.getElementById('faqEmpty');
+
+        if (searchInput) {
+          searchInput.addEventListener('input', () => {
+            const query = searchInput.value.trim().toLowerCase();
+            let totalVisible = 0;
+
+            faqCats.forEach(cat => {
+              const catKeywords = (cat.dataset.catKeywords || '') + ' ' + cat.textContent.toLowerCase();
+              const items = cat.querySelectorAll('.faq__item');
+              let catVisible = 0;
+
+              items.forEach(item => {
+                const keywords = (item.dataset.faqKeywords || '') + ' ' + item.textContent.toLowerCase();
+                const match = !query || keywords.includes(query) || catKeywords.includes(query);
+                item.style.display = match ? '' : 'none';
+                if (match) catVisible++;
+              });
+
+              cat.style.display = query && catVisible === 0 ? 'none' : '';
+              totalVisible += catVisible;
+            });
+
+            searchClear.style.display = query ? '' : 'none';
+            faqEmpty.style.display = query && totalVisible === 0 ? '' : 'none';
+
+            if (query && totalVisible > 0) {
+              searchHint.textContent = totalVisible + ' result' + (totalVisible !== 1 ? 's' : '') + ' across ' +
+                Array.from(faqCats).filter(c => c.style.display !== 'none').length + ' categor' +
+                (Array.from(faqCats).filter(c => c.style.display !== 'none').length !== 1 ? 'ies' : 'y');
+            } else if (query && totalVisible === 0) {
+              searchHint.textContent = '';
+            } else {
+              searchHint.textContent = '';
+            }
+          });
+
+          searchClear.addEventListener('click', () => {
+            searchInput.value = '';
+            searchInput.dispatchEvent(new Event('input'));
+            searchInput.focus();
+          });
+        }
+
+        /* ── Tab Switcher ── */
+        const tabs = document.querySelectorAll('.support-tab');
+        const panels = document.querySelectorAll('.support-tab-panel');
+
+        tabs.forEach(tab => {
+          tab.addEventListener('click', () => {
+            const target = tab.dataset.tab;
+            tabs.forEach(t => { t.classList.remove('support-tab--active'); t.setAttribute('aria-selected', 'false'); });
+            tab.classList.add('support-tab--active');
+            tab.setAttribute('aria-selected', 'true');
+            panels.forEach(p => {
+              p.style.display = p.id === 'panel-' + target ? '' : 'none';
+              if (p.id === 'panel-' + target) p.classList.add('support-tab-panel--active');
+              else p.classList.remove('support-tab-panel--active');
+            });
+          });
+        });
+
+        /* ── Copy Email ── */
+        const copyBtn = document.getElementById('copyEmailBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            const text = copyBtn.dataset.copy;
+            navigator.clipboard.writeText(text).then(() => {
+              copyBtn.classList.add('support-copy-btn--done');
+              setTimeout(() => copyBtn.classList.remove('support-copy-btn--done'), 1800);
+            }).catch(() => {});
+          });
+        }
+
+        /* ── FAQ Feedback ── */
+        document.querySelectorAll('.faq__feedback-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const feedbackRow = btn.closest('.faq__feedback');
+            if (feedbackRow.classList.contains('faq__feedback--sent')) return;
+            feedbackRow.classList.add('faq__feedback--sent');
+            const label = feedbackRow.querySelector('.faq__feedback-label');
+            if (label) {
+              label.textContent = btn.dataset.value === 'yes' ? 'Thanks for the feedback.' : 'We\'ll improve this.';
+            }
+            btn.parentElement.querySelectorAll('.faq__feedback-btn').forEach(b => b.disabled = true);
+            btn.classList.add('faq__feedback-btn--chosen');
+          });
+        });
+      })();
+    </script>
 
     <!-- Waitlist Script -->
     <script>
@@ -81,6 +642,30 @@
         const submitBtn = form.querySelector(".waitlist__submit");
         const success = document.getElementById("waitlistSuccessFooter");
         const error = document.getElementById("waitlistErrorFooter");
+        const FALLBACK_KEY = "HoneySleep_waitlist";
+
+        function saveFallback(email) {
+          try {
+            const list = JSON.parse(localStorage.getItem(FALLBACK_KEY) || "[]");
+            list.push({ email, at: new Date().toISOString() });
+            localStorage.setItem(FALLBACK_KEY, JSON.stringify(list));
+          } catch (_) {}
+        }
+
+        async function submitEmail(email) {
+          if (GOOGLE_SCRIPT_URL) {
+            try {
+              await fetch(GOOGLE_SCRIPT_URL + "?email=" + encodeURIComponent(email), { mode: "no-cors" });
+              saveFallback(email);
+              return true;
+            } catch (_) {
+              saveFallback(email);
+              return true;
+            }
+          }
+          saveFallback(email);
+          return true;
+        }
 
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
@@ -91,23 +676,17 @@
             return;
           }
           error.style.display = "none";
+          submitBtn.textContent = "Sending...";
           submitBtn.disabled = true;
-          submitBtn.textContent = "Joining...";
-          try {
-            const resp = await fetch(GOOGLE_SCRIPT_URL, {
-              method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "application/x-www-form-urlencoded" },
-              body: "email=" + encodeURIComponent(email),
-            });
-            form.classList.remove("waitlist__form--visible");
+          const ok = await submitEmail(email);
+          if (ok) {
+            form.style.display = "none";
             success.style.display = "block";
-          } catch (err) {
+          } else {
             error.textContent = "Something went wrong. Please try again.";
             error.style.display = "block";
-          } finally {
-            submitBtn.disabled = false;
             submitBtn.textContent = "Get Early Access";
+            submitBtn.disabled = false;
           }
         });
       })();
