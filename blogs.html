@@ -3,29 +3,267 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Blogs | HoneySleep</title>
+    <meta name="description" content="Articles on sleep science and women's health. Written by people who take sleep seriously." />
+    <meta property="og:title" content="Blog | HoneySleep" />
+    <meta property="og:description" content="Writing on thermoregulation, sleep architecture, and hormonal health. Whatever stands between you and deeper rest." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./logo_text.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#050507" />
+    <title>Blog | HoneySleep</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;600;900&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <a href="#blog-content" class="skip-link">Skip to content</a>
+
     <header class="top-ribbon" aria-label="Primary navigation">
-      <a class="brand" href="./index.html#hero" aria-label="HoneySlee home">
-        <img class="brand__text" src="./logo_text.png" alt="HoneySlee" />
+      <a class="brand" href="./index.html#hero" aria-label="HoneySleep home">
+        <span class="brand__text">HoneySleep</span>
       </a>
       <nav class="nav-links" aria-label="Site pages">
         <a class="nav-link" href="./product.html">Product</a>
         <a class="nav-link" href="./support.html">Support</a>
-        <a class="nav-link" href="./blogs.html">Blogs</a>
+        <a class="nav-link nav-link--active" href="./blogs.html">Blogs</a>
         <a class="nav-link" href="./about.html">About</a>
       </nav>
     </header>
-    <main class="page-shell">
-      <h1>Blogs</h1>
-    </main>
+
+    <div id="blog-content" style="position:relative; z-index:2; background:var(--bg);">
+
+      <!-- ════════════ HERO ════════════ -->
+      <section class="blog-hero" aria-labelledby="blog-headline">
+        <div class="blog-hero__inner">
+          <p class="blog-hero__eyebrow">Knowledge</p>
+          <h1 class="blog-hero__headline" id="blog-headline">Better sleep,<br />explained.</h1>
+          <p class="blog-hero__sub">Writing on thermoregulation, sleep architecture, and hormonal health. Whatever stands between you and deeper rest.</p>
+        </div>
+      </section>
+
+      <!-- ════════════ FEATURED ARTICLE ════════════ -->
+      <section class="section" aria-labelledby="featured-heading" style="padding-top:0;">
+        <div class="section__inner">
+          <p class="section__eyebrow">Featured</p>
+          <article class="blog-featured">
+            <a href="#" class="blog-featured__link" aria-labelledby="featured-heading">
+              <div class="blog-featured__visual">
+                <img src="https://picsum.photos/seed/sleep-thermo/1200/720" alt="" class="blog-featured__img" />
+                <span class="blog-featured__tag blog-tag--science">Sleep Science</span>
+              </div>
+              <div class="blog-featured__copy">
+                <h2 class="blog-featured__title" id="featured-heading">Why Your Body Temperature Determines How Well You Sleep</h2>
+                <p class="blog-featured__excerpt">Your core temperature needs to drop by about 1°C to initiate sleep. If your bedroom — or your mattress — fights that drop, you stay awake. The fix isn't a colder room. It's a surface that cools with your rhythm.</p>
+                <span class="blog-featured__date">July 2026</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ════════════ FILTERS + ARTICLE GRID ════════════ -->
+      <section class="section section--alt" aria-labelledby="articles-heading">
+        <div class="section__inner">
+          <h2 class="section__heading" id="articles-heading" style="margin-bottom:40px;">All Articles</h2>
+
+          <div class="blog-filters" role="tablist" aria-label="Filter by category">
+            <button class="blog-filter blog-filter--active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button class="blog-filter" role="tab" aria-selected="false" data-filter="science">Sleep Science</button>
+            <button class="blog-filter" role="tab" aria-selected="false" data-filter="health">Women Health</button>
+          </div>
+
+          <div class="blog-grid" id="blogGrid">
+            <article class="blog-card" data-category="science">
+              <a href="#" class="blog-card__link">
+                <div class="blog-card__visual">
+                  <img src="https://picsum.photos/seed/deep-sleep/600/400" alt="" class="blog-card__img" />
+                  <span class="blog-card__tag blog-tag--science">Sleep Science</span>
+                </div>
+                <div class="blog-card__copy">
+                  <h3 class="blog-card__title">Deep Sleep vs. REM: What Actually Matters</h3>
+                  <p class="blog-card__excerpt">One clears metabolic waste from your brain. The other consolidates memory. Lose either, and the next morning tells you exactly which one you missed.</p>
+                  <span class="blog-card__date">June 2026</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="blog-card" data-category="science">
+              <a href="#" class="blog-card__link">
+                <div class="blog-card__visual">
+                  <img src="https://picsum.photos/seed/phone-sleep/600/400" alt="" class="blog-card__img" />
+                  <span class="blog-card__tag blog-tag--science">Sleep Science</span>
+                </div>
+                <div class="blog-card__copy">
+                  <h3 class="blog-card__title">The Case Against Sleeping With Your Phone</h3>
+                  <p class="blog-card__excerpt">Blue light gets the attention. The bigger problem is cognitive load — a phone on the nightstand keeps your brain in monitoring mode, half-waiting for a buzz.</p>
+                  <span class="blog-card__date">May 2026</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="blog-card" data-category="health">
+              <a href="#" class="blog-card__link">
+                <div class="blog-card__visual">
+                  <img src="https://picsum.photos/seed/menopause-sleep/600/400" alt="" class="blog-card__img" />
+                  <span class="blog-card__tag blog-tag--health">Women Health</span>
+                </div>
+                <div class="blog-card__copy">
+                  <h3 class="blog-card__title">Menopause and Sleep: Why Hot Flashes Aren't the Whole Story</h3>
+                  <p class="blog-card__excerpt">Estrogen regulates body temperature. Progesterone stabilizes breathing. When both drop, sleep breaks in ways a ceiling fan can't reach.</p>
+                  <span class="blog-card__date">April 2026</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="blog-card" data-category="health">
+              <a href="#" class="blog-card__link">
+                <div class="blog-card__visual">
+                  <img src="https://picsum.photos/seed/pregnancy-sleep/600/400" alt="" class="blog-card__img" />
+                  <span class="blog-card__tag blog-tag--health">Women Health</span>
+                </div>
+                <div class="blog-card__copy">
+                  <h3 class="blog-card__title">Pregnancy Sleep: What Changes and How to Adapt</h3>
+                  <p class="blog-card__excerpt">First trimester fatigue. Third trimester discomfort. Then the postpartum sleep debt. Each stage asks for something different — and most advice skips the details.</p>
+                  <span class="blog-card__date">March 2026</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="blog-card" data-category="health">
+              <a href="#" class="blog-card__link">
+                <div class="blog-card__visual">
+                  <img src="https://picsum.photos/seed/women-sleep/600/400" alt="" class="blog-card__img" />
+                  <span class="blog-card__tag blog-tag--health">Women Health</span>
+                </div>
+                <div class="blog-card__copy">
+                  <h3 class="blog-card__title">Why Women Sleep Differently Than Men</h3>
+                  <p class="blog-card__excerpt">Women report more insomnia. Men get more sleep apnea. The gap starts in biology and widens with each life stage. Understanding why is the first step toward sleeping through it.</p>
+                  <span class="blog-card__date">February 2026</span>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ NEWSLETTER CTA ════════════ -->
+      <section class="section" aria-labelledby="newsletter-heading" style="padding-top:120px; padding-bottom:100px;">
+        <div class="section__inner" style="text-align:center; max-width:520px;">
+          <h2 class="section__heading" id="newsletter-heading" style="margin-bottom:16px; max-width:none;">Better sleep, straight to your inbox.</h2>
+          <p style="font-size:1.05rem; color:rgba(245,245,247,0.5); line-height:1.65; margin:0 auto 32px;">
+            One article a month. No spam, no trackers, no selling your address. Just writing about sleep.
+          </p>
+          <div class="waitlist" id="waitlistBlog">
+            <form class="waitlist__form waitlist__form--visible" id="waitlistFormBlog" autocomplete="off" novalidate>
+              <input class="waitlist__input" id="waitlistEmailBlog" type="email" placeholder="Enter your email" required />
+              <button class="cta waitlist__submit" type="submit">Subscribe</button>
+            </form>
+            <p class="waitlist__success" id="waitlistSuccessBlog">You're on the list.</p>
+            <p class="waitlist__error" id="waitlistErrorBlog"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer" role="contentinfo">
+        <div class="footer__inner">
+          <div class="footer__brand">
+            <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
+            <div class="waitlist" id="waitlistFooter">
+              <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" autocomplete="off" novalidate>
+                <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
+                <button class="cta waitlist__submit" type="submit">Get Early Access</button>
+              </form>
+              <p class="waitlist__success" id="waitlistSuccessFooter">You're on the list!</p>
+              <p class="waitlist__error" id="waitlistErrorFooter"></p>
+            </div>
+          </div>
+          <nav class="footer__cols" aria-label="Footer navigation">
+            <div class="footer__col">
+              <h3 class="footer__heading">About us</h3>
+              <ul class="footer__links">
+                <li><a href="./about.html">Brand page</a></li>
+                <li><a href="./blogs.html">Sleep Science</a></li>
+                <li><a href="./blogs.html">Women Health</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h3 class="footer__heading">Support</h3>
+              <ul class="footer__links">
+                <li><a href="./support.html#speak-to-specialist">Speak to a specialist</a></li>
+                <li><a href="#">Member login</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h3 class="footer__heading">Policy</h3>
+              <ul class="footer__links">
+                <li><a href="./support.html#return-policy">Return Policy</a></li>
+                <li><a href="./support.html#warranty-policy">Warranty Policy</a></li>
+                <li><a href="./support.html#privacy-policy">Privacy Policy</a></li>
+                <li><a href="./support.html#hsa-fsa">HSA/FSA</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Category Filter -->
+    <script>
+      (() => {
+        const filters = document.querySelectorAll('.blog-filter');
+        const cards = document.querySelectorAll('#blogGrid .blog-card');
+        filters.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+            filters.forEach(b => { b.classList.remove('blog-filter--active'); b.setAttribute('aria-selected', 'false'); });
+            btn.classList.add('blog-filter--active'); btn.setAttribute('aria-selected', 'true');
+            cards.forEach(card => { card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none'; });
+          });
+        });
+      })();
+    </script>
+
+    <!-- Waitlist (Blogs + Footer) -->
+    <script>
+      (() => {
+        async function submitEmail(email, source) {
+          try {
+            const resp = await fetch("/api/waitlist", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, source })
+            });
+            const data = await resp.json();
+            return data.ok;
+          } catch (_) { return false; }
+        }
+
+        function setup(formId, inputId, successId, errorId, source) {
+          const form = document.getElementById(formId);
+          if (!form) return;
+          const input = document.getElementById(inputId);
+          const submitBtn = form.querySelector(".waitlist__submit");
+          const success = document.getElementById(successId);
+          const error = document.getElementById(errorId);
+          form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = input.value.trim();
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { error.textContent = "Please enter a valid email address."; error.style.display = "block"; return; }
+            error.style.display = "none"; submitBtn.textContent = "Sending..."; submitBtn.disabled = true;
+            const ok = await submitEmail(email, source);
+            if (ok) { form.style.display = "none"; success.style.display = "block"; }
+            else { error.textContent = "Something went wrong. Please try again."; error.style.display = "block"; submitBtn.disabled = false; }
+          });
+        }
+
+        setup("waitlistFormBlog", "waitlistEmailBlog", "waitlistSuccessBlog", "waitlistErrorBlog", "Blogs");
+        setup("waitlistFormFooter", "waitlistEmailFooter", "waitlistSuccessFooter", "waitlistErrorFooter", "Blogs");
+      })();
+    </script>
   </body>
 </html>

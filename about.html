@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -25,7 +25,7 @@
     <!-- Nav Ribbon -->
     <header class="top-ribbon" aria-label="Primary navigation">
       <a class="brand" href="./index.html#hero" aria-label="HoneySleep home">
-        <img class="brand__text" src="./logo_text.png" alt="HoneySleep" />
+        <span class="brand__text">HoneySleep</span>
       </a>
       <nav class="nav-links" aria-label="Site pages">
         <a class="nav-link" href="./product.html">Product</a>
@@ -193,61 +193,34 @@
       </footer>
     </div>
 
-    <!-- Waitlist Script -->
     <script>
       (() => {
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQbO6m3_LerO7w4s-tCNcxxXpcfrExXzbJyl6lHvuiUEN7aZm2xpdypB5EJX1P_eQl/exec";
         const form = document.getElementById("waitlistFormFooter");
         const input = document.getElementById("waitlistEmailFooter");
         const submitBtn = form.querySelector(".waitlist__submit");
         const success = document.getElementById("waitlistSuccessFooter");
         const error = document.getElementById("waitlistErrorFooter");
-        const FALLBACK_KEY = "HoneySleep_waitlist";
-
-        function saveFallback(email) {
-          try {
-            const list = JSON.parse(localStorage.getItem(FALLBACK_KEY) || "[]");
-            list.push({ email, at: new Date().toISOString() });
-            localStorage.setItem(FALLBACK_KEY, JSON.stringify(list));
-          } catch (_) {}
-        }
 
         async function submitEmail(email) {
-          if (GOOGLE_SCRIPT_URL) {
-            try {
-              await fetch(GOOGLE_SCRIPT_URL + "?email=" + encodeURIComponent(email), { mode: "no-cors" });
-              saveFallback(email);
-              return true;
-            } catch (_) {
-              saveFallback(email);
-              return true;
-            }
-          }
-          saveFallback(email);
-          return true;
+          try {
+            const resp = await fetch("/api/waitlist", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, source: "About" })
+            });
+            const data = await resp.json();
+            return data.ok;
+          } catch (_) { return false; }
         }
 
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
           const email = input.value.trim();
-          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            error.textContent = "Please enter a valid email address.";
-            error.style.display = "block";
-            return;
-          }
-          error.style.display = "none";
-          submitBtn.textContent = "Sending...";
-          submitBtn.disabled = true;
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { error.textContent = "Please enter a valid email address."; error.style.display = "block"; return; }
+          error.style.display = "none"; submitBtn.textContent = "Sending..."; submitBtn.disabled = true;
           const ok = await submitEmail(email);
-          if (ok) {
-            form.style.display = "none";
-            success.style.display = "block";
-          } else {
-            error.textContent = "Something went wrong. Please try again.";
-            error.style.display = "block";
-            submitBtn.textContent = "Get Early Access";
-            submitBtn.disabled = false;
-          }
+          if (ok) { form.style.display = "none"; success.style.display = "block"; }
+          else { error.textContent = "Something went wrong. Please try again."; error.style.display = "block"; submitBtn.textContent = "Get Early Access"; submitBtn.disabled = false; }
         });
       })();
     </script>
