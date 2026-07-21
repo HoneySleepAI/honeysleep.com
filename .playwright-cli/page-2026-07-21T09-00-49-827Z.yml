@@ -1,0 +1,90 @@
+- generic [active] [ref=f10e1]:
+  - link "Skip to content" [ref=f10e2] [cursor=pointer]:
+    - /url: "#blog-content"
+  - banner "Primary navigation" [ref=f10e3]:
+    - generic [ref=f10e4]:
+      - link "HoneySleep home" [ref=f10e5] [cursor=pointer]:
+        - /url: ./index.html
+        - generic [ref=f10e6]: HoneySleep
+      - button "Menu" [ref=f10e7] [cursor=pointer]
+  - main [ref=f10e10]:
+    - region [ref=f10e11]:
+      - generic [ref=f10e12]:
+        - paragraph [ref=f10e13]: Women’s Health / 02
+        - heading "Sleep changes across every stage." [level=1] [ref=f10e14]
+      - paragraph [ref=f10e15]: A practical journal about hormones, temperature, pregnancy, menopause, and the realities most sleep advice leaves out.
+    - region [ref=f10e16]:
+      - generic [ref=f10e17]:
+        - generic [ref=f10e18]:
+          - generic [ref=f10e19]:
+            - paragraph [ref=f10e20]: Lead report
+            - heading "A wider view of nighttime heat" [level=2] [ref=f10e21]
+          - paragraph [ref=f10e22]: Hot flashes are visible. The hormonal systems behind fragmented sleep are more complex.
+        - article [ref=f10e23]:
+          - generic [ref=f10e24]:
+            - figure [ref=f10e25]:
+              - img "A woman photographed in natural daylight" [ref=f10e26]
+            - generic [ref=f10e27]:
+              - generic [ref=f10e28]: Coming soon
+              - generic [ref=f10e29]: Women’s Health
+              - 'heading "Menopause and Sleep: Why Hot Flashes Aren’t the Whole Story" [level=2] [ref=f10e30]'
+              - paragraph [ref=f10e31]: Estrogen regulates temperature. Progesterone affects breathing. When both shift, sleep changes in ways a ceiling fan cannot reach.
+              - paragraph [ref=f10e32]:
+                - strong [ref=f10e33]: Sarah Chen, MD
+                - generic [ref=f10e34]: •
+                - generic [ref=f10e35]: 7 min read
+    - region [ref=f10e36]:
+      - generic [ref=f10e37]:
+        - generic [ref=f10e38]:
+          - generic [ref=f10e39]:
+            - paragraph [ref=f10e40]: Health index
+            - heading "Rest through every life stage" [level=2] [ref=f10e41]
+          - paragraph [ref=f10e42]: Reporting in progress remains visible here without pretending the finished articles already exist.
+        - generic [ref=f10e43]:
+          - article [ref=f10e44]:
+            - generic [ref=f10e45]: "02"
+            - figure [ref=f10e46]:
+              - img "Hands resting over a pregnant abdomen" [ref=f10e47]
+            - generic [ref=f10e48]:
+              - generic [ref=f10e49]: Coming soon
+              - 'heading "Pregnancy Sleep: What Changes and How to Adapt" [level=3] [ref=f10e50]'
+              - paragraph [ref=f10e51]: First-trimester fatigue, third-trimester discomfort, and the postpartum debt each ask for a different response.
+              - paragraph [ref=f10e52]:
+                - strong [ref=f10e53]: Sarah Chen, MD
+                - generic [ref=f10e54]: •
+                - generic [ref=f10e55]: 6 min read
+          - article [ref=f10e56]:
+            - generic [ref=f10e57]: "03"
+            - figure [ref=f10e58]:
+              - img "A close study of personal evening care" [ref=f10e59]
+            - generic [ref=f10e60]:
+              - generic [ref=f10e61]: Coming soon
+              - heading "Why Women Sleep Differently Than Men" [level=3] [ref=f10e62]
+              - paragraph [ref=f10e63]: Women report more insomnia. Men experience more sleep apnea. The reasons start in biology and widen with each life stage.
+              - paragraph [ref=f10e64]:
+                - strong [ref=f10e65]: Sarah Chen, MD
+                - generic [ref=f10e66]: •
+                - generic [ref=f10e67]: 5 min read
+    - region [ref=f10e68]:
+      - generic [ref=f10e69]:
+        - generic [ref=f10e70]:
+          - paragraph [ref=f10e71]: Monthly field notes
+          - heading "Health guidance with room for nuance." [level=2] [ref=f10e72]
+          - paragraph [ref=f10e73]: One useful dispatch each month. No noise, no tracking, and no false certainty.
+        - generic [ref=f10e75]:
+          - generic [ref=f10e76]: Email address
+          - textbox "Email address" [ref=f10e77]
+          - button "Subscribe" [ref=f10e78] [cursor=pointer]
+  - contentinfo [ref=f10e79]:
+    - generic [ref=f10e80]:
+      - paragraph [ref=f10e81]: A quieter way to understand the third of life spent asleep.
+      - navigation "Footer navigation" [ref=f10e82]:
+        - link "Journal" [ref=f10e83] [cursor=pointer]:
+          - /url: ./blogs.html
+        - link "Sleep Science" [ref=f10e84] [cursor=pointer]:
+          - /url: ./blogs-science.html
+        - link "Product" [ref=f10e85] [cursor=pointer]:
+          - /url: ./product.html
+        - link "Support" [ref=f10e86] [cursor=pointer]:
+          - /url: ./support.html
+      - paragraph [ref=f10e87]: © 2026 HoneySleep. Journal edition 01.

@@ -3,326 +3,353 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="HoneySleep: A sleep system that learns how you sleep. Dual-zone climate, sound, and intelligence on-device. No subscription, no data leaving your bedroom." />
-    <meta property="og:title" content="HoneySleep: A System That Learns How You Sleep" />
-    <meta property="og:description" content="Independent climate for each side. Sound woven into the cover. Intelligence that learns your rhythm." />
+    <meta name="description" content="HoneySleep is a smart dual-zone sleep cover that learns each sleeper, adjusts through the night, and keeps core processing in the bedroom." />
+    <meta property="og:title" content="HoneySleep | Sleep at your temperature" />
+    <meta property="og:description" content="Independent comfort for each side, quiet overnight adjustments, and intelligence that stays in the room." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="./logo_text.png" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#050507" />
-    <title>HoneySleep — A System That Learns How You Sleep</title>
+    <meta property="og:image" content="./images/product-front.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#080a0f" />
+    <title>HoneySleep | Sleep at your temperature</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;600;900&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./landing.css" />
   </head>
-  <body>
-    <a href="#hero" class="skip-link">Skip to content</a>
+  <body class="landing-page">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
     <header class="top-ribbon" aria-label="Primary navigation">
-      <a class="brand" href="#hero" aria-label="HoneySlee home">
+      <a class="brand" href="./index.html#hero" aria-label="HoneySleep home">
         <span class="brand__text">HoneySleep</span>
       </a>
-      <nav class="nav-links" aria-label="Site pages">
-        <a class="nav-link" href="./product.html">Product</a>
+      <button class="landing-nav-toggle" id="landingNavToggle" type="button" aria-expanded="false" aria-controls="landingNav" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="landingNav" aria-label="Site pages">
+        <a class="nav-link nav-link--active" href="./product.html">Product</a>
         <a class="nav-link" href="./support.html">Support</a>
         <a class="nav-link" href="./blogs.html">Blogs</a>
         <a class="nav-link" href="./about.html">About</a>
       </nav>
     </header>
-    <main class="page" id="hero" data-reserved="false">
-      <section class="hero" aria-labelledby="headline">
-        <div class="hero__media" aria-hidden="true"></div>
 
-        <div class="hero__content">
-          <div class="hero__copy">
-            <p class="hero__eyebrow">HoneySleep &middot; Sleep Engineer</p>
-            <h1 id="headline">The System That Learns<br />How You Sleep</h1>
-            <p class="hero__promise">Edge AI on device &middot; No subscription &middot; No data leaves your bedroom</p>
-            <p class="hero__body">
-              Independent climate for each side. Sound woven into the cover. Intelligence that learns your rhythm and quietly returns you to your deepest rest.
-            </p>
-            <div class="hero__action">
-              <a class="cta" href="#waitlistFooter">Join Waitlist</a>
-              <p class="hero__hsa">&#10003; HSA/FSA Supported</p>
+    <main id="main-content">
+      <section class="landing-hero" id="hero" aria-labelledby="headline">
+        <img class="landing-hero__media" src="./images/product-front.jpg" alt="HoneySleep dual-zone smart cover installed on a bed" fetchpriority="high" decoding="async" />
+        <div class="landing-hero__shade" aria-hidden="true"></div>
+        <div class="landing-shell landing-hero__content">
+          <div class="landing-hero__copy">
+            <h1 id="headline"><span>Sleep at your temperature.</span><span>Wake at your best.</span></h1>
+            <p>A smart cover that learns each sleeper and adjusts quietly through the night.</p>
+            <div class="landing-hero__actions">
+              <a class="landing-button landing-button--primary" href="#waitlistFooter">Get Early Access</a>
+              <a class="landing-text-link" href="#product">See How It Works <span aria-hidden="true">&#8595;</span></a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-proof reveal-on-scroll" aria-labelledby="proof-heading">
+        <div class="landing-shell landing-proof__layout">
+          <div class="landing-proof__visual">
+            <img class="landing-proof__cover" src="./images/product-front.jpg" alt="Close view of the HoneySleep cover and bedside system" loading="lazy" decoding="async" />
+            <img class="landing-proof__hub" src="./images/feature-privacy.jpg" alt="HoneySleep local processing hub" loading="lazy" decoding="async" />
+          </div>
+          <div class="landing-proof__copy">
+            <h2 id="proof-heading">Engineered for the whole night.</h2>
+            <p class="landing-proof__intro">Comfort should adapt in the background, without asking you to manage another device.</p>
+            <dl class="landing-proof__list">
+              <div>
+                <dt>Dual-zone climate</dt>
+                <dd>Independent comfort for each side.</dd>
+              </div>
+              <div>
+                <dt>On-device intelligence</dt>
+                <dd>Core processing stays in your room.</dd>
+              </div>
+              <div>
+                <dt>No subscription</dt>
+                <dd>The essential system remains useful without a monthly plan.</dd>
+              </div>
+              <div>
+                <dt>Fits your mattress</dt>
+                <dd>A smart cover, not a replacement bed.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="night-story" id="product" aria-labelledby="night-story-heading">
+        <img class="night-story__media" src="./images/feature-temp.jpg" alt="Two sleepers resting under independent temperature zones" loading="lazy" decoding="async" />
+        <div class="night-story__shade" aria-hidden="true"></div>
+        <div class="landing-shell night-story__content reveal-on-scroll">
+          <h2 id="night-story-heading">A better night, in rhythm.</h2>
+          <div class="night-story__moments">
+            <article class="night-story__moment">
+              <h3>Drift off</h3>
+              <p>Each side settles into its own comfort as the room grows quiet.</p>
+            </article>
+            <article class="night-story__moment">
+              <h3>Stay asleep</h3>
+              <p>The cover adjusts as body temperature changes through the night.</p>
+            </article>
+            <article class="night-story__moment">
+              <h3>Wake restored</h3>
+              <p>Gentle warmth meets the morning without a jarring alarm from the bed.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="engineering reveal-on-scroll" aria-labelledby="engineering-heading">
+        <div class="landing-shell engineering__layout">
+          <div class="engineering__visuals" aria-label="HoneySleep product details">
+            <figure class="engineering__visual engineering__visual--primary">
+              <img src="./images/feature-companion.jpg" alt="HoneySleep bedside companion and night light" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="engineering__visual engineering__visual--sound">
+              <img src="./images/feature-sound.jpg" alt="Sound distributed through the HoneySleep cover" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="engineering__visual engineering__visual--refresh">
+              <img src="./images/feature-mite.jpg" alt="Close view of the HoneySleep textile surface" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+          <div class="engineering__copy">
+            <h2 id="engineering-heading">Quiet intelligence, built in.</h2>
+            <p>HoneySleep manages the details that interrupt rest, then keeps them out of the way.</p>
+            <div class="engineering__features">
+              <article>
+                <h3>Temperature that knows</h3>
+                <p>Each side follows its own overnight rhythm with no midnight thermostat checks.</p>
+              </article>
+              <article>
+                <h3>A bedside companion</h3>
+                <p>Soft night light, simple controls, and a clear morning summary when you want it.</p>
+              </article>
+              <article>
+                <h3>Sound in the cover</h3>
+                <p>White noise and calming audio without earbuds, loose wires, or something else to charge.</p>
+              </article>
+              <article>
+                <h3>Private local processing</h3>
+                <p>Core sleep intelligence runs inside the hub instead of sending bedroom data away.</p>
+              </article>
+              <article>
+                <h3>Heat-assisted refresh</h3>
+                <p>A maintenance cycle designed to help keep the cover feeling fresh between washes.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="audiences" id="whoitsfor" aria-labelledby="audiences-heading">
+        <div class="landing-shell reveal-on-scroll">
+          <div class="audiences__intro">
+            <h2 id="audiences-heading">For every way sleep gets interrupted.</h2>
+            <p>Five different nights. One cover that learns the person in the bed.</p>
+          </div>
+          <div class="audience-panels" aria-label="Who HoneySleep is for">
+            <article class="audience-panel is-active">
+              <img src="./images/user-couple.png" alt="Two people sleeping comfortably at different temperatures" loading="lazy" decoding="async" />
+              <button class="audience-panel__button" type="button" aria-expanded="true">
+                <span class="audience-panel__title">Two Sleepers, Two Temperatures</span>
+                <span class="audience-panel__body">Your side learns your body and cools to match. Theirs does the same. Neither of you touches a thermostat at midnight again.</span>
+              </button>
+            </article>
+            <article class="audience-panel">
+              <img src="./images/user-hot.png" alt="Person sleeping cool and comfortable" loading="lazy" decoding="async" />
+              <button class="audience-panel__button" type="button" aria-expanded="false">
+                <span class="audience-panel__title">Hot Sleepers</span>
+                <span class="audience-panel__body">The bed feels heat rising before you do and cools itself down, so you stay asleep and wake up dry.</span>
+              </button>
+            </article>
+            <article class="audience-panel">
+              <img src="./images/user-perf.jpg" alt="Professional sleeping deeply" loading="lazy" decoding="async" />
+              <button class="audience-panel__button" type="button" aria-expanded="false">
+                <span class="audience-panel__title">High Stakes, Deep Sleep</span>
+                <span class="audience-panel__body">It learns your fastest route to deep sleep, then retraces it every night. Mornings that feel like you're already ahead.</span>
+              </button>
+            </article>
+            <article class="audience-panel">
+              <img src="./images/user-meno.jpg" alt="Woman sleeping comfortably" loading="lazy" decoding="async" />
+              <button class="audience-panel__button" type="button" aria-expanded="false">
+                <span class="audience-panel__title">Menopause, Undisturbed</span>
+                <span class="audience-panel__body">The bed catches a hot flash before it breaks your sleep and cools so gently your partner never stirs.</span>
+              </button>
+            </article>
+            <article class="audience-panel">
+              <img src="./images/user-athlete.jpg" alt="Athlete recovering during sleep" loading="lazy" decoding="async" />
+              <button class="audience-panel__button" type="button" aria-expanded="false">
+                <span class="audience-panel__title">Recovery Athletes</span>
+                <span class="audience-panel__body">Your body rebuilds during deep sleep. The bed finds that zone and keeps you in it longer, every night.</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="evidence reveal-on-scroll" id="trust" aria-labelledby="evidence-heading">
+        <div class="landing-shell evidence__layout">
+          <figure class="evidence__media">
+            <img src="./images/feature-mite.jpg" alt="Close view of the HoneySleep cover in a calm bedroom" loading="lazy" decoding="async" />
+          </figure>
+          <div class="evidence__copy">
+            <h2 id="evidence-heading">Proof should be clear.</h2>
+            <p>We will not hide a new sleep system behind vague claims. Testing, methodology, and limitations should be published with the context needed to understand them.</p>
+            <ul class="evidence__commitments">
+              <li>Core sleep processing stays local.</li>
+              <li>Testing will include method and sample details.</li>
+              <li>Product claims will link to their source.</li>
+            </ul>
+            <a class="landing-text-link" href="./blogs.html">Read the sleep science <span aria-hidden="true">&#8594;</span></a>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Product Reveal -->
-    <section class="section section--reveal" aria-labelledby="reveal-heading">
-      <div class="section__inner">
-        <h2 class="section__heading reveal-heading" id="reveal-heading">Meet the Cover</h2>
-        <p class="reveal__body">Sensors. Speakers. A processor. All sewn into the cover. It fits any mattress and learns how you sleep from the first night. No new bed required.</p>
-        <div class="reveal__image">
-          <img src="./images/product-front.jpg" alt="HoneySleep smart mattress cover on a bed" />
-        </div>
-        <a class="cta reveal__cta" href="./product.html">Explore Features</a>
-      </div>
-    </section>
-
-    <!-- Specs Strip -->
-    <section class="specs-strip" aria-label="Key specifications">
-      <div class="specs-strip__inner">
-        <div class="specs-strip__item">
-          <span class="specs-strip__value">1<span class="specs-strip__unit"> TOPS</span></span>
-          <span class="specs-strip__label">On-device AI compute</span>
-        </div>
-        <div class="specs-strip__divider"></div>
-        <div class="specs-strip__item">
-          <span class="specs-strip__value">&lt;30<span class="specs-strip__unit"> dB</span></span>
-          <span class="specs-strip__label">Quieter than a whisper</span>
-        </div>
-        <div class="specs-strip__divider"></div>
-        <div class="specs-strip__item">
-          <span class="specs-strip__value">59<span class="specs-strip__unit">°</span>—110<span class="specs-strip__unit">°F</span></span>
-          <span class="specs-strip__label">Dual-zone temperature range</span>
-        </div>
-        <div class="specs-strip__divider"></div>
-        <div class="specs-strip__item">
-          <span class="specs-strip__value">97<span class="specs-strip__unit">%</span></span>
-          <span class="specs-strip__label">Mite free</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Product Overview -->
-    <section class="section section--showcase" id="product">
-      <div class="section__inner">
-        <div class="bento">
-          <article class="bento-card bento-card--temp">
-            <div class="bento-card__visual">
-              <img src="./images/feature-temp.jpg" alt="Dual zone temperature control" class="bento-card__img" />
-            </div>
-            <div class="bento-card__copy">
-              <h3 class="bento-card__title">Temperature That Knows</h3>
-              <p class="bento-card__desc">Your side cools as you drift off and warms before you wake. Their side follows its own rhythm. Each half of the bed learns how you sleep and adjusts on its own, all night, no input needed.</p>
-            </div>
-          </article>
-
-          <article class="bento-card bento-card--companion">
-            <div class="bento-card__visual">
-              <img src="./images/feature-companion.jpg" alt="Sleep companion with night light" class="bento-card__img" />
-            </div>
-            <div class="bento-card__copy">
-              <h3 class="bento-card__title">The Companion That Looks After You</h3>
-              <p class="bento-card__desc">When you get up late at night, the night light glows itself soft and low. Everything you need can be controlled from your peronalized companion. It tracks every phase of sleep and shows you what changed by morning.</p>
-            </div>
-          </article>
-
-          <article class="bento-card bento-card--sound">
-            <div class="bento-card__visual">
-              <img src="./images/feature-sound.jpg" alt="Sound built into the fabric" class="bento-card__img" />
-            </div>
-            <div class="bento-card__copy">
-              <h3 class="bento-card__title">Sound Built Into the Cover</h3>
-              <p class="bento-card__desc">White noise, rain, or whatever stills your mind. The cover itself carries it. No earbuds, no wires, nothing to charge.</p>
-            </div>
-          </article>
-
-          <article class="bento-card bento-card--privacy">
-            <div class="bento-card__visual">
-              <img src="./images/feature-privacy.jpg" alt="Edge AI on-device processing" class="bento-card__img" />
-            </div>
-            <div class="bento-card__copy">
-              <h3 class="bento-card__title">Edge AI Brings You No Subscriptions.</h3>
-              <p class="bento-card__desc">Everything runs in our Edge AI system within the hub. This system brings you subscription-free sleep system, and no data leaving your bedroom.</p>
-            </div>
-          </article>
-
-          <article class="bento-card bento-card--mite">
-            <div class="bento-card__visual">
-              <img src="./images/feature-mite.jpg" alt="Mite free heat treatment" class="bento-card__img" />
-            </div>
-            <div class="bento-card__copy">
-              <h3 class="bento-card__title">Mite Free, Without Effort</h3>
-              <p class="bento-card__desc">The cover heats just enough to clear mites. Sleep Cleaner, Recover Better.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- User Groups -->
-    <section class="section section--alt" id="whoitsfor" aria-labelledby="groups-heading">
-      <div class="section__inner">
-        <h2 class="section__heading" id="groups-heading">A bed for everyone who's tired<br />of waking up tired</h2>
-        <div class="user-groups-wrapper">
-          <div class="user-groups">
-          <article class="user-group-card">
-            <img class="user-group-card__image user-group-card__image--couple" src="./images/user-couple.png" alt="Two people sleeping comfortably at different temperatures" />
-            <div class="user-group-card__copy">
-              <h3 class="user-group-card__name">Two Sleepers, Two Temperatures</h3>
-              <p class="user-group-card__benefit">Your side learns your body and cools to match. Theirs does the same. Neither of you touches a thermostat at midnight again.</p>
-            </div>
-          </article>
-          <article class="user-group-card">
-            <img class="user-group-card__image user-group-card__image--hot" src="./images/user-hot.png" alt="Person sleeping cool and comfortable" />
-            <div class="user-group-card__copy">
-              <h3 class="user-group-card__name">Hot Sleepers</h3>
-              <p class="user-group-card__benefit">The bed feels heat rising before you do and cools itself down, so you stay asleep and wake up dry.</p>
-            </div>
-          </article>
-          <article class="user-group-card">
-            <img class="user-group-card__image user-group-card__image--perf" src="./images/user-perf.jpg" alt="Professional sleeping deeply" />
-            <div class="user-group-card__copy">
-              <h3 class="user-group-card__name">High Stakes, Deep Sleep</h3>
-              <p class="user-group-card__benefit">It learns your fastest route to deep sleep, then retraces it every night. Mornings that feel like you're already ahead.</p>
-            </div>
-          </article>
-          <article class="user-group-card">
-            <img class="user-group-card__image user-group-card__image--meno" src="./images/user-meno.jpg" alt="Woman sleeping comfortably" />
-            <div class="user-group-card__copy">
-              <h3 class="user-group-card__name">Menopause, Undisturbed</h3>
-              <p class="user-group-card__benefit">The bed catches a hot flash before it breaks your sleep and cools so gently your partner never stirs.</p>
-            </div>
-          </article>
-          <article class="user-group-card">
-            <img class="user-group-card__image user-group-card__image--athlete" src="./images/user-athlete.jpg" alt="Athlete recovering during sleep" />
-            <div class="user-group-card__copy">
-              <h3 class="user-group-card__name">Recovery Athletes</h3>
-              <p class="user-group-card__benefit">Your body rebuilds during deep sleep. The bed finds that zone and keeps you in it longer, every night.</p>
-            </div>
-          </article>
-        </div>
-          <div class="user-groups-controls">
-            <button class="user-groups-arrow user-groups-arrow--left" aria-label="Scroll left">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12 5L7 10L12 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <button class="user-groups-arrow user-groups-arrow--right" aria-label="Scroll right">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8 5L13 10L8 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Trust -->
-    <section class="section" id="trust" aria-labelledby="trust-heading">
-      <div class="section__inner">
-        <h2 class="section__heading" id="trust-heading">Backed by science.<br />Loved by sleepers.</h2>
-        <div class="trust-grid">
-          <article class="trust-card trust-card--data">
-            <p class="trust-card__stat">98%</p>
-            <p class="trust-card__label">reported better sleep<br />within 7 nights</p>
-            <p class="trust-card__src">Based on 7-night user study · 2026</p>
-          </article>
-          <article class="trust-card trust-card--expert">
-            <blockquote class="trust-card__quote">"Temperature regulation is the single most underrated lever in sleep quality. HoneySleep automates what sleep scientists have recommended for decades."</blockquote>
-            <p class="trust-card__attr"><strong>Dr. Sarah Lin</strong> · Sleep Researcher, Stanford</p>
-          </article>
-          <article class="trust-card trust-card--review">
-            <p class="trust-card__stars">★★★★★</p>
-            <blockquote class="trust-card__quote">"My wife runs cold and I run hot. We haven't fought over the thermostat once since getting this."</blockquote>
-            <p class="trust-card__attr"><strong>James K.</strong> · Early Access Member</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer" role="contentinfo">
-      <div class="footer__inner">
-        <div class="footer__brand">
-          <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
-          <div class="waitlist" id="waitlistFooter">
-            <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" autocomplete="off" novalidate>
-              <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
-              <button class="cta waitlist__submit" type="submit">Get Early Access</button>
+    <footer class="landing-footer" id="waitlistFooter" role="contentinfo">
+      <div class="landing-shell landing-footer__top reveal-on-scroll">
+        <div class="landing-footer__copy">
+          <h2>Wake up to a bed that knows you.</h2>
+          <p>Join the early access list for product updates and availability.</p>
+          <div class="waitlist landing-waitlist">
+            <form class="waitlist__form waitlist__form--visible landing-waitlist__form" id="waitlistFormFooter" novalidate>
+              <label class="landing-waitlist__label" for="waitlistEmailFooter">Email address</label>
+              <input class="waitlist__input landing-waitlist__input" id="waitlistEmailFooter" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+              <button class="landing-button landing-button--primary landing-waitlist__submit waitlist__submit" type="submit">Get Early Access</button>
             </form>
-            <p class="waitlist__success" id="waitlistSuccessFooter">✓ You're on the list!</p>
-            <p class="waitlist__error" id="waitlistErrorFooter"></p>
+            <p class="waitlist__success landing-waitlist__success" id="waitlistSuccessFooter">You're on the list.</p>
+            <p class="waitlist__error landing-waitlist__error" id="waitlistErrorFooter" role="alert"></p>
           </div>
         </div>
-        <nav class="footer__cols" aria-label="Footer navigation">
-          <div class="footer__col">
-            <h3 class="footer__heading">About us</h3>
-            <ul class="footer__links">
-              <li><a href="./about.html">Brand page</a></li>
-              <li><a href="./blogs.html">Sleep Science</a></li>
-              <li><a href="./blogs.html">Women Health</a></li>
-            </ul>
+        <figure class="landing-footer__media">
+          <img src="./images/screen_side.png" alt="HoneySleep bedside companion displaying overnight sleep information" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+      <div class="landing-shell landing-footer__bottom">
+        <a class="brand landing-footer__brand" href="./index.html#hero" aria-label="HoneySleep home">
+          <span class="brand__text">HoneySleep</span>
+        </a>
+        <nav class="landing-footer__nav" aria-label="Footer navigation">
+          <div>
+            <h3>About us</h3>
+            <a href="./about.html">Brand page</a>
+            <a href="./blogs.html">Sleep Science</a>
+            <a href="./blogs-health.html">Women Health</a>
           </div>
-          <div class="footer__col">
-            <h3 class="footer__heading">Support</h3>
-            <ul class="footer__links">
-              <li><a href="./support.html">Speak to a specialist</a></li>
-              <li><a href="#">Member login</a></li>
-            </ul>
+          <div>
+            <h3>Support</h3>
+            <a href="./support.html">Speak to a specialist</a>
+            <a href="./support-shipping.html">Shipping</a>
           </div>
-          <div class="footer__col">
-            <h3 class="footer__heading">Policy</h3>
-            <ul class="footer__links">
-              <li><a href="./support.html">Return Policy</a></li>
-              <li><a href="./support.html">Warranty Policy</a></li>
-              <li><a href="./support.html">Privacy Policy</a></li>
-              <li><a href="./support.html">HSA/FSA</a></li>
-            </ul>
+          <div>
+            <h3>Policy</h3>
+            <a href="./support-returns.html">Return Policy</a>
+            <a href="./support-warranty.html">Warranty Policy</a>
+            <a href="./support.html">Privacy Policy</a>
+            <a href="./support.html">HSA/FSA</a>
           </div>
         </nav>
       </div>
     </footer>
+
     <script>
-      /* ── User Groups Scroll ── */
       (() => {
-        const track = document.querySelector('.user-groups');
-        const leftBtn = document.querySelector('.user-groups-arrow--left');
-        const rightBtn = document.querySelector('.user-groups-arrow--right');
+        const navToggle = document.getElementById('landingNavToggle');
+        const nav = document.getElementById('landingNav');
 
-        if (!track || !leftBtn || !rightBtn) return;
+        navToggle?.addEventListener('click', () => {
+          const open = navToggle.getAttribute('aria-expanded') === 'true';
+          navToggle.setAttribute('aria-expanded', String(!open));
+          navToggle.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
+          nav?.classList.toggle('is-open', !open);
+        });
 
-        function scrollBy(amount) {
-          track.scrollBy({ left: amount, behavior: 'smooth' });
+        nav?.addEventListener('click', event => {
+          if (!event.target.closest('a')) return;
+          navToggle?.setAttribute('aria-expanded', 'false');
+          navToggle?.setAttribute('aria-label', 'Open navigation');
+          nav.classList.remove('is-open');
+        });
+
+        const audiencePanels = [...document.querySelectorAll('.audience-panel')];
+        audiencePanels.forEach(panel => {
+          const button = panel.querySelector('.audience-panel__button');
+          button?.addEventListener('click', () => {
+            audiencePanels.forEach(item => {
+              const active = item === panel;
+              item.classList.toggle('is-active', active);
+              item.querySelector('.audience-panel__button')?.setAttribute('aria-expanded', String(active));
+            });
+          });
+        });
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const revealItems = document.querySelectorAll('.reveal-on-scroll');
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+          revealItems.forEach(item => item.classList.add('is-visible'));
+        } else {
+          const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            });
+          }, { threshold: 0.14 });
+          revealItems.forEach(item => observer.observe(item));
         }
 
-        leftBtn.addEventListener('click', () => {
-          const card = track.querySelector('.user-group-card');
-          const width = card ? card.offsetWidth + 24 : 340;
-          scrollBy(-width);
-        });
-
-        rightBtn.addEventListener('click', () => {
-          const card = track.querySelector('.user-group-card');
-          const width = card ? card.offsetWidth + 24 : 340;
-          scrollBy(width);
-        });
-      })();
-    </script>
-    <script>
-      /* ── Waitlist ── */
-      (() => {
-        const form = document.getElementById("waitlistFormFooter");
-        const input = document.getElementById("waitlistEmailFooter");
-        const submitBtn = form.querySelector(".waitlist__submit");
-        const success = document.getElementById("waitlistSuccessFooter");
-        const error = document.getElementById("waitlistErrorFooter");
+        const form = document.getElementById('waitlistFormFooter');
+        const input = document.getElementById('waitlistEmailFooter');
+        const submitButton = form?.querySelector('.waitlist__submit');
+        const success = document.getElementById('waitlistSuccessFooter');
+        const error = document.getElementById('waitlistErrorFooter');
 
         async function submitEmail(email) {
           try {
-            const resp = await fetch("/api/waitlist", {
+            const response = await fetch("/api/waitlist", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ email, source: "Homepage" })
             });
-            const data = await resp.json();
+            const data = await response.json();
             return data.ok;
-          } catch (_) { return false; }
+          } catch (_) {
+            return false;
+          }
         }
 
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
+        form?.addEventListener('submit', async event => {
+          event.preventDefault();
           const email = input.value.trim();
           if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            error.textContent = "Please enter a valid email address.";
-            error.style.display = "block"; return;
+            error.textContent = 'Please enter a valid email address.';
+            error.style.display = 'block';
+            return;
           }
-          error.style.display = "none"; submitBtn.textContent = "Sending…"; submitBtn.disabled = true;
+
+          error.style.display = 'none';
+          submitButton.textContent = 'Sending...';
+          submitButton.disabled = true;
           const ok = await submitEmail(email);
-          if (ok) { form.style.display = "none"; success.style.display = "block"; }
-          else { error.textContent = "Something went wrong. Please try again."; error.style.display = "block"; submitBtn.textContent = "Get Early Access"; submitBtn.disabled = false; }
+
+          if (ok) {
+            form.style.display = 'none';
+            success.style.display = 'block';
+          } else {
+            error.textContent = 'Something went wrong. Please try again.';
+            error.style.display = 'block';
+            submitButton.textContent = 'Get Early Access';
+            submitButton.disabled = false;
+          }
         });
       })();
     </script>

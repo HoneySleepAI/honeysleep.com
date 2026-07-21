@@ -3,226 +3,167 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="HoneySleep was started in 2025 by Tony Zhao, from a small office in Shenzhen. Four people, one belief: great sleep should be private, intelligent, and yours." />
-    <meta property="og:title" content="About | HoneySleep" />
-    <meta property="og:description" content="Four people in Shenzhen building sleep tech that stays local. No cloud, no subscription, no data leaving your bedroom." />
+    <meta name="description" content="HoneySleep is a US sleep technology company founded by Tony Zhao in 2025. We build private, intelligent sleep systems that work quietly in the bedroom." />
+    <meta property="og:title" content="About HoneySleep" />
+    <meta property="og:description" content="The founder story, mission, and principles behind a more private and intelligent way to sleep." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="./logo_text.png" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#050507" />
-    <title>About | HoneySleep</title>
+    <meta property="og:image" content="./images/product-front.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#070808" />
+    <title>About HoneySleep</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./about.css" />
+    <script src="./about.js" defer></script>
   </head>
-  <body>
-    <a href="#about-content" class="skip-link">Skip to content</a>
+  <body class="about-page">
+    <a class="about-skip-link" href="#about-content">Skip to content</a>
 
-    <!-- Nav Ribbon -->
-    <header class="top-ribbon" aria-label="Primary navigation">
-      <a class="brand" href="./index.html#hero" aria-label="HoneySleep home">
-        <span class="brand__text">HoneySleep</span>
-      </a>
-      <nav class="nav-links" aria-label="Site pages">
-        <a class="nav-link" href="./product.html">Product</a>
-        <a class="nav-link" href="./support.html">Support</a>
-        <a class="nav-link" href="./blogs.html">Blogs</a>
-        <a class="nav-link nav-link--active" href="./about.html">About</a>
-      </nav>
+    <header class="about-header" aria-label="Primary navigation">
+      <div class="about-header__inner">
+        <a class="about-brand" href="./index.html" aria-label="HoneySleep home">
+          <span class="about-brand__name">HoneySleep</span>
+          <span class="about-brand__descriptor">US sleep technology</span>
+        </a>
+        <button class="about-nav-toggle" type="button" aria-controls="about-navigation" aria-expanded="false">
+          <span class="about-nav-toggle__label">Menu</span>
+          <span class="about-nav-toggle__icon" aria-hidden="true"></span>
+        </button>
+        <nav class="about-navigation" id="about-navigation" aria-label="Site pages">
+          <a href="./product.html">Product</a>
+          <a href="./support.html">Support</a>
+          <a href="./blogs.html">Journal</a>
+          <a href="./about.html" aria-current="page">About</a>
+        </nav>
+      </div>
     </header>
 
-    <div id="about-content" style="position:relative; z-index:2; background:var(--bg);">
-
-      <!-- ════════════ HERO: Asymmetric Split ════════════ -->
-      <section class="about-hero" aria-labelledby="about-headline">
-        <div class="about-hero__grid">
-          <div class="about-hero__text">
-            <h1 class="about-hero__headline" id="about-headline">It started because one person couldn't sleep</h1>
-            <div class="about-hero__body">
-              <p>In mid 2025, Tony Zhao was tired of waking up tired. He tried the gadgets, the apps, the routines. The devices that showed real promise locked his sleep data behind a monthly fee. The simple ones didn't do enough.</p>
-              <p>So he started HoneySleep from a small office in Shenzhen's Nanshan District, with a team of four and a conviction: great sleep should be private, intelligent, and owned by the person doing the sleeping.</p>
-            </div>
-          </div>
-          <div class="about-hero__image">
-            <!-- TODO: Replace with Tony / workspace photo, 3:4 portrait -->
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=800&fit=crop&crop=entropy" alt="HoneySleep workspace in Shenzhen" class="about-hero__img" />
-            <div class="about-hero__image-caption">Nanshan District, Shenzhen</div>
+    <main id="about-content">
+      <section class="about-hero" aria-labelledby="about-title">
+        <figure class="about-hero__media">
+          <img src="./images/product-front.jpg" alt="HoneySleep temperature-regulating sleep system in a modern bedroom" width="1600" height="1200" />
+        </figure>
+        <div class="about-hero__scrim" aria-hidden="true"></div>
+        <div class="about-hero__content about-shell">
+          <p class="about-eyebrow">About HoneySleep</p>
+          <h1 id="about-title">HoneySleep</h1>
+          <div class="about-hero__statement">
+            <p>A <strong>US sleep technology company</strong> building a bedroom that understands what you need and responds without demanding your attention.</p>
+            <p>Private. Intelligent. Yours.</p>
           </div>
         </div>
       </section>
 
-      <!-- ════════════ BELIEFS: Editorial Bands ════════════ -->
-      <section class="section section--alt" aria-labelledby="beliefs-heading">
-        <div class="section__inner">
-          <p class="section__eyebrow">What We Believe</p>
-          <h2 class="section__heading" id="beliefs-heading" style="margin-bottom:80px; font-size:clamp(2.8rem,5vw,4.2rem); max-width:none; white-space:nowrap;">Three things that guide every decision we make</h2>
-
-          <!-- Belief 01 -->
-          <div class="about-belief-band">
-            <div class="about-belief-band__text">
-              <p class="about-belief-band__num">01</p>
-              <h3 class="about-belief-band__title">Privacy Is the Architecture</h3>
-              <p class="about-belief-band__desc">When data never leaves the device, there is nothing to leak, nothing to sell, and nothing to subpoena. That's not a privacy policy. That's physics. We designed the system so your sleep data stays in the room because it literally has nowhere else to go.</p>
-            </div>
-            <div class="about-belief-band__image">
-              <!-- TODO: Replace with processor / circuit detail shot -->
-              <img src="https://picsum.photos/seed/edge-processor/800/480" alt="Edge AI processor" class="about-belief-band__img" />
-            </div>
+      <section class="about-section" aria-labelledby="founder-title">
+        <div class="about-founder about-shell">
+          <div class="about-founder__copy">
+            <p class="about-kicker">The founder story / 2025</p>
+            <h2 id="founder-title">It started because one person couldn’t sleep</h2>
+            <p>In mid 2025, Tony Zhao was tired of waking up tired. He tried the gadgets, the apps, and the routines. The devices that showed real promise locked his sleep data behind a monthly fee. The simple ones did not do enough.</p>
+            <p>So he started HoneySleep with one conviction: great sleep should be private, intelligent, and owned by the person doing the sleeping.</p>
+            <p>The first product began with the problem he could feel every night: a sleep surface that trapped heat while asking an app to explain the consequences the next morning.</p>
           </div>
-
-          <!-- Belief 02 -->
-          <div class="about-belief-band about-belief-band--reverse">
-            <div class="about-belief-band__image">
-              <!-- TODO: Replace with clean bedroom / product lifestyle shot -->
-              <img src="https://picsum.photos/seed/clean-sleep/800/480" alt="Clean, calm bedroom" class="about-belief-band__img" />
-            </div>
-            <div class="about-belief-band__text">
-              <p class="about-belief-band__num">02</p>
-              <h3 class="about-belief-band__title">Intelligence shouldn't rent-seek</h3>
-              <p class="about-belief-band__desc">You buy the hardware once. The intelligence lives inside it. No monthly fee, no cloud dependency, no expired subscription standing between you and rest. A mattress doesn't charge you rent. Neither should the technology that makes it better.</p>
-            </div>
-          </div>
-
-          <!-- Belief 03 -->
-          <div class="about-belief-band">
-            <div class="about-belief-band__text">
-              <p class="about-belief-band__num">03</p>
-              <h3 class="about-belief-band__title">If You Notice It, We Failed</h3>
-              <p class="about-belief-band__desc">It's a biological need, not a SaaS metric. Building for it demands restraint. The technology should fade into the background, learn quietly, and leave you to your rest. If you notice the tech, we haven't done our job.</p>
-            </div>
-            <div class="about-belief-band__image">
-              <!-- TODO: Replace with peaceful sleeping photography -->
-              <img src="https://picsum.photos/seed/peaceful-rest/800/480" alt="Person sleeping peacefully" class="about-belief-band__img" />
-            </div>
-          </div>
+          <figure class="about-founder__media">
+            <img src="./images/user-hot.png" alt="A hot sleeper resting under light bedding" width="1200" height="1600" />
+            <figcaption class="about-founder__caption">The problem that started HoneySleep: waking up tired after another hot night.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- ════════════ MISSION: Statement + Wide Image ════════════ -->
-      <section class="section" aria-labelledby="mission-heading" style="padding-top:140px; padding-bottom:80px;">
-        <div class="section__inner">
-          <div class="about-mission">
-            <h2 class="about-mission__headline" id="mission-heading">A Bedroom Without a Phone</h2>
-            <div class="about-mission__body">
-              <p>The long bet is simple. As the system gets smarter, you bring fewer devices into the bedroom. No phone on the nightstand. No app to check. No dashboard to obsess over. Just a bed that knows what you need and does it quietly.</p>
-              <p>We're building toward a sleep environment that works as a concierge, not a gadget. You don't configure it. You don't optimize it. You just sleep. It handles the rest.</p>
-            </div>
+      <section class="about-company" aria-labelledby="company-title">
+        <div class="about-company__inner about-shell">
+          <div>
+            <p class="about-company__label">Company / United States</p>
+            <h2 id="company-title">Built for American bedrooms.</h2>
           </div>
-          <div class="about-mission__image">
-            <!-- TODO: Replace with real photo - a calm dark bedroom, companion on nightstand, no phone -->
-            <img src="https://picsum.photos/seed/calm-bedroom-night/1400/560" alt="A calm, dark bedroom with warm light, no phone on the nightstand" class="about-mission__img" />
-          </div>
+          <p class="about-company__copy">HoneySleep is a US company focused on one standard: sleep technology should earn its place in the bedroom. It must protect private data, work without a subscription, and become quieter as it becomes more capable.</p>
         </div>
       </section>
 
-      <!-- ════════════ TEAM: Image + Text Split ════════════ -->
-      <section class="section section--alt" aria-labelledby="team-heading" style="padding-top:120px; padding-bottom:120px;">
-        <div class="section__inner">
-          <div class="about-team">
-            <div class="about-team__image">
-              <!-- TODO: Replace with Shenzhen office / team photo -->
-              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&h=500&fit=crop&crop=entropy" alt="HoneySleep office in Nanshan, Shenzhen" class="about-team__img" />
+      <section class="about-section about-principles" aria-labelledby="principles-title">
+        <div class="about-shell">
+          <header class="about-section__header">
+            <div>
+              <p class="about-kicker">What we believe</p>
+              <h2 id="principles-title">What decides our decisions</h2>
             </div>
-            <div class="about-team__text">
-              <h2 class="section__heading" id="team-heading" style="margin-bottom:24px;">Shenzhen, Nanshan.<br />Four people.</h2>
-              <div class="about-team__body">
-                <p>We design, prototype, and test in the hardware capital of the world. A small team with tight feedback loops and an obsessive attention to detail. Every decision about the cover - the fabric, the sensors, the processor, the sound - happens within walking distance of the factories that build it.</p>
-                <p>Being in Shenzhen means we iterate faster. A design change doesn't wait for a transoceanic shipment. It happens in the morning and is in our hands by afternoon. That speed shows up in the product.</p>
-              </div>
+            <p>Every material, sensor, model, and interface has to pass the same three tests.</p>
+          </header>
+
+          <article class="about-principle">
+            <div class="about-principle__copy">
+              <p class="about-principle__number">01 / Privacy</p>
+              <h3>Privacy is the architecture</h3>
+              <p>When data never leaves the device, there is nothing to leak, nothing to sell, and nothing to subpoena. That is not a privacy policy. That is physics. We designed the system so your sleep data stays in the room because it has nowhere else to go.</p>
             </div>
-          </div>
+            <figure class="about-principle__media"><img src="./images/feature-privacy.jpg" alt="HoneySleep local processing hardware shown in close detail" width="1400" height="900" /></figure>
+          </article>
+
+          <article class="about-principle" data-layout="reverse">
+            <div class="about-principle__copy">
+              <p class="about-principle__number">02 / Ownership</p>
+              <h3>Intelligence shouldn’t rent-seek</h3>
+              <p>You buy the hardware once. The intelligence lives inside it. No monthly fee, no cloud dependency, and no expired subscription standing between you and rest. A mattress does not charge rent. Neither should the technology that makes it better.</p>
+            </div>
+            <figure class="about-principle__media"><img src="./images/feature-temp.jpg" alt="HoneySleep temperature-regulating cover fitted across a bed" width="1400" height="900" /></figure>
+          </article>
+
+          <article class="about-principle">
+            <div class="about-principle__copy">
+              <p class="about-principle__number">03 / Restraint</p>
+              <h3>If you notice it, we failed</h3>
+              <p>Sleep is a biological need, not a SaaS metric. Building for it demands restraint. The technology should fade into the background, learn quietly, and leave you to your rest. If you notice the technology, we have not done our job.</p>
+            </div>
+            <figure class="about-principle__media"><img src="./images/feature-sound.jpg" alt="HoneySleep system operating quietly beside a sleeping person" width="1400" height="900" /></figure>
+          </article>
         </div>
       </section>
 
-      <!-- ════════════ CTA ════════════ -->
-      <section class="section" aria-labelledby="cta-heading" style="padding-top:140px; padding-bottom:120px;">
-        <div class="section__inner" style="text-align:center;">
-          <h2 class="section__heading" id="cta-heading" style="margin-bottom:20px; max-width:none;">We're just getting started</h2>
-          <p style="font-size:1.05rem; color:rgba(245,245,247,0.5); line-height:1.65; max-width:46ch; margin:0 auto 0;">
-            The cover is the first piece. More is coming. If you believe sleep should be private, intelligent, and yours, join the waitlist.
-          </p>
-          <a class="cta" href="./index.html#waitlistFooter" style="margin-top:40px;">Join Waitlist</a>
+      <section class="about-section" aria-labelledby="mission-title">
+        <div class="about-mission">
+          <div class="about-mission__copy">
+            <p class="about-kicker">Our mission</p>
+            <h2 id="mission-title">A bedroom without a phone</h2>
+            <p>The long bet is simple. As the system gets smarter, you bring fewer devices into the bedroom. No phone on the nightstand. No app to check. No dashboard to obsess over. Just a bed that knows what you need and does it quietly.</p>
+            <p>We are building toward a sleep environment that works as a concierge, not a gadget. You do not configure it. You do not optimize it. You just sleep. It handles the rest.</p>
+          </div>
+          <figure class="about-mission__media"><img src="./images/feature-companion.jpg" alt="HoneySleep bedside companion displaying a quiet nighttime interface" width="1400" height="1600" /></figure>
         </div>
       </section>
 
-      <!-- Footer -->
-      <footer class="footer" role="contentinfo">
-        <div class="footer__inner">
-          <div class="footer__brand">
-            <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
-            <div class="waitlist" id="waitlistFooter">
-              <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" autocomplete="off" novalidate>
-                <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
-                <button class="cta waitlist__submit" type="submit">Get Early Access</button>
-              </form>
-              <p class="waitlist__success" id="waitlistSuccessFooter">You're on the list!</p>
-              <p class="waitlist__error" id="waitlistErrorFooter"></p>
-            </div>
+      <section class="about-cta" aria-labelledby="cta-title">
+        <div class="about-cta__inner about-shell">
+          <div>
+            <p class="about-kicker">The first piece</p>
+            <h2 id="cta-title">We are just getting started.</h2>
+            <p class="about-cta__copy">The cover is the beginning. If you believe sleep should be private, intelligent, and yours, join the early access list.</p>
           </div>
-          <nav class="footer__cols" aria-label="Footer navigation">
-            <div class="footer__col">
-              <h3 class="footer__heading">About us</h3>
-              <ul class="footer__links">
-                <li><a href="./about.html">Brand page</a></li>
-                <li><a href="./blogs.html">Sleep Science</a></li>
-                <li><a href="./blogs.html">Women Health</a></li>
-              </ul>
-            </div>
-            <div class="footer__col">
-              <h3 class="footer__heading">Support</h3>
-              <ul class="footer__links">
-                <li><a href="./support.html">Speak to a specialist</a></li>
-                <li><a href="#">Member login</a></li>
-              </ul>
-            </div>
-            <div class="footer__col">
-              <h3 class="footer__heading">Policy</h3>
-              <ul class="footer__links">
-                <li><a href="./support.html">Return Policy</a></li>
-                <li><a href="./support.html">Warranty Policy</a></li>
-                <li><a href="./support.html">Privacy Policy</a></li>
-                <li><a href="./support.html">HSA/FSA</a></li>
-              </ul>
-            </div>
-          </nav>
+          <div class="about-waitlist">
+            <form class="about-waitlist__form" data-about-waitlist novalidate>
+              <label class="about-visually-hidden" for="about-email">Email address</label>
+              <input class="about-waitlist__input" id="about-email" type="email" autocomplete="email" placeholder="Email address" required />
+              <button class="about-waitlist__button" type="submit">Get early access</button>
+            </form>
+            <p class="about-waitlist__success" data-about-success hidden>You’re on the list.</p>
+            <p class="about-waitlist__error" data-about-error role="alert" hidden></p>
+          </div>
         </div>
-      </footer>
-    </div>
+      </section>
+    </main>
 
-    <script>
-      (() => {
-        const form = document.getElementById("waitlistFormFooter");
-        const input = document.getElementById("waitlistEmailFooter");
-        const submitBtn = form.querySelector(".waitlist__submit");
-        const success = document.getElementById("waitlistSuccessFooter");
-        const error = document.getElementById("waitlistErrorFooter");
-
-        async function submitEmail(email) {
-          try {
-            const resp = await fetch("/api/waitlist", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ email, source: "About" })
-            });
-            const data = await resp.json();
-            return data.ok;
-          } catch (_) { return false; }
-        }
-
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const email = input.value.trim();
-          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { error.textContent = "Please enter a valid email address."; error.style.display = "block"; return; }
-          error.style.display = "none"; submitBtn.textContent = "Sending..."; submitBtn.disabled = true;
-          const ok = await submitEmail(email);
-          if (ok) { form.style.display = "none"; success.style.display = "block"; }
-          else { error.textContent = "Something went wrong. Please try again."; error.style.display = "block"; submitBtn.textContent = "Get Early Access"; submitBtn.disabled = false; }
-        });
-      })();
-    </script>
+    <footer class="about-footer">
+      <div class="about-footer__inner about-shell">
+        <p class="about-footer__statement">Private sleep intelligence, built to disappear into the room.</p>
+        <nav class="about-footer__nav" aria-label="Footer navigation">
+          <a href="./product.html">Product</a>
+          <a href="./blogs.html">Journal</a>
+          <a href="./support.html">Support</a>
+          <a href="./support-warranty.html#privacy">Privacy</a>
+        </nav>
+        <p class="about-footer__legal">© 2026 HoneySleep. A US sleep technology company.</p>
+      </div>
+    </footer>
   </body>
 </html>

@@ -1,0 +1,127 @@
+- generic [active] [ref=f5e1]:
+  - link "Skip to content" [ref=f5e2] [cursor=pointer]:
+    - /url: "#blog-content"
+  - banner "Primary navigation" [ref=f5e3]:
+    - generic [ref=f5e4]:
+      - link "HoneySleep home" [ref=f5e5] [cursor=pointer]:
+        - /url: ./index.html
+        - generic [ref=f5e6]: HoneySleep
+        - generic [ref=f5e7]: Journal / Field Note 01
+      - navigation "Journal navigation" [ref=f5e8]:
+        - link "Latest" [ref=f5e9] [cursor=pointer]:
+          - /url: ./blogs.html
+        - link "Sleep Science" [ref=f5e10] [cursor=pointer]:
+          - /url: ./blogs-science.html
+        - link "Women’s Health" [ref=f5e11] [cursor=pointer]:
+          - /url: ./blogs-health.html
+        - link "Product" [ref=f5e12] [cursor=pointer]:
+          - /url: ./product.html
+        - link "Support" [ref=f5e13] [cursor=pointer]:
+          - /url: ./support.html
+  - main [ref=f5e14]:
+    - article [ref=f5e15]:
+      - generic [ref=f5e16]:
+        - navigation "Breadcrumb" [ref=f5e17]:
+          - link "Journal" [ref=f5e18] [cursor=pointer]:
+            - /url: ./blogs.html
+          - generic [ref=f5e19]: /
+          - link "Sleep Science" [ref=f5e20] [cursor=pointer]:
+            - /url: ./blogs-science.html
+          - generic [ref=f5e21]: /
+          - generic [ref=f5e22]: Field Note 01
+        - generic [ref=f5e23]: Sleep Science
+        - heading "Why Your Body Temperature Determines How Well You Sleep" [level=1] [ref=f5e24]
+        - paragraph [ref=f5e25]: Your core temperature needs to fall before sleep can begin. The surface beneath you can help that rhythm or quietly work against it.
+        - paragraph [ref=f5e26]:
+          - strong [ref=f5e27]: Tony Zhao
+          - generic [ref=f5e28]: •
+          - time [ref=f5e29]: July 2026
+          - generic [ref=f5e30]: •
+          - generic [ref=f5e31]: 6 min read
+      - figure [ref=f5e32]:
+        - img "A resting woman surrounded by low, warm evening light" [ref=f5e33]
+      - generic [ref=f5e34]:
+        - paragraph [ref=f5e35]: Sleep is not a toggle switch. It is a carefully choreographed biological process that depends on your body temperature dropping by roughly one degree Celsius. If something, whether your bedroom, your partner, or your mattress, fights that drop, you stay awake. You might not know why. You just know you are staring at the ceiling at 2 a.m.
+        - paragraph [ref=f5e36]: This is not fringe science. It is one of the most replicated findings in sleep research. The human circadian rhythm drives a core temperature decline that begins about two hours before your habitual bedtime and reaches its lowest point around 4 a.m. That decline is not optional. It is the signal your brain uses to initiate and maintain sleep.
+        - heading "The Thermoregulation Problem" [level=2] [ref=f5e37]
+        - paragraph [ref=f5e38]: Your body sheds heat primarily through your skin. When you lie down, roughly 80% of your body surface presses against your mattress. If that surface traps heat instead of dissipating it, your body cannot complete the temperature drop it needs. Your brain reads the stalled temperature as a reason to stay alert.
+        - paragraph [ref=f5e39]: "This is why most mattresses, even expensive ones, create a sleep problem they claim to solve. Memory foam is the worst offender. It conforms to your body, which sounds comfortable, but it also wraps heat around you with nowhere for it to go. Gel-infused foam and cooling covers make small differences at the surface but do not change the physics: your body is pressing into an insulator."
+        - heading "Why “Make the Room Colder” Is Not the Answer" [level=2] [ref=f5e40]
+        - paragraph [ref=f5e41]: "The standard advice to set your thermostat to 65°F, use a fan, or wear lighter pajamas treats the symptom, not the mechanism. A cold room cools the air around you, but your mattress is still trapping heat at the surface where it matters most. The result: your exposed shoulder feels cold, your back feels warm, and your brain receives contradictory signals. Contradictory signals do not produce deep sleep."
+        - paragraph [ref=f5e42]: Active temperature regulation, a surface that moves heat away from your body, addresses the mechanism directly. Instead of cooling the entire room and hoping enough reaches the mattress, you cool the surface. The energy required is a fraction of what air conditioning demands, and the effect is precisely where you need it.
+        - heading "What Active Cooling Actually Changes" [level=2] [ref=f5e43]
+        - paragraph [ref=f5e44]: "When a sleep surface actively cools, three things happen:"
+        - list [ref=f5e45]:
+          - listitem [ref=f5e46]:
+            - strong [ref=f5e47]: Sleep onset shortens.
+            - text: Your body temperature drops faster because heat has somewhere to go. Instead of lying awake while your body slowly radiates into trapped air, you fall asleep in roughly the same time you would under ideal conditions.
+          - listitem [ref=f5e48]:
+            - strong [ref=f5e49]: Deep sleep increases.
+            - text: The NREM stage 3 that clears metabolic waste from your brain is temperature-sensitive. If your core temperature rises during the night, deep sleep fragments. A cooled surface dampens that rise and preserves the deep stage.
+          - listitem [ref=f5e50]:
+            - strong [ref=f5e51]: Nighttime awakenings decrease.
+            - text: Most people wake briefly several times per night and do not remember it. Temperature spikes during REM sleep are a common trigger. Active cooling smooths those spikes and reduces the micro-awakenings that leave you groggy even after eight hours in bed.
+        - heading "Dual-Zone Matters More Than You Think" [level=2] [ref=f5e52]
+        - paragraph [ref=f5e53]: Couples sleep on the same mattress but rarely need the same temperature. One person runs hot. The other runs cold. One is entering menopause and experiencing hot flashes. The other is not. A single temperature setting for the whole bed is a compromise that satisfies neither person.
+        - paragraph [ref=f5e54]: Independent temperature zones mean each side gets what it needs. The system learns each person’s rhythm separately because it is running separate sensors and separate cooling circuits. Your partner’s temperature preference does not affect yours. For couples with mismatched temperature needs, that can be the difference between sleeping together and sleeping in separate rooms.
+        - heading "The Privacy Angle" [level=2] [ref=f5e55]
+        - paragraph [ref=f5e56]: Temperature data sounds intimate, and it is. Knowing your body’s thermal rhythm is knowing when you fall asleep, when you wake up, and how deeply you rest in between. That data should not live on a server you do not control.
+        - paragraph [ref=f5e57]: Edge AI changes the equation. The processing happens on the hub under your bed, not in a data center. Your temperature rhythm stays local by default. You can opt into sharing it for research, for your doctor, or for your own curiosity, but the default is silence. No subscription. No cloud. No data leaving your bedroom.
+        - heading "What This Means for How You Sleep" [level=2] [ref=f5e58]
+        - paragraph [ref=f5e59]: You cannot think your way into better sleep. Sleep is physiological. It obeys physics and biology, not willpower. If your sleeping surface is working against your body’s natural temperature drop, you can meditate for an hour and still lie awake. Fix the surface, and the rest of the equation becomes easier.
+        - paragraph [ref=f5e60]: The technology exists. The question is whether the thing you sleep on uses it, or just looks good in a photograph.
+        - blockquote [ref=f5e61]:
+          - paragraph [ref=f5e62]: Temperature is not a comfort detail added after the fact. It is one of the pathways through which the body enters and maintains sleep.
+    - region [ref=f5e63]:
+      - generic [ref=f5e64]:
+        - generic [ref=f5e66]:
+          - paragraph [ref=f5e67]: Continue reading
+          - heading "Related field notes" [level=2] [ref=f5e68]
+        - generic [ref=f5e69]:
+          - article [ref=f5e70]:
+            - generic [ref=f5e71]: "02"
+            - figure [ref=f5e72]:
+              - img "A quiet bedroom prepared for sleep" [ref=f5e73]
+            - generic [ref=f5e74]:
+              - generic [ref=f5e75]: Coming soon
+              - 'heading "Deep Sleep vs. REM: What Actually Matters" [level=3] [ref=f5e76]'
+              - paragraph [ref=f5e77]: Two distinct stages repair the brain in two distinct ways.
+              - paragraph [ref=f5e78]:
+                - strong [ref=f5e79]: Tony Zhao
+                - generic [ref=f5e80]: •
+                - generic [ref=f5e81]: 5 min read
+          - article [ref=f5e82]:
+            - generic [ref=f5e83]: "04"
+            - figure [ref=f5e84]:
+              - img "A person greeting the first light of morning" [ref=f5e85]
+            - generic [ref=f5e86]:
+              - generic [ref=f5e87]: Coming soon
+              - 'heading "Menopause and Sleep: Why Hot Flashes Aren’t the Whole Story" [level=3] [ref=f5e88]'
+              - paragraph [ref=f5e89]: The hormonal systems behind nighttime heat and fragmented rest.
+              - paragraph [ref=f5e90]:
+                - strong [ref=f5e91]: Sarah Chen, MD
+                - generic [ref=f5e92]: •
+                - generic [ref=f5e93]: 7 min read
+    - region [ref=f5e94]:
+      - generic [ref=f5e95]:
+        - generic [ref=f5e96]:
+          - paragraph [ref=f5e97]: Monthly field notes
+          - heading "Better sleep, considered carefully." [level=2] [ref=f5e98]
+          - paragraph [ref=f5e99]: One useful dispatch each month. No noise, no tracking, and no selling your address.
+        - generic [ref=f5e101]:
+          - generic [ref=f5e102]: Email address
+          - textbox "Email address" [ref=f5e103]
+          - button "Subscribe" [ref=f5e104] [cursor=pointer]
+  - contentinfo [ref=f5e105]:
+    - generic [ref=f5e106]:
+      - paragraph [ref=f5e107]: A quieter way to understand the third of life spent asleep.
+      - navigation "Footer navigation" [ref=f5e108]:
+        - link "Journal" [ref=f5e109] [cursor=pointer]:
+          - /url: ./blogs.html
+        - link "Sleep Science" [ref=f5e110] [cursor=pointer]:
+          - /url: ./blogs-science.html
+        - link "Women’s Health" [ref=f5e111] [cursor=pointer]:
+          - /url: ./blogs-health.html
+        - link "Support" [ref=f5e112] [cursor=pointer]:
+          - /url: ./support.html
+      - paragraph [ref=f5e113]: © 2026 HoneySleep. Journal edition 01.

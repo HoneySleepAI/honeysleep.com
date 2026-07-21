@@ -1,0 +1,76 @@
+<style>
+  .cinema-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:28px; }
+  .cinema-card { cursor:pointer; overflow:hidden; border:1px solid rgba(255,255,255,.12); border-radius:18px; background:#0a0d0d; transition:transform .22s ease,border-color .22s ease; }
+  .cinema-card:hover { transform:translateY(-4px); border-color:rgba(141,201,198,.55); }
+  .cinema-card.selected { border-color:#8dc9c6; box-shadow:0 0 0 2px rgba(141,201,198,.16); }
+  .scene { position:relative; min-height:330px; overflow:hidden; background:#070a0a; color:#f4f5f1; }
+  .scene img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; }
+  .scene::after { content:""; position:absolute; inset:0; pointer-events:none; }
+  .poster::after { background:linear-gradient(180deg,rgba(4,7,7,.08) 20%,rgba(4,7,7,.92) 100%); }
+  .poster-copy { position:absolute; z-index:2; left:24px; right:24px; bottom:24px; }
+  .poster-copy h3,.split-copy h3,.frame-copy h3 { margin:7px 0 9px; color:#fff; font-size:28px; line-height:.98; letter-spacing:-.04em; }
+  .eyebrow { color:#9ed8d4; font:10px/1.2 monospace; letter-spacing:.12em; text-transform:uppercase; }
+  .scene p { margin:0; color:rgba(244,245,241,.72); font-size:12px; line-height:1.45; }
+  .frame { display:grid; grid-template-rows:1fr auto; padding:18px; gap:16px; }
+  .frame img { position:relative; height:210px; border-radius:12px; border:1px solid rgba(255,255,255,.12); }
+  .frame-copy { padding:0 4px 4px; }
+  .split { display:grid; grid-template-columns:1.35fr .85fr; }
+  .split img { position:relative; min-height:330px; }
+  .split-copy { position:relative; z-index:2; display:flex; flex-direction:column; justify-content:flex-end; padding:24px 20px; background:#090c0c; border-left:1px solid rgba(141,201,198,.24); }
+  .choice-copy { padding:17px 18px 20px; }
+  .choice-copy h3 { margin:0 0 7px; font-size:17px; }
+  .choice-copy p { margin:0; color:rgba(255,255,255,.58); font-size:13px; line-height:1.5; }
+  .recommend { display:inline-block; margin-top:12px; color:#9ed8d4; font:10px/1.2 monospace; letter-spacing:.08em; text-transform:uppercase; }
+  @media (max-width:900px) { .cinema-grid { grid-template-columns:1fr; } }
+</style>
+
+<h2>How should each full-screen chapter be composed?</h2>
+<p class="subtitle">All three options use one viewport per scene and subtle motion only. Click the direction that feels most like HoneySleep.</p>
+
+<div class="cinema-grid">
+  <div class="cinema-card" data-choice="full-bleed-poster" onclick="toggleSelect(this)">
+    <div class="scene poster">
+      <img src="https://picsum.photos/seed/dual-zone-temp/1000/760" alt="" />
+      <div class="poster-copy">
+        <span class="eyebrow">01 / 05 · Dual-zone</span>
+        <h3>Two sides.<br />Two climates.</h3>
+        <p>Full-bleed image with copy anchored to the shared shell.</p>
+      </div>
+    </div>
+    <div class="choice-copy">
+      <h3>A — Full-bleed poster</h3>
+      <p>Most immersive. Strongest image impact, with a controlled gradient keeping copy readable as renderings change.</p>
+      <span class="recommend">Recommended</span>
+    </div>
+  </div>
+
+  <div class="cinema-card" data-choice="framed-cinema" onclick="toggleSelect(this)">
+    <div class="scene frame">
+      <img src="http://localhost:4173/images/less_than30dB.png" alt="" />
+      <div class="frame-copy">
+        <span class="eyebrow">03 / 05 · Acoustic proof</span>
+        <h3>Below 30 dB.</h3>
+        <p>A large image frame inside a full-height black stage.</p>
+      </div>
+    </div>
+    <div class="choice-copy">
+      <h3>B — Framed cinema</h3>
+      <p>More editorial and precise. Keeps the rendering uncropped, but feels less immersive than a true edge-to-edge scene.</p>
+    </div>
+  </div>
+
+  <div class="cinema-card" data-choice="split-screen" onclick="toggleSelect(this)">
+    <div class="scene split">
+      <img src="https://picsum.photos/seed/cover-sound-system/1000/760" alt="" />
+      <div class="split-copy">
+        <span class="eyebrow">04 / 05 · Integrated sound</span>
+        <h3>Sound lives in the cover.</h3>
+        <p>A stable image/text split that preserves alignment.</p>
+      </div>
+    </div>
+    <div class="choice-copy">
+      <h3>C — Split-screen cinema</h3>
+      <p>Best copy control and easiest image replacement. Visually strong, though closer to the current editorial chapters.</p>
+    </div>
+  </div>
+</div>

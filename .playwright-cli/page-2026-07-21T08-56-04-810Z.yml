@@ -1,0 +1,101 @@
+- generic [active] [ref=f3e1]:
+  - link "Skip to content" [ref=f3e2] [cursor=pointer]:
+    - /url: "#blog-content"
+  - banner "Primary navigation" [ref=f3e3]:
+    - generic [ref=f3e4]:
+      - link "HoneySleep home" [ref=f3e5] [cursor=pointer]:
+        - /url: ./index.html
+        - generic [ref=f3e6]: HoneySleep
+        - generic [ref=f3e7]: Journal / Science
+      - navigation "Journal navigation" [ref=f3e8]:
+        - link "Latest" [ref=f3e9] [cursor=pointer]:
+          - /url: ./blogs.html
+        - link "Sleep Science" [ref=f3e10] [cursor=pointer]:
+          - /url: ./blogs-science.html
+        - link "Women’s Health" [ref=f3e11] [cursor=pointer]:
+          - /url: ./blogs-health.html
+        - link "Product" [ref=f3e12] [cursor=pointer]:
+          - /url: ./product.html
+        - link "Support" [ref=f3e13] [cursor=pointer]:
+          - /url: ./support.html
+  - main [ref=f3e14]:
+    - region [ref=f3e15]:
+      - generic [ref=f3e16]:
+        - paragraph [ref=f3e17]: Sleep Science / 01
+        - heading "The mechanics of deeper rest." [level=1] [ref=f3e18]
+      - paragraph [ref=f3e19]: Clear explanations of the biological systems that decide when sleep begins, how it deepens, and why it breaks.
+    - region [ref=f3e20]:
+      - generic [ref=f3e21]:
+        - generic [ref=f3e22]:
+          - generic [ref=f3e23]:
+            - paragraph [ref=f3e24]: Start here
+            - heading "Temperature is a sleep signal" [level=2] [ref=f3e25]
+          - paragraph [ref=f3e26]: Before the brain lets go of wakefulness, the body has to release heat.
+        - article [ref=f3e27]:
+          - link "Sleep Science Why Your Body Temperature Determines How Well You Sleep The nightly fall in core temperature is not incidental. It is one of the signals that opens the door to sleep. Tony Zhao • July 2026 • 6 min read" [ref=f3e28] [cursor=pointer]:
+            - /url: ./blog-article.html
+            - figure [ref=f3e29]:
+              - img "A resting woman in warm evening light" [ref=f3e30]
+            - generic [ref=f3e31]:
+              - generic [ref=f3e32]: Sleep Science
+              - heading "Why Your Body Temperature Determines How Well You Sleep" [level=2] [ref=f3e33]
+              - paragraph [ref=f3e34]: The nightly fall in core temperature is not incidental. It is one of the signals that opens the door to sleep.
+              - paragraph [ref=f3e35]:
+                - strong [ref=f3e36]: Tony Zhao
+                - generic [ref=f3e37]: •
+                - time [ref=f3e38]: July 2026
+                - generic [ref=f3e39]: •
+                - generic [ref=f3e40]: 6 min read
+    - region [ref=f3e41]:
+      - generic [ref=f3e42]:
+        - generic [ref=f3e44]:
+          - paragraph [ref=f3e45]: Science index
+          - heading "Research, made useful" [level=2] [ref=f3e46]
+        - generic [ref=f3e47]:
+          - article [ref=f3e48]:
+            - generic [ref=f3e49]: "02"
+            - figure [ref=f3e50]:
+              - img "A quiet bedroom prepared for sleep" [ref=f3e51]
+            - generic [ref=f3e52]:
+              - generic [ref=f3e53]: Coming soon
+              - 'heading "Deep Sleep vs. REM: What Actually Matters" [level=3] [ref=f3e54]'
+              - paragraph [ref=f3e55]: How two distinct stages repair the brain, organize memory, and change the character of the morning.
+              - paragraph [ref=f3e56]:
+                - strong [ref=f3e57]: Tony Zhao
+                - generic [ref=f3e58]: •
+                - generic [ref=f3e59]: 5 min read
+          - article [ref=f3e60]:
+            - generic [ref=f3e61]: "03"
+            - figure [ref=f3e62]:
+              - img "Hands using a screen late in the day" [ref=f3e63]
+            - generic [ref=f3e64]:
+              - generic [ref=f3e65]: Coming soon
+              - heading "The Case Against Sleeping With Your Phone" [level=3] [ref=f3e66]
+              - paragraph [ref=f3e67]: Why cognitive vigilance may matter even more than the light coming from the screen.
+              - paragraph [ref=f3e68]:
+                - strong [ref=f3e69]: Tony Zhao
+                - generic [ref=f3e70]: •
+                - generic [ref=f3e71]: 4 min read
+    - region [ref=f3e72]:
+      - generic [ref=f3e73]:
+        - generic [ref=f3e74]:
+          - paragraph [ref=f3e75]: Monthly field notes
+          - heading "Sleep research without the noise." [level=2] [ref=f3e76]
+          - paragraph [ref=f3e77]: One useful dispatch each month, written for real bedrooms and real nights.
+        - generic [ref=f3e79]:
+          - generic [ref=f3e80]: Email address
+          - textbox "Email address" [ref=f3e81]
+          - button "Subscribe" [ref=f3e82] [cursor=pointer]
+  - contentinfo [ref=f3e83]:
+    - generic [ref=f3e84]:
+      - paragraph [ref=f3e85]: A quieter way to understand the third of life spent asleep.
+      - navigation "Footer navigation" [ref=f3e86]:
+        - link "Journal" [ref=f3e87] [cursor=pointer]:
+          - /url: ./blogs.html
+        - link "Women’s Health" [ref=f3e88] [cursor=pointer]:
+          - /url: ./blogs-health.html
+        - link "Product" [ref=f3e89] [cursor=pointer]:
+          - /url: ./product.html
+        - link "Support" [ref=f3e90] [cursor=pointer]:
+          - /url: ./support.html
+      - paragraph [ref=f3e91]: © 2026 HoneySleep. Journal edition 01.

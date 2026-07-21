@@ -21,7 +21,23 @@
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/OutputPass.js\")",
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/CopyShader.js\")",
       "Bash(npx skills *)",
-      "Bash(npx *)"
+      "Bash(npx *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "WebFetch(domain:www.pexels.com)",
+      "WebFetch(domain:www.dji.com)",
+      "Bash(tasklist)",
+      "Bash(node server.js)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/health)",
+      "Bash(npm install *)",
+      "Bash(curl -s \"http://localhost:3000/health\")",
+      "Bash(curl *)",
+      "Bash(ping *)",
+      "Bash(git config *)",
+      "Bash(echo \"Exit: $?\")",
+      "Bash(git -c http.proxy= -c https.proxy= push origin master)",
+      "Bash(GIT_CURL_VERBOSE=1 GIT_TRACE=1 git push origin master)"
     ]
   }
 }

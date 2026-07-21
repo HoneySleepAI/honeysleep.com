@@ -1,0 +1,98 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#about-content"
+  - banner "Primary navigation" [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - link "HoneySleep home" [ref=f1e5] [cursor=pointer]:
+        - /url: ./index.html
+        - generic [ref=f1e6]: HoneySleep
+      - button "Menu" [ref=f1e7] [cursor=pointer]
+  - main [ref=f1e10]:
+    - region [ref=f1e11]:
+      - figure [ref=f1e12]:
+        - img "HoneySleep temperature-regulating sleep system in a modern bedroom" [ref=f1e13]
+      - generic [ref=f1e14]:
+        - paragraph [ref=f1e15]: About HoneySleep
+        - heading "HoneySleep" [level=1] [ref=f1e16]
+        - generic [ref=f1e17]:
+          - paragraph [ref=f1e18]:
+            - text: A
+            - strong [ref=f1e19]: US sleep technology company
+            - text: building a bedroom that understands what you need and responds without demanding your attention.
+          - paragraph [ref=f1e20]: Private. Intelligent. Yours.
+    - region [ref=f1e21]:
+      - generic [ref=f1e22]:
+        - generic [ref=f1e23]:
+          - paragraph [ref=f1e24]: The founder story / 2025
+          - heading "It started because one person couldn’t sleep" [level=2] [ref=f1e25]
+          - paragraph [ref=f1e26]: In mid 2025, Tony Zhao was tired of waking up tired. He tried the gadgets, the apps, and the routines. The devices that showed real promise locked his sleep data behind a monthly fee. The simple ones did not do enough.
+          - paragraph [ref=f1e27]: "So he started HoneySleep with one conviction: great sleep should be private, intelligent, and owned by the person doing the sleeping."
+          - paragraph [ref=f1e28]: "The first product began with the problem he could feel every night: a sleep surface that trapped heat while asking an app to explain the consequences the next morning."
+        - 'figure "The problem that started HoneySleep: waking up tired after another hot night." [ref=f1e29]':
+          - img "A hot sleeper resting under light bedding" [ref=f1e30]
+    - region [ref=f1e32]:
+      - generic [ref=f1e33]:
+        - generic [ref=f1e34]:
+          - paragraph [ref=f1e35]: Company / United States
+          - heading "Built for American bedrooms." [level=2] [ref=f1e36]
+        - paragraph [ref=f1e37]: "HoneySleep is a US company focused on one standard: sleep technology should earn its place in the bedroom. It must protect private data, work without a subscription, and become quieter as it becomes more capable."
+    - region [ref=f1e38]:
+      - generic [ref=f1e39]:
+        - generic [ref=f1e40]:
+          - generic [ref=f1e41]:
+            - paragraph [ref=f1e42]: What we believe
+            - heading "What decides our decisions" [level=2] [ref=f1e43]
+          - paragraph [ref=f1e44]: Every material, sensor, model, and interface has to pass the same three tests.
+        - article [ref=f1e45]:
+          - generic [ref=f1e46]:
+            - paragraph [ref=f1e47]: 01 / Privacy
+            - heading "Privacy is the architecture" [level=3] [ref=f1e48]
+            - paragraph [ref=f1e49]: When data never leaves the device, there is nothing to leak, nothing to sell, and nothing to subpoena. That is not a privacy policy. That is physics. We designed the system so your sleep data stays in the room because it has nowhere else to go.
+          - figure [ref=f1e50]:
+            - img "HoneySleep local processing hardware shown in close detail" [ref=f1e51]
+        - article [ref=f1e52]:
+          - generic [ref=f1e53]:
+            - paragraph [ref=f1e54]: 02 / Ownership
+            - heading "Intelligence shouldn’t rent-seek" [level=3] [ref=f1e55]
+            - paragraph [ref=f1e56]: You buy the hardware once. The intelligence lives inside it. No monthly fee, no cloud dependency, and no expired subscription standing between you and rest. A mattress does not charge rent. Neither should the technology that makes it better.
+          - figure [ref=f1e57]:
+            - img "HoneySleep temperature-regulating cover fitted across a bed" [ref=f1e58]
+        - article [ref=f1e59]:
+          - generic [ref=f1e60]:
+            - paragraph [ref=f1e61]: 03 / Restraint
+            - heading "If you notice it, we failed" [level=3] [ref=f1e62]
+            - paragraph [ref=f1e63]: Sleep is a biological need, not a SaaS metric. Building for it demands restraint. The technology should fade into the background, learn quietly, and leave you to your rest. If you notice the technology, we have not done our job.
+          - figure [ref=f1e64]:
+            - img "HoneySleep system operating quietly beside a sleeping person" [ref=f1e65]
+    - region [ref=f1e66]:
+      - generic [ref=f1e67]:
+        - generic [ref=f1e68]:
+          - paragraph [ref=f1e69]: Our mission
+          - heading "A bedroom without a phone" [level=2] [ref=f1e70]
+          - paragraph [ref=f1e71]: The long bet is simple. As the system gets smarter, you bring fewer devices into the bedroom. No phone on the nightstand. No app to check. No dashboard to obsess over. Just a bed that knows what you need and does it quietly.
+          - paragraph [ref=f1e72]: We are building toward a sleep environment that works as a concierge, not a gadget. You do not configure it. You do not optimize it. You just sleep. It handles the rest.
+        - figure [ref=f1e73]:
+          - img "HoneySleep bedside companion displaying a quiet nighttime interface" [ref=f1e74]
+    - region [ref=f1e75]:
+      - generic [ref=f1e76]:
+        - generic [ref=f1e77]:
+          - paragraph [ref=f1e78]: The first piece
+          - heading "We are just getting started." [level=2] [ref=f1e79]
+          - paragraph [ref=f1e80]: The cover is the beginning. If you believe sleep should be private, intelligent, and yours, join the early access list.
+        - generic [ref=f1e82]:
+          - generic [ref=f1e83]: Email address
+          - textbox "Email address" [ref=f1e84]
+          - button "Get early access" [ref=f1e85] [cursor=pointer]
+  - contentinfo [ref=f1e86]:
+    - generic [ref=f1e87]:
+      - paragraph [ref=f1e88]: Private sleep intelligence, built to disappear into the room.
+      - navigation "Footer navigation" [ref=f1e89]:
+        - link "Product" [ref=f1e90] [cursor=pointer]:
+          - /url: ./product.html
+        - link "Journal" [ref=f1e91] [cursor=pointer]:
+          - /url: ./blogs.html
+        - link "Support" [ref=f1e92] [cursor=pointer]:
+          - /url: ./support.html
+        - link "Privacy" [ref=f1e93] [cursor=pointer]:
+          - /url: ./support-warranty.html#privacy
+      - paragraph [ref=f1e94]: © 2026 HoneySleep. A US sleep technology company.

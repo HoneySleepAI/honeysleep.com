@@ -1,0 +1,236 @@
+- generic [active] [ref=e1]:
+  - link "Skip to product details" [ref=e2] [cursor=pointer]:
+    - /url: "#product-content"
+  - banner "Primary navigation" [ref=e3]:
+    - link "HoneySleep home" [ref=e4] [cursor=pointer]:
+      - /url: ./index.html#hero
+      - generic [ref=e5]: HoneySleep
+    - navigation "Site pages" [ref=e6]:
+      - link "Product" [ref=e7] [cursor=pointer]:
+        - /url: ./product.html
+      - link "Support" [ref=e8] [cursor=pointer]:
+        - /url: ./support.html
+      - link "Blogs" [ref=e9] [cursor=pointer]:
+        - /url: ./blogs.html
+      - link "About" [ref=e10] [cursor=pointer]:
+        - /url: ./about.html
+  - main [ref=e11]:
+    - region [ref=e12]:
+      - generic [ref=e13]:
+        - generic [ref=e14]:
+          - paragraph [ref=e15]: Private preview
+          - heading "Sleep climate that learns both sides." [level=1] [ref=e16]
+          - paragraph [ref=e17]: A smart mattress cover that cools and warms each side automatically—without replacing your bed or paying a subscription.
+          - generic [ref=e18]:
+            - link "Join the waitlist" [ref=e19] [cursor=pointer]:
+              - /url: "#product-waitlist"
+            - link "See how it works" [ref=e20] [cursor=pointer]:
+              - /url: "#product-features"
+              - text: See how it works
+              - generic [ref=e21]: ↘
+          - paragraph [ref=e22]: Queen and King · Fits 8–16 in mattresses
+        - figure "Hero rendering · 4:3 replacement frame" [ref=e23]:
+          - img "Temporary rendering slot for the HoneySleep smart mattress cover on a bed" [ref=e24]
+    - region [ref=e25]:
+      - generic [ref=e26]:
+        - generic [ref=e27]:
+          - paragraph [ref=e28]: The system
+          - heading "One system. Three quiet parts." [level=2] [ref=e29]
+          - paragraph [ref=e30]: The cover senses and responds. The hub does the processing. The companion keeps control within reach.
+        - generic [ref=e31]:
+          - figure [ref=e32]:
+            - img "Temporary rendering slot for the HoneySleep cover" [ref=e34]
+            - generic [ref=e35]:
+              - text: "01"
+              - heading "Cover — climate, sound and sensing" [level=3] [ref=e36]
+              - paragraph [ref=e37]: Fits over the mattress you already own.
+          - figure [ref=e38]:
+            - img "Temporary rendering slot for the HoneySleep hub" [ref=e40]
+            - generic [ref=e41]:
+              - text: "02"
+              - heading "Hub — local processing and airflow" [level=3] [ref=e42]
+              - paragraph [ref=e43]: Runs the sleep model and climate system locally.
+          - figure [ref=e44]:
+            - img "Temporary rendering slot for the HoneySleep bedside companion" [ref=e46]
+            - generic [ref=e47]:
+              - text: "03"
+              - heading "Companion — bedside control" [level=3] [ref=e48]
+              - paragraph [ref=e49]: Keeps essential controls close without adding another screen.
+    - region [ref=e50]:
+      - generic [ref=e51]:
+        - paragraph [ref=e52]: Five connected features
+        - heading "Designed around the whole night." [level=2] [ref=e53]
+        - paragraph [ref=e54]: Each feature has one job. Together, they remove the small interruptions that make sleep harder.
+      - article [ref=e55]
+      - article [ref=e56]:
+        - generic [ref=e57]:
+          - figure "Feature rendering · 16:10 replacement frame" [ref=e58]:
+            - img "Temporary rendering slot for the HoneySleep local-processing hub" [ref=e59]
+          - generic [ref=e60]:
+            - paragraph [ref=e61]: 02 / 05
+            - heading "Processing stays in the room." [level=3] [ref=e62]
+            - paragraph [ref=e63]: The hub runs the sleep model locally by default, so core adjustments do not depend on a cloud connection or a monthly service.
+            - paragraph [ref=e64]: RK3562 · 1 TOPS · No subscription
+      - article [ref=e65]
+      - article [ref=e66]
+      - article [ref=e67]:
+        - generic [ref=e68]:
+          - figure "Feature rendering · 16:10 replacement frame" [ref=e69]:
+            - img "Temporary rendering slot for the HoneySleep scheduled cover-hygiene cycle" [ref=e70]
+          - generic [ref=e71]:
+            - paragraph [ref=e72]: 05 / 05
+            - heading "A scheduled hygiene cycle." [level=3] [ref=e73]
+            - paragraph [ref=e74]: A controlled heat cycle supports cover hygiene on a schedule, without adding another nightly task or chemical treatment.
+            - paragraph [ref=e75]: Scheduled cycle · Detachable cover
+    - region [ref=e76]:
+      - generic [ref=e77]:
+        - generic [ref=e78]:
+          - generic [ref=e79]:
+            - paragraph [ref=e80]: Setup
+            - heading "From box to bed in three steps." [level=2] [ref=e81]
+            - paragraph [ref=e82]: No tools. No mattress replacement. The system connects itself.
+          - generic [ref=e83]:
+            - article [ref=e84]:
+              - generic [ref=e85]: "01"
+              - generic [ref=e86]:
+                - heading "Fit the cover" [level=3] [ref=e87]
+                - paragraph [ref=e88]: Pull it over your Queen or King mattress like a fitted sheet.
+            - article [ref=e89]:
+              - generic [ref=e90]: "02"
+              - generic [ref=e91]:
+                - heading "Connect the hub" [level=3] [ref=e92]
+                - paragraph [ref=e93]: Attach the cover cable and plug the hub into power.
+            - article [ref=e94]:
+              - generic [ref=e95]: "03"
+              - generic [ref=e96]:
+                - heading "Place the companion" [level=3] [ref=e97]
+                - paragraph [ref=e98]: Set it on the nightstand. It connects automatically.
+        - figure "Setup rendering · 3:2 replacement frame" [ref=e99]:
+          - img "Temporary rendering slot showing the HoneySleep system installed beside a bed" [ref=e100]
+    - region [ref=e101]:
+      - generic [ref=e102]:
+        - generic [ref=e103]:
+          - paragraph [ref=e104]: Architecture
+          - heading "The proof is in the architecture." [level=2] [ref=e105]
+          - paragraph [ref=e106]: Core processing stays local, so the system can respond without depending on a connection or a monthly service.
+        - generic [ref=e107]:
+          - generic [ref=e108]:
+            - generic [ref=e109]:
+              - term [ref=e110]: Sizes
+              - definition [ref=e111]: US Queen, US King
+            - generic [ref=e112]:
+              - term [ref=e113]: Mattress depth
+              - definition [ref=e114]: 8–16 in
+            - generic [ref=e115]:
+              - term [ref=e116]: Processor
+              - definition [ref=e117]: RK3562, 1 TOPS
+            - generic [ref=e118]:
+              - term [ref=e119]: Sensing
+              - definition [ref=e120]: mmWave movement and sleep patterns
+            - generic [ref=e121]:
+              - term [ref=e122]: Noise
+              - definition [ref=e123]: Below 30 dB
+            - generic [ref=e124]:
+              - term [ref=e125]: Temperature range
+              - definition [ref=e126]: 59°F–110°F system range
+            - generic [ref=e127]:
+              - term [ref=e128]: Sound
+              - definition [ref=e129]: Integrated into cover
+            - generic [ref=e130]:
+              - term [ref=e131]: Care
+              - definition [ref=e132]: Detachable, machine washable
+          - generic [ref=e133]:
+            - paragraph [ref=e134]: Local by default
+            - paragraph [ref=e135]: Sleep history stays on the device by default. Optional sharing remains a separate choice.
+            - table [ref=e136]:
+              - caption [ref=e137]: Cloud AI and Edge AI comparison
+              - rowgroup [ref=e138]:
+                - row [ref=e139]:
+                  - columnheader "Architecture" [ref=e140]
+                  - columnheader "Typical cloud service" [ref=e141]
+                  - columnheader "HoneySleep edge system" [ref=e142]
+              - rowgroup [ref=e143]:
+                - row [ref=e144]:
+                  - rowheader "Monthly fee" [ref=e145]
+                  - cell "Often included with service" [ref=e146]
+                  - cell "None for core system" [ref=e147]
+                - row [ref=e148]:
+                  - rowheader "Offline use" [ref=e149]
+                  - cell "Cloud features need a connection" [ref=e150]
+                  - cell "Core adjustments continue" [ref=e151]
+                - row [ref=e152]:
+                  - rowheader "Default data location" [ref=e153]
+                  - cell "Typically remote" [ref=e154]
+                  - cell "On device by default" [ref=e155]
+    - region [ref=e156]:
+      - generic [ref=e157]:
+        - generic [ref=e158]:
+          - paragraph [ref=e159]: Questions
+          - heading "What people ask before joining." [level=2] [ref=e160]
+          - paragraph [ref=e161]: Compatibility, privacy, care, and what local processing changes.
+        - generic [ref=e162]:
+          - group [ref=e163]:
+            - generic "Why is there no subscription?" [ref=e164] [cursor=pointer]
+          - group [ref=e165]:
+            - generic "What happens to my sleep data?" [ref=e166] [cursor=pointer]
+          - group [ref=e167]:
+            - generic "Does the cover fit my mattress?" [ref=e168] [cursor=pointer]
+          - group [ref=e169]:
+            - generic "Can each side use a different temperature?" [ref=e170] [cursor=pointer]
+          - group [ref=e171]:
+            - generic "How do I wash the cover?" [ref=e172] [cursor=pointer]
+    - region "Purchase assurances" [ref=e173]:
+      - generic [ref=e174]:
+        - link "01 30-night trial Read the return policy" [ref=e175] [cursor=pointer]:
+          - /url: ./support-returns.html
+          - generic [ref=e176]: "01"
+          - strong [ref=e177]: 30-night trial
+          - generic [ref=e178]: Read the return policy
+        - link "02 2-year warranty See what is covered" [ref=e179] [cursor=pointer]:
+          - /url: ./support-warranty.html
+          - generic [ref=e180]: "02"
+          - strong [ref=e181]: 2-year warranty
+          - generic [ref=e182]: See what is covered
+        - link "03 Free shipping Review delivery details" [ref=e183] [cursor=pointer]:
+          - /url: ./support-shipping.html
+          - generic [ref=e184]: "03"
+          - strong [ref=e185]: Free shipping
+          - generic [ref=e186]: Review delivery details
+    - region [ref=e187]:
+      - generic [ref=e189]:
+        - paragraph [ref=e190]: Private preview
+        - heading "Sleep better on the bed you already own." [level=2] [ref=e191]
+        - paragraph [ref=e192]: Join the private preview for product updates, availability, and launch access.
+        - generic [ref=e193]:
+          - generic [ref=e194]: Email address
+          - textbox "Email address" [ref=e195]
+          - button "Join the waitlist" [ref=e196] [cursor=pointer]
+        - status [ref=e197]
+  - contentinfo [ref=e198]:
+    - generic [ref=e199]:
+      - generic [ref=e200]:
+        - link "HoneySleep home" [ref=e201] [cursor=pointer]:
+          - /url: ./index.html#hero
+          - generic [ref=e202]: HoneySleep
+        - paragraph [ref=e203]: Quiet intelligence for better sleep.
+      - navigation "Footer navigation" [ref=e204]:
+        - generic [ref=e205]:
+          - heading "Company" [level=2] [ref=e206]
+          - link "About" [ref=e207] [cursor=pointer]:
+            - /url: ./about.html
+          - link "Sleep science" [ref=e208] [cursor=pointer]:
+            - /url: ./blogs.html
+        - generic [ref=e209]:
+          - heading "Support" [level=2] [ref=e210]
+          - link "Contact" [ref=e211] [cursor=pointer]:
+            - /url: ./support.html
+          - link "Shipping" [ref=e212] [cursor=pointer]:
+            - /url: ./support-shipping.html
+          - link "Returns" [ref=e213] [cursor=pointer]:
+            - /url: ./support-returns.html
+          - link "Warranty" [ref=e214] [cursor=pointer]:
+            - /url: ./support-warranty.html
+        - generic [ref=e215]:
+          - heading "Legal" [level=2] [ref=e216]
+          - link "Privacy" [ref=e217] [cursor=pointer]:
+            - /url: ./support-warranty.html#privacy

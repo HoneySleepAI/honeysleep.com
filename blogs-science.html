@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sleep Science from HoneySleep Journal: thermoregulation, sleep architecture, circadian rhythms, and the mechanics of deeper rest." />
+    <meta property="og:title" content="Sleep Science | HoneySleep Journal" />
+    <meta property="og:description" content="Clear explanations of the systems that decide when sleep begins, deepens, and breaks." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./images/blog/thermoregulation.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#080909" />
+    <title>Sleep Science | HoneySleep Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./blog.css" />
+    <script src="./blog.js" defer></script>
+  </head>
+  <body class="blog-page blog-page--category">
+    <a class="blog-skip-link" href="#blog-content">Skip to content</a>
+    <header class="blog-header" aria-label="Primary navigation">
+      <div class="blog-header__inner">
+        <a class="blog-brand" href="./index.html" aria-label="HoneySleep home"><span class="blog-brand__name">HoneySleep</span><span class="blog-brand__edition">Journal / Science</span></a>
+        <button class="blog-nav-toggle" id="blog-nav-toggle" type="button" aria-controls="blog-navigation" aria-expanded="false"><span class="blog-nav-toggle__label">Menu</span><span class="blog-nav-toggle__icon" aria-hidden="true"></span></button>
+        <nav class="blog-navigation" id="blog-navigation" aria-label="Journal navigation">
+          <a href="./blogs.html">Latest</a><a href="./blogs-science.html" aria-current="page">Sleep Science</a><a href="./blogs-health.html">Women’s Health</a><a href="./product.html">Product</a><a href="./support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="blog-content" data-topic="science">
+      <section class="blog-hero blog-hero--category blog-shell" aria-labelledby="science-title">
+        <div><p class="blog-eyebrow">Sleep Science / 01</p><h1 id="science-title">The mechanics of deeper rest.</h1></div>
+        <p class="blog-hero__intro">Clear explanations of the biological systems that decide when sleep begins, how it deepens, and why it breaks.</p>
+      </section>
+
+      <section class="blog-section" aria-labelledby="science-featured">
+        <div class="blog-shell">
+          <div class="blog-section__header"><div><p class="blog-eyebrow">Start here</p><h2 id="science-featured">Temperature is a sleep signal</h2></div><p class="blog-section__aside">Before the brain lets go of wakefulness, the body has to release heat.</p></div>
+          <article class="blog-lead" data-topic="science">
+            <a class="blog-lead__link" href="./blog-article.html">
+              <figure class="blog-lead__media"><img src="./images/blog/thermoregulation.webp" alt="A resting woman in warm evening light" width="1200" height="1500" /></figure>
+              <div class="blog-lead__copy"><span class="blog-topic blog-topic--science">Sleep Science</span><h2>Why Your Body Temperature Determines How Well You Sleep</h2><p>The nightly fall in core temperature is not incidental. It is one of the signals that opens the door to sleep.</p><p class="blog-meta"><strong>Tony Zhao</strong><span>•</span><time datetime="2026-07">July 2026</time><span>•</span><span>6 min read</span></p></div>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section class="blog-section" aria-labelledby="science-index">
+        <div class="blog-shell">
+          <div class="blog-section__header"><div><p class="blog-eyebrow">Science index</p><h2 id="science-index">Research, made useful</h2></div></div>
+          <div class="blog-story-list">
+            <article class="blog-story blog-story--coming" data-status="coming-soon">
+              <span class="blog-story__index">02</span><figure class="blog-story__media"><img src="./images/blog/deep-sleep.webp" alt="A quiet bedroom prepared for sleep" width="1200" height="800" /></figure>
+              <div class="blog-story__copy"><span class="blog-status">Coming soon</span><h3>Deep Sleep vs. REM: What Actually Matters</h3><p>How two distinct stages repair the brain, organize memory, and change the character of the morning.</p><p class="blog-meta"><strong>Tony Zhao</strong><span>•</span><span>5 min read</span></p></div>
+            </article>
+            <article class="blog-story blog-story--coming" data-status="coming-soon">
+              <span class="blog-story__index">03</span><figure class="blog-story__media"><img src="./images/blog/phone-sleep.webp" alt="Hands using a screen late in the day" width="1200" height="800" /></figure>
+              <div class="blog-story__copy"><span class="blog-status">Coming soon</span><h3>The Case Against Sleeping With Your Phone</h3><p>Why cognitive vigilance may matter even more than the light coming from the screen.</p><p class="blog-meta"><strong>Tony Zhao</strong><span>•</span><span>4 min read</span></p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="blog-newsletter" aria-labelledby="newsletter-title">
+        <div class="blog-newsletter__inner blog-shell">
+          <div class="blog-newsletter__copy"><p class="blog-eyebrow">Monthly field notes</p><h2 id="newsletter-title">Sleep research without the noise.</h2><p>One useful dispatch each month, written for real bedrooms and real nights.</p></div>
+          <div class="blog-waitlist"><form class="blog-waitlist__form" data-waitlist data-waitlist-source="Blogs" novalidate><label class="visually-hidden" for="science-email">Email address</label><input class="blog-waitlist__input" id="science-email" type="email" autocomplete="email" placeholder="Email address" required /><button class="blog-waitlist__button" type="submit">Subscribe</button></form><p class="blog-waitlist__success" data-waitlist-success hidden>You’re on the list.</p><p class="blog-waitlist__error" data-waitlist-error role="alert" hidden></p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="blog-footer"><div class="blog-footer__inner blog-shell"><p class="blog-footer__statement">A quieter way to understand the third of life spent asleep.</p><nav class="blog-footer__nav" aria-label="Footer navigation"><a href="./blogs.html">Journal</a><a href="./blogs-health.html">Women’s Health</a><a href="./product.html">Product</a><a href="./support.html">Support</a></nav><p class="blog-footer__legal">© 2026 HoneySleep. Journal edition 01.</p></div></footer>
+  </body>
+</html>

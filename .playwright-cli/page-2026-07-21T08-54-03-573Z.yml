@@ -1,0 +1,147 @@
+- generic [active] [ref=f2e1]:
+  - link "Skip to content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#blog-content"
+  - banner "Primary navigation" [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - link "HoneySleep home" [ref=f2e5] [cursor=pointer]:
+        - /url: ./index.html
+        - generic [ref=f2e6]: HoneySleep
+      - button "Menu" [ref=f2e7] [cursor=pointer]
+  - main [ref=f2e10]:
+    - region [ref=f2e11]:
+      - generic [ref=f2e12]:
+        - paragraph [ref=f2e13]: HoneySleep Journal
+        - heading "Sleep, examined from every angle." [level=1] [ref=f2e14]
+      - paragraph [ref=f2e15]: Field notes on temperature, recovery, hormonal health, and the quiet systems behind a better night.
+    - region [ref=f2e16]:
+      - generic [ref=f2e17]:
+        - generic [ref=f2e18]:
+          - generic [ref=f2e19]:
+            - paragraph [ref=f2e20]: Featured field note
+            - heading "The biology beneath the blanket" [level=2] [ref=f2e21]
+          - paragraph [ref=f2e22]: A closer look at the physical signals that let the brain know it is time to sleep.
+        - article [ref=f2e23]:
+          - link "Sleep Science Why Your Body Temperature Determines How Well You Sleep Your core temperature needs to fall before sleep can begin. The surface beneath you can help that rhythm or quietly work against it. Tony Zhao • July 2026 • 6 min read" [ref=f2e24] [cursor=pointer]:
+            - /url: ./blog-article.html
+            - figure [ref=f2e25]:
+              - img "A resting woman in low, warm evening light" [ref=f2e26]
+            - generic [ref=f2e27]:
+              - generic [ref=f2e28]: Sleep Science
+              - heading "Why Your Body Temperature Determines How Well You Sleep" [level=2] [ref=f2e29]
+              - paragraph [ref=f2e30]: Your core temperature needs to fall before sleep can begin. The surface beneath you can help that rhythm or quietly work against it.
+              - paragraph [ref=f2e31]:
+                - strong [ref=f2e32]: Tony Zhao
+                - generic [ref=f2e33]: •
+                - time [ref=f2e34]: July 2026
+                - generic [ref=f2e35]: •
+                - generic [ref=f2e36]: 6 min read
+    - region [ref=f2e37]:
+      - generic [ref=f2e38]:
+        - generic [ref=f2e40]:
+          - paragraph [ref=f2e41]: Two lenses
+          - heading "Explore the journal" [level=2] [ref=f2e42]
+        - generic [ref=f2e43]:
+          - link "01 / Science Sleep Science Thermoregulation, sleep architecture, circadian rhythms, and the research behind deeper rest." [ref=f2e44] [cursor=pointer]:
+            - /url: ./blogs-science.html
+            - generic [ref=f2e45]: 01 / Science
+            - generic [ref=f2e46]: →
+            - heading "Sleep Science" [level=3] [ref=f2e47]
+            - paragraph [ref=f2e48]: Thermoregulation, sleep architecture, circadian rhythms, and the research behind deeper rest.
+          - link "02 / Health Women’s Health Hormones, pregnancy, menopause, and how sleep changes across every stage of life." [ref=f2e49] [cursor=pointer]:
+            - /url: ./blogs-health.html
+            - generic [ref=f2e50]: 02 / Health
+            - generic [ref=f2e51]: →
+            - heading "Women’s Health" [level=3] [ref=f2e52]
+            - paragraph [ref=f2e53]: Hormones, pregnancy, menopause, and how sleep changes across every stage of life.
+    - region [ref=f2e54]:
+      - generic [ref=f2e55]:
+        - generic [ref=f2e56]:
+          - generic [ref=f2e57]:
+            - paragraph [ref=f2e58]: The index
+            - heading "Latest field notes" [level=2] [ref=f2e59]
+          - paragraph [ref=f2e60]: New reporting is released deliberately. Upcoming work stays visible while it is being completed.
+        - generic [ref=f2e61]:
+          - article [ref=f2e62]:
+            - generic [ref=f2e63]: "02"
+            - figure [ref=f2e64]:
+              - img "A quiet bedroom prepared for sleep" [ref=f2e65]
+            - generic [ref=f2e66]:
+              - generic [ref=f2e67]: Coming soon
+              - 'heading "Deep Sleep vs. REM: What Actually Matters" [level=3] [ref=f2e68]'
+              - paragraph [ref=f2e69]: One clears metabolic waste. The other consolidates memory. Both shape how tomorrow feels.
+              - paragraph [ref=f2e70]:
+                - strong [ref=f2e71]: Tony Zhao
+                - generic [ref=f2e72]: •
+                - generic [ref=f2e73]: 5 min read
+          - article [ref=f2e74]:
+            - generic [ref=f2e75]: "03"
+            - figure [ref=f2e76]:
+              - img "Hands using a screen late in the day" [ref=f2e77]
+            - generic [ref=f2e78]:
+              - generic [ref=f2e79]: Coming soon
+              - heading "The Case Against Sleeping With Your Phone" [level=3] [ref=f2e80]
+              - paragraph [ref=f2e81]: Blue light gets the attention. The deeper problem is the cognitive load of keeping the outside world within reach.
+              - paragraph [ref=f2e82]:
+                - strong [ref=f2e83]: Tony Zhao
+                - generic [ref=f2e84]: •
+                - generic [ref=f2e85]: 4 min read
+          - article [ref=f2e86]:
+            - generic [ref=f2e87]: "04"
+            - figure [ref=f2e88]:
+              - img "A person greeting the first light of morning" [ref=f2e89]
+            - generic [ref=f2e90]:
+              - generic [ref=f2e91]: Coming soon
+              - generic [ref=f2e92]: Women’s Health
+              - 'heading "Menopause and Sleep: Why Hot Flashes Aren’t the Whole Story" [level=3] [ref=f2e93]'
+              - paragraph [ref=f2e94]: Temperature is part of the picture. Estrogen, progesterone, and breathing patterns complete it.
+              - paragraph [ref=f2e95]:
+                - strong [ref=f2e96]: Sarah Chen, MD
+                - generic [ref=f2e97]: •
+                - generic [ref=f2e98]: 7 min read
+          - article [ref=f2e99]:
+            - generic [ref=f2e100]: "05"
+            - figure [ref=f2e101]:
+              - img "Hands resting gently over a pregnant abdomen" [ref=f2e102]
+            - generic [ref=f2e103]:
+              - generic [ref=f2e104]: Coming soon
+              - 'heading "Pregnancy Sleep: What Changes and How to Adapt" [level=3] [ref=f2e105]'
+              - paragraph [ref=f2e106]: Every trimester asks for something different from the body and from the place where it rests.
+              - paragraph [ref=f2e107]:
+                - strong [ref=f2e108]: Sarah Chen, MD
+                - generic [ref=f2e109]: •
+                - generic [ref=f2e110]: 6 min read
+          - article [ref=f2e111]:
+            - generic [ref=f2e112]: "06"
+            - figure [ref=f2e113]:
+              - img "A close study of personal evening care" [ref=f2e114]
+            - generic [ref=f2e115]:
+              - generic [ref=f2e116]: Coming soon
+              - heading "Why Women Sleep Differently Than Men" [level=3] [ref=f2e117]
+              - paragraph [ref=f2e118]: The gap begins in biology and changes with every stage of life. Understanding it changes the advice.
+              - paragraph [ref=f2e119]:
+                - strong [ref=f2e120]: Sarah Chen, MD
+                - generic [ref=f2e121]: •
+                - generic [ref=f2e122]: 5 min read
+    - region [ref=f2e123]:
+      - generic [ref=f2e124]:
+        - generic [ref=f2e125]:
+          - paragraph [ref=f2e126]: Monthly field notes
+          - heading "Better sleep, considered carefully." [level=2] [ref=f2e127]
+          - paragraph [ref=f2e128]: One useful dispatch each month. No noise, no tracking, and no selling your address.
+        - generic [ref=f2e130]:
+          - generic [ref=f2e131]: Email address
+          - textbox "Email address" [ref=f2e132]
+          - button "Subscribe" [ref=f2e133] [cursor=pointer]
+  - contentinfo [ref=f2e134]:
+    - generic [ref=f2e135]:
+      - paragraph [ref=f2e136]: A quieter way to understand the third of life spent asleep.
+      - navigation "Footer navigation" [ref=f2e137]:
+        - link "Product" [ref=f2e138] [cursor=pointer]:
+          - /url: ./product.html
+        - link "Sleep Science" [ref=f2e139] [cursor=pointer]:
+          - /url: ./blogs-science.html
+        - link "Support" [ref=f2e140] [cursor=pointer]:
+          - /url: ./support.html
+        - link "Women’s Health" [ref=f2e141] [cursor=pointer]:
+          - /url: ./blogs-health.html
+      - paragraph [ref=f2e142]: © 2026 HoneySleep. Journal edition 01.

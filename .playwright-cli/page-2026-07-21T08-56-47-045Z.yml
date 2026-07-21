@@ -1,0 +1,90 @@
+- generic [active] [ref=f6e1]:
+  - link "Skip to content" [ref=f6e2] [cursor=pointer]:
+    - /url: "#blog-content"
+  - banner "Primary navigation" [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - link "HoneySleep home" [ref=f6e5] [cursor=pointer]:
+        - /url: ./index.html
+        - generic [ref=f6e6]: HoneySleep
+      - button "Menu" [ref=f6e7] [cursor=pointer]
+  - main [ref=f6e10]:
+    - region [ref=f6e11]:
+      - generic [ref=f6e12]:
+        - paragraph [ref=f6e13]: Sleep Science / 01
+        - heading "The mechanics of deeper rest." [level=1] [ref=f6e14]
+      - paragraph [ref=f6e15]: Clear explanations of the biological systems that decide when sleep begins, how it deepens, and why it breaks.
+    - region [ref=f6e16]:
+      - generic [ref=f6e17]:
+        - generic [ref=f6e18]:
+          - generic [ref=f6e19]:
+            - paragraph [ref=f6e20]: Start here
+            - heading "Temperature is a sleep signal" [level=2] [ref=f6e21]
+          - paragraph [ref=f6e22]: Before the brain lets go of wakefulness, the body has to release heat.
+        - article [ref=f6e23]:
+          - link "Sleep Science Why Your Body Temperature Determines How Well You Sleep The nightly fall in core temperature is not incidental. It is one of the signals that opens the door to sleep. Tony Zhao • July 2026 • 6 min read" [ref=f6e24] [cursor=pointer]:
+            - /url: ./blog-article.html
+            - figure [ref=f6e25]:
+              - img "A resting woman in warm evening light" [ref=f6e26]
+            - generic [ref=f6e27]:
+              - generic [ref=f6e28]: Sleep Science
+              - heading "Why Your Body Temperature Determines How Well You Sleep" [level=2] [ref=f6e29]
+              - paragraph [ref=f6e30]: The nightly fall in core temperature is not incidental. It is one of the signals that opens the door to sleep.
+              - paragraph [ref=f6e31]:
+                - strong [ref=f6e32]: Tony Zhao
+                - generic [ref=f6e33]: •
+                - time [ref=f6e34]: July 2026
+                - generic [ref=f6e35]: •
+                - generic [ref=f6e36]: 6 min read
+    - region [ref=f6e37]:
+      - generic [ref=f6e38]:
+        - generic [ref=f6e40]:
+          - paragraph [ref=f6e41]: Science index
+          - heading "Research, made useful" [level=2] [ref=f6e42]
+        - generic [ref=f6e43]:
+          - article [ref=f6e44]:
+            - generic [ref=f6e45]: "02"
+            - figure [ref=f6e46]:
+              - img "A quiet bedroom prepared for sleep" [ref=f6e47]
+            - generic [ref=f6e48]:
+              - generic [ref=f6e49]: Coming soon
+              - 'heading "Deep Sleep vs. REM: What Actually Matters" [level=3] [ref=f6e50]'
+              - paragraph [ref=f6e51]: How two distinct stages repair the brain, organize memory, and change the character of the morning.
+              - paragraph [ref=f6e52]:
+                - strong [ref=f6e53]: Tony Zhao
+                - generic [ref=f6e54]: •
+                - generic [ref=f6e55]: 5 min read
+          - article [ref=f6e56]:
+            - generic [ref=f6e57]: "03"
+            - figure [ref=f6e58]:
+              - img "Hands using a screen late in the day" [ref=f6e59]
+            - generic [ref=f6e60]:
+              - generic [ref=f6e61]: Coming soon
+              - heading "The Case Against Sleeping With Your Phone" [level=3] [ref=f6e62]
+              - paragraph [ref=f6e63]: Why cognitive vigilance may matter even more than the light coming from the screen.
+              - paragraph [ref=f6e64]:
+                - strong [ref=f6e65]: Tony Zhao
+                - generic [ref=f6e66]: •
+                - generic [ref=f6e67]: 4 min read
+    - region [ref=f6e68]:
+      - generic [ref=f6e69]:
+        - generic [ref=f6e70]:
+          - paragraph [ref=f6e71]: Monthly field notes
+          - heading "Sleep research without the noise." [level=2] [ref=f6e72]
+          - paragraph [ref=f6e73]: One useful dispatch each month, written for real bedrooms and real nights.
+        - generic [ref=f6e75]:
+          - generic [ref=f6e76]: Email address
+          - textbox "Email address" [ref=f6e77]
+          - button "Subscribe" [ref=f6e78] [cursor=pointer]
+  - contentinfo [ref=f6e79]:
+    - generic [ref=f6e80]:
+      - paragraph [ref=f6e81]: A quieter way to understand the third of life spent asleep.
+      - navigation "Footer navigation" [ref=f6e82]:
+        - link "Journal" [ref=f6e83] [cursor=pointer]:
+          - /url: ./blogs.html
+        - link "Women’s Health" [ref=f6e84] [cursor=pointer]:
+          - /url: ./blogs-health.html
+        - link "Product" [ref=f6e85] [cursor=pointer]:
+          - /url: ./product.html
+        - link "Support" [ref=f6e86] [cursor=pointer]:
+          - /url: ./support.html
+      - paragraph [ref=f6e87]: © 2026 HoneySleep. Journal edition 01.
