@@ -9,9 +9,7 @@
 
   const actionMarkup = () => QUICK_ACTIONS.map(([label, query], index) => `
     <button class="support-chat__quick-action" type="button" data-chat-query="${query}">
-      <span class="support-chat__quick-action-index">${String(index + 1).padStart(2, '0')}</span>
-      <span>${label}</span>
-      <span aria-hidden="true">&rarr;</span>
+      <span><small>0${index + 1}</small>${label}</span><span aria-hidden="true">&rarr;</span>
     </button>`).join('');
 
   const createFloatingWidget = () => {
@@ -20,12 +18,8 @@
     host.innerHTML = `
       <section class="support-chat support-chat--floating" id="honeySleepChatPanel" data-chat-root data-chat-mode="floating" hidden aria-label="HoneySleep concierge">
         <header class="support-chat__header">
-          <span class="support-chat__status-dot" aria-hidden="true"></span>
-          <div>
-            <strong>HoneySleep concierge</strong>
-            <span>Online</span>
-          </div>
-          <button type="button" data-chat-close aria-label="Close HoneySleep concierge">X</button>
+          <div><span class="support-chat__status-dot" aria-hidden="true"></span><strong>HoneySleep concierge</strong><small>Online</small></div>
+          <button class="support-chat__panel-close" type="button" data-chat-close aria-label="Close HoneySleep concierge">X</button>
         </header>
         <div class="support-chat__transcript" data-chat-transcript aria-live="polite">
           <div class="support-chat__welcome" data-chat-welcome>
