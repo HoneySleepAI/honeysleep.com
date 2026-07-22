@@ -90,6 +90,79 @@
       </section>
     </main>
 
-    <footer class="blog-footer"><div class="blog-footer__inner blog-shell"><p class="blog-footer__statement">A quieter way to understand the third of life spent asleep.</p><nav class="blog-footer__nav" aria-label="Footer navigation"><a href="./blogs.html">Journal</a><a href="./blogs-science.html">Sleep Science</a><a href="./blogs-health.html">Women’s Health</a><a href="./support.html">Support</a></nav><p class="blog-footer__legal">© 2026 HoneySleep. Journal edition 01.</p></div></footer>
+      <footer class="footer" role="contentinfo">
+        <div class="footer__inner">
+          <div class="footer__brand">
+            <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
+            <div class="waitlist" id="waitlistFooter">
+              <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" autocomplete="off" novalidate>
+                <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
+                <button class="cta waitlist__submit" type="submit">Get Early Access</button>
+              </form>
+              <p class="waitlist__success" id="waitlistSuccessFooter">You’re on the list!</p>
+              <p class="waitlist__error" id="waitlistErrorFooter"></p>
+            </div>
+          </div>
+          <nav class="footer__cols" aria-label="Footer navigation">
+            <div class="footer__col">
+              <h3 class="footer__heading">About us</h3>
+              <ul class="footer__links">
+                <li><a href="./about.html">Brand page</a></li>
+                <li><a href="./blogs.html">Sleep Science</a></li>
+                <li><a href="./blogs.html">Women Health</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h3 class="footer__heading">Support</h3>
+              <ul class="footer__links">
+                <li><a href="./support.html#contact">Speak to a specialist</a></li>
+                <li><span class="footer__link--disabled" aria-disabled="true">Member login — coming soon</span></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h3 class="footer__heading">Policy</h3>
+              <ul class="footer__links">
+                <li><a href="./support-returns.html">Return Policy</a></li>
+                <li><a href="./support-warranty.html">Warranty Policy</a></li>
+                <li><a href="./support-warranty.html#privacy">Privacy Policy</a></li>
+                <li><a href="./support-warranty.html#hsa-fsa">HSA/FSA</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </footer>
+
+    <!-- Footer waitlist -->
+    <script>
+      (() => {
+        const form = document.getElementById("waitlistFormFooter");
+        const input = document.getElementById("waitlistEmailFooter");
+        const submitBtn = form.querySelector(".waitlist__submit");
+        const success = document.getElementById("waitlistSuccessFooter");
+        const error = document.getElementById("waitlistErrorFooter");
+
+        async function submitEmail(email) {
+          try {
+            const resp = await fetch("/api/waitlist", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, source: "Blogs" })
+            });
+            const data = await resp.json();
+            return data.ok;
+          } catch (_) { return false; }
+        }
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = input.value.trim();
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { error.textContent = "Please enter a valid email address."; error.style.display = "block"; return; }
+          error.style.display = "none"; submitBtn.textContent = "Sending..."; submitBtn.disabled = true;
+          const ok = await submitEmail(email);
+          if (ok) { form.style.display = "none"; success.style.display = "block"; }
+          else { error.textContent = "Something went wrong. Please try again."; error.style.display = "block"; submitBtn.textContent = "Get Early Access"; submitBtn.disabled = false; }
+        });
+      })();
+    </script>
   </body>
 </html>

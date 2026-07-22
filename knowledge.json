@@ -1,0 +1,261 @@
+[
+  {
+    "id": "product-overview",
+    "topic": "product",
+    "keywords": ["what", "is", "honeysleep", "product", "smart", "mattress", "cover", "does", "do", "how", "work", "overview"],
+    "question": "What is HoneySleep?",
+    "answer": "HoneySleep is a smart mattress cover that cools and warms each side of the bed independently. It fits over your existing Queen or King mattress, processes sleep data locally on a hub (no cloud required), and includes a bedside companion for control. No subscription, no phone required, no mattress replacement."
+  },
+  {
+    "id": "system-parts",
+    "topic": "product",
+    "keywords": ["parts", "components", "system", "cover", "hub", "companion", "three", "pieces", "what", "included", "comes", "box"],
+    "question": "What components are included with HoneySleep?",
+    "answer": "HoneySleep has three parts: (1) The Cover — fits over your mattress with embedded sensors, heating/cooling, and speakers. (2) The Hub — a small bedside unit with a 1 TOPS processor that runs the sleep model and climate system locally. (3) The Companion — a bedside display for sleep insights, temperature control, music, and a night light."
+  },
+  {
+    "id": "how-it-works",
+    "topic": "product",
+    "keywords": ["how", "does", "work", "cool", "heat", "temperature", "climate", "sense", "adjust", "automatic"],
+    "question": "How does HoneySleep work?",
+    "answer": "The cover senses movement and temperature through embedded sensors. The hub processes this data locally and adjusts heating or cooling for each side independently through the night. The companion shows your sleep data and lets you control settings. All core processing happens on-device — no cloud dependency, no subscription."
+  },
+  {
+    "id": "dual-zone",
+    "topic": "features",
+    "keywords": ["dual", "zone", "two", "sides", "different", "temperature", "independent", "partner", "couple", "each", "side", "climate"],
+    "question": "Can each side have a different temperature?",
+    "answer": "Yes. Each side of the bed has an independent climate zone. Your side follows your rhythm, their side follows theirs. The dual-zone system adjusts automatically through the night without any manual switching or negotiation."
+  },
+  {
+    "id": "local-processing",
+    "topic": "features",
+    "keywords": ["local", "processing", "edge", "ai", "cloud", "offline", "privacy", "data", "rk3562", "processor", "chip", "tops"],
+    "question": "Does HoneySleep require the cloud to work?",
+    "answer": "No. The hub runs a local sleep model on an RK3562 processor with 1 TOPS of compute. Core climate adjustments happen on-device. You do not need a cloud connection or a monthly subscription. WiFi is only needed for optional firmware updates."
+  },
+  {
+    "id": "noise-level",
+    "topic": "features",
+    "keywords": ["noise", "quiet", "loud", "sound", "decibel", "db", "fan", "whisper", "bedroom", "30db", "30"],
+    "question": "How loud is the HoneySleep hub?",
+    "answer": "The hub operates below 30 decibels — quieter than a whisper at normal operating distance. Four internal fans manage airflow around the processor while keeping noise levels suitable for a bedroom."
+  },
+  {
+    "id": "built-in-sound",
+    "topic": "features",
+    "keywords": ["sound", "speaker", "music", "white", "noise", "rain", "audio", "earbuds", "wearable", "sleep", "sounds"],
+    "question": "Does HoneySleep have built-in sound?",
+    "answer": "Yes. The cover has integrated speakers that can play white noise, rain sounds, or whatever helps you settle. Sound arrives across the bed without earbuds, loose wires, or another device to charge."
+  },
+  {
+    "id": "sleep-companion",
+    "topic": "features",
+    "keywords": ["companion", "bedside", "display", "screen", "sleep", "data", "insights", "night", "light", "control", "phone"],
+    "question": "What does the bedside companion do?",
+    "answer": "The Sleep Companion is a bedside display that shows your sleep data, lets you adjust temperature, play music, and receive practical health guidance — all without reaching for your phone. It detects when you wake and glows softly as a night light. More capabilities are planned over time."
+  },
+  {
+    "id": "hygiene-cycle",
+    "topic": "features",
+    "keywords": ["hygiene", "clean", "cycle", "mite", "dust", "allergy", "heat", "sanitize", "schedule"],
+    "question": "Does HoneySleep have a cleaning or hygiene feature?",
+    "answer": "Yes. A scheduled hygiene cycle uses controlled heat to support cover hygiene on a regular schedule. It runs automatically — no chemicals, no extra nightly task, no special treatment needed."
+  },
+  {
+    "id": "setup-steps",
+    "topic": "setup",
+    "keywords": ["setup", "set", "up", "install", "how", "box", "unbox", "steps", "easy", "simple", "time", "tools", "app"],
+    "question": "How do I set up HoneySleep?",
+    "answer": "Setup takes about 5 minutes with three steps: (1) Fit the cover — pull it over your Queen or King mattress like a fitted sheet. (2) Connect the hub — attach the cover cable and plug the hub into a standard wall outlet. (3) Place the companion — set it on your nightstand; it connects automatically. No tools, no app, no frame modifications needed."
+  },
+  {
+    "id": "mattress-compatibility",
+    "topic": "compatibility",
+    "keywords": ["mattress", "fit", "size", "queen", "king", "depth", "inch", "compatible", "adjustable", "base", "split", "frame"],
+    "question": "What mattresses does HoneySleep fit?",
+    "answer": "HoneySleep fits standard US Queen (60×80 in) and US King (76×80 in) mattresses between 8 and 16 inches deep. It works with most adjustable bases and flexes as the base articulates. For split-king setups, contact us and we will help with the right configuration."
+  },
+  {
+    "id": "cleaning-care",
+    "topic": "care",
+    "keywords": ["clean", "wash", "care", "machine", "detach", "electronics", "dry", "maintenance", "laundry"],
+    "question": "How do I clean the HoneySleep cover?",
+    "answer": "The cover is machine washable. Detach the electronics module first — it unclips in under ten seconds. Wash on cold with mild detergent, tumble dry low. Do not iron, bleach, or dry clean. Wipe the hub and companion with a dry microfiber cloth only — no liquids."
+  },
+  {
+    "id": "shipping-details",
+    "topic": "shipping",
+    "keywords": ["ship", "shipping", "delivery", "free", "cost", "how", "long", "tracking", "timeline", "international", "order", "when"],
+    "question": "What are the shipping details?",
+    "answer": "Shipping is free on all US orders. During private preview, orders ship within 4 to 6 weeks. You receive a tracking number the moment your order leaves our facility. International shipping is not yet available — join the waitlist to be notified when we expand beyond the United States."
+  },
+  {
+    "id": "return-policy",
+    "topic": "returns",
+    "keywords": ["return", "refund", "money", "back", "trial", "30", "night", "send", "policy", "restocking", "fee", "label", "prepaid"],
+    "question": "What is the return policy?",
+    "answer": "HoneySleep comes with a 30-night trial. If you don't sleep better, email support@honeysleep.com with your order number. We send a prepaid return label within one business day. Once the carrier scans the package, your refund processes within 5 business days to your original payment method. No restocking fee, no questions asked."
+  },
+  {
+    "id": "return-process",
+    "topic": "returns",
+    "keywords": ["return", "process", "how", "start", "initiate", "steps", "email", "label", "box", "original", "packaging"],
+    "question": "How do I start a return?",
+    "answer": "Email support@honeysleep.com with your order number. You don't need a reason. We reply within one business day with a prepaid return label. Pack everything — cover, hub, companion, and cables — in the original box or any sturdy box. Drop it at any carrier location. You don't need the original packaging."
+  },
+  {
+    "id": "return-eligibility",
+    "topic": "returns",
+    "keywords": ["return", "eligible", "qualify", "window", "partial", "component", "condition", "damage"],
+    "question": "What is eligible for return?",
+    "answer": "Returns are eligible within 30 nights of delivery. You must return the complete system — cover, hub, companion, and cables work together and cannot be returned separately. Normal use wear is fine; the cover doesn't need to look brand new. Damage from misuse or unauthorized modification is not covered under the return policy."
+  },
+  {
+    "id": "refund-timeline",
+    "topic": "returns",
+    "keywords": ["refund", "timeline", "how", "long", "money", "back", "days", "business", "bank", "credit", "card"],
+    "question": "How long does a refund take?",
+    "answer": "Refunds are processed within 5 business days of the return package being scanned by the carrier. Most refunds appear in about 3 days. The exact timing depends on your bank, not on us. The refund goes back to your original payment method."
+  },
+  {
+    "id": "warranty-coverage",
+    "topic": "warranty",
+    "keywords": ["warranty", "coverage", "covered", "2", "year", "defect", "replace", "component", "what", "guarantee"],
+    "question": "What does the warranty cover?",
+    "answer": "Every component is covered against defects for 2 years from delivery: the smart cover (fabric, sensors, speakers, heating/cooling elements), hub (processor, fans, power regulation), companion (touch surface, display, wireless module), and all cables and the power adapter. This applies to the original purchaser only."
+  },
+  {
+    "id": "warranty-claim",
+    "topic": "warranty",
+    "keywords": ["warranty", "claim", "file", "how", "start", "broken", "defect", "replace", "process", "email"],
+    "question": "How do I file a warranty claim?",
+    "answer": "Email support@honeysleep.com with your order number and a description of the issue. Photos or a short video help but are not required. We reply within 48 hours. If the issue is covered, we ship a replacement immediately — you don't wait for us to receive the return first. The swap takes under five minutes."
+  },
+  {
+    "id": "warranty-exclusions",
+    "topic": "warranty",
+    "keywords": ["warranty", "not", "covered", "exclusion", "damage", "misuse", "wear", "tear", "liquid", "lost", "stolen", "theft"],
+    "question": "What is not covered by the warranty?",
+    "answer": "The warranty does not cover: damage from misuse, abuse, or unauthorized modification; normal wear and tear that doesn't affect function (like slight fabric pilling); damage from liquids spilled directly into the hub or companion; loss or theft."
+  },
+  {
+    "id": "privacy",
+    "topic": "privacy",
+    "keywords": ["privacy", "data", "sleep", "personal", "sell", "share", "upload", "cloud", "security", "who", "sees", "safe"],
+    "question": "What happens to my sleep data?",
+    "answer": "Your sleep data stays on the device by default — by architecture, not by promise. Nothing is uploaded unless you explicitly opt in. You control your data always. Even during a warranty claim, we diagnose hardware issues from the symptoms you describe, not from your sleep logs. There is nothing to leak, nothing to sell, and nothing to subpoena."
+  },
+  {
+    "id": "hsa-fsa",
+    "topic": "billing",
+    "keywords": ["hsa", "fsa", "health", "savings", "flexible", "spending", "account", "eligible", "insurance", "reimbursement", "tax"],
+    "question": "Can I use my HSA or FSA to buy HoneySleep?",
+    "answer": "Yes. HoneySleep qualifies as a sleep therapy device and is eligible for HSA/FSA reimbursement. Email support@honeysleep.com and we will send you the documentation package — an itemized receipt and letter of medical necessity. It takes about five minutes to prepare."
+  },
+  {
+    "id": "subscription",
+    "topic": "pricing",
+    "keywords": ["subscription", "monthly", "fee", "cost", "price", "pay", "recurring", "one", "time", "charge", "rent"],
+    "question": "Is there a monthly subscription fee?",
+    "answer": "No. There is no monthly fee and no subscription. You buy the hardware once and the intelligence lives inside it. A mattress doesn't charge rent — neither should the technology that makes it better. Core processing is local, so there is no cloud service to pay for."
+  },
+  {
+    "id": "price",
+    "topic": "pricing",
+    "keywords": ["price", "cost", "how", "much", "buy", "purchase", "order", "expensive", "dollar", "$"],
+    "question": "How much does HoneySleep cost?",
+    "answer": "HoneySleep is currently in private preview. Pricing has not been publicly announced yet. Join the waitlist on our site to receive product updates, availability, and pricing when it launches."
+  },
+  {
+    "id": "wifi-requirement",
+    "topic": "technical",
+    "keywords": ["wifi", "internet", "connection", "offline", "need", "require", "without", "router", "network"],
+    "question": "Does HoneySleep need WiFi?",
+    "answer": "No. All sleep processing runs locally on the hub's processor. The companion and cover communicate directly, not through your router. WiFi is only needed for optional firmware updates, which are manually initiated. Your core sleep experience works without any internet connection."
+  },
+  {
+    "id": "power-outage",
+    "topic": "technical",
+    "keywords": ["power", "outage", "blackout", "electricity", "off", "unplugged", "reset", "reboot", "lose", "settings"],
+    "question": "What happens during a power outage?",
+    "answer": "The cover becomes a regular cover — your mattress stays comfortable. When power returns, the hub reboots automatically and resumes normal operation within about 20 seconds. No settings are lost."
+  },
+  {
+    "id": "brand-story",
+    "topic": "brand",
+    "keywords": ["who", "made", "founded", "founder", "company", "brand", "story", "why", "started", "tony", "zhao", "history", "about"],
+    "question": "Who founded HoneySleep?",
+    "answer": "HoneySleep was founded by Tony Zhao in 2025. He was tired of waking up tired and frustrated that the best sleep tech locked data behind monthly fees. He started the company with one conviction: great sleep should be private, intelligent, and owned by the person doing the sleeping. HoneySleep is a US sleep technology company."
+  },
+  {
+    "id": "company-principles",
+    "topic": "brand",
+    "keywords": ["principles", "values", "belief", "mission", "philosophy", "privacy", "ownership", "restraint", "design"],
+    "question": "What are HoneySleep's principles?",
+    "answer": "HoneySleep is built on three principles: (1) Privacy is the architecture — when data never leaves the device, there is nothing to leak, sell, or subpoena. (2) Ownership — you buy the hardware once, the intelligence lives inside it, no monthly fee. (3) Restraint — the technology should fade into the background; if you notice it, we failed."
+  },
+  {
+    "id": "company-mission",
+    "topic": "brand",
+    "keywords": ["mission", "goal", "future", "vision", "long", "term", "bet", "building", "toward"],
+    "question": "What is HoneySleep's mission?",
+    "answer": "The long bet is a bedroom without a phone. As the system gets smarter, you bring fewer devices into the bedroom — no phone on the nightstand, no app to check, no dashboard to obsess over. Just a bed that knows what you need and does it quietly. A sleep environment that works as a concierge, not a gadget."
+  },
+  {
+    "id": "support-contact",
+    "topic": "support",
+    "keywords": ["contact", "support", "email", "call", "talk", "human", "person", "specialist", "help", "phone", "reach", "chat"],
+    "question": "How do I contact HoneySleep support?",
+    "answer": "Email support@honeysleep.com. A real person reads every message and replies within 24 hours. If you prefer a call, you can book a 15-minute session with a HoneySleep specialist. No phone trees, no ticket queues — just a person who knows the product and cares about your sleep."
+  },
+  {
+    "id": "sizes",
+    "topic": "product",
+    "keywords": ["size", "queen", "king", "dimensions", "measurements", "what", "available", "twin", "full", "california"],
+    "question": "What sizes does HoneySleep come in?",
+    "answer": "HoneySleep is currently available in US Queen (60×80 inches) and US King (76×80 inches). Both fit mattresses from 8 to 16 inches deep. Additional sizes may be offered in the future. Join the waitlist for updates."
+  },
+  {
+    "id": "temperature-range",
+    "topic": "features",
+    "keywords": ["temperature", "range", "how", "hot", "cold", "cool", "warm", "heat", "fahrenheit", "celsius", "degree", "min", "max"],
+    "question": "What temperature range does HoneySleep support?",
+    "answer": "The system temperature range is 59°F to 110°F (15°C to 43°C). Each side adjusts independently, following different overnight patterns based on individual sleep rhythms and preferences."
+  },
+  {
+    "id": "storage",
+    "topic": "care",
+    "keywords": ["store", "storage", "put", "away", "long", "term", "month", "unplug", "fold", "keep"],
+    "question": "How should I store HoneySleep when not in use?",
+    "answer": "If storing for more than a month: detach the electronics, fold the cover loosely, and keep it in a cool dry place. The hub can remain plugged in — it draws less than 2 watts at idle."
+  },
+  {
+    "id": "private-preview",
+    "topic": "product",
+    "keywords": ["private", "preview", "beta", "launch", "available", "when", "buy", "waitlist", "early", "access", "release"],
+    "question": "When can I buy HoneySleep?",
+    "answer": "HoneySleep is currently in private preview. You can join the waitlist on our website for product updates, availability announcements, and early launch access. Shipping timelines and pricing will be shared with waitlist members first."
+  },
+  {
+    "id": "machine-washable",
+    "topic": "care",
+    "keywords": ["washable", "machine", "wash", "laundry", "detergent", "dryer", "tumble", "fabric", "care", "instructions"],
+    "question": "Is the cover machine washable?",
+    "answer": "Yes. Detach the electronics module first (it unclips in under ten seconds). Machine wash cold with mild detergent, tumble dry low. Do not iron, bleach, or dry clean. The electronics module — hub, companion, and cables — should only be wiped with a dry microfiber cloth."
+  },
+  {
+    "id": "no-app-required",
+    "topic": "setup",
+    "keywords": ["app", "phone", "smartphone", "bluetooth", "pair", "download", "ios", "android", "software"],
+    "question": "Do I need an app to use HoneySleep?",
+    "answer": "No. There is no app to download. The companion pairs with the hub automatically. Setup takes about 5 minutes — unfold the cover, plug in the hub, place the companion on your nightstand. Everything connects itself. No phone required."
+  },
+  {
+    "id": "gifting",
+    "topic": "shipping",
+    "keywords": ["gift", "buy", "someone", "else", "present", "purchase", "for", "friend", "family"],
+    "question": "Can I buy HoneySleep as a gift?",
+    "answer": "HoneySleep is currently in private preview. When orders open, standard shipping will be available to any US address you specify at checkout. Join the waitlist to be notified when ordering opens."
+  }
+]

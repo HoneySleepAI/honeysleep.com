@@ -47,21 +47,26 @@
             <p class="support-hero__eyebrow">HoneySleep support</p>
             <h1 class="support-hero__headline" id="support-headline">Answers for tonight.<br /> A real person when you need one.</h1>
             <p class="support-hero__sub">Find setup guidance, order help, and clear policies without a phone tree or ticket queue.</p>
-            <div class="support-hero__search">
-              <div class="support-search">
-                <label class="support-search__label" for="faqSearch">What can we help you find?</label>
-                <div class="support-search__input-wrap">
-                  <svg class="support-search__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5" />
-                    <path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                  </svg>
-                  <input class="support-search__input" id="faqSearch" type="search" placeholder="Try “setup”, “return”, or “WiFi”" autocomplete="off" aria-controls="supportSearchResults" aria-expanded="false" />
-                  <button class="support-search__clear" id="faqSearchClear" aria-label="Clear search" type="button" hidden>
-                    <span aria-hidden="true">&times;</span>
+            <div class=”support-hero__search”>
+              <div class=”support-chat” id=”supportChat”>
+                <label class=”support-chat__label” for=”chatInput”>Ask HoneySleep anything</label>
+                <div class=”support-chat__messages” id=”chatMessages” aria-live=”polite”></div>
+                <div class=”support-chat__input-wrap”>
+                  <input
+                    class=”support-chat__input”
+                    id=”chatInput”
+                    type=”text”
+                    placeholder=”Try “How do I set up the cover?” or “What's the return policy?””
+                    autocomplete=”off”
+                    aria-label=”Ask a question about HoneySleep”
+                  />
+                  <button class=”support-chat__send” id=”chatSend” type=”button” aria-label=”Send message”>
+                    <svg width=”20” height=”20” viewBox=”0 0 20 20” fill=”none” aria-hidden=”true”>
+                      <path d=”M2 10l16-8-8 16-2-6-6-2z” stroke=”currentColor” stroke-width=”1.5” stroke-linejoin=”round” />
+                    </svg>
                   </button>
                 </div>
-                <div class="support-search__results" id="supportSearchResults" aria-live="polite" hidden></div>
-                <p class="support-search__hint" id="faqSearchHint">Popular: setup, returns, warranty</p>
+                <p class=”support-chat__hint” id=”chatHint”>Try “setup help”, “return policy”, or “warranty”</p>
               </div>
             </div>
           </div>
@@ -332,79 +337,77 @@
           });
         });
 
-        /* ── FAQ Search ── */
-        const searchInput = document.getElementById('faqSearch');
-        const searchClear = document.getElementById('faqSearchClear');
-        const searchHint = document.getElementById('faqSearchHint');
-        const searchResults = document.getElementById('supportSearchResults');
-        const faqItems = [...document.querySelectorAll('#faqList .faq__item')];
-        const routeItems = [...document.querySelectorAll('[data-support-search]')];
+        /* ── AI Chat ── */
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+        const chatHint = document.getElementById('chatHint');
 
-        const searchEntries = [
-          ...routeItems.map(item => ({
-            title: item.querySelector('strong')?.textContent || item.querySelector('span')?.textContent || item.textContent.trim(),
-            detail: item.querySelector('small')?.textContent || item.querySelector('.support-primary-action__copy > span:last-child')?.textContent || 'Open support guide',
-            href: item.getAttribute('href'),
-            keywords: `${item.dataset.supportSearch} ${item.textContent}`.toLowerCase(),
-            kind: 'Guide'
-          })),
-          ...faqItems.map(item => ({
-            title: item.querySelector('.faq__question span')?.textContent || 'Frequently asked question',
-            detail: item.querySelector('.faq__answer p')?.textContent || '',
-            href: `#${item.id}`,
-            keywords: `${item.dataset.faqKeywords} ${item.textContent}`.toLowerCase(),
-            kind: 'Answer'
-          }))
-        ];
+        let isWaiting = false;
 
-        function escapeHtml(value) {
+        function escapeChatHtml(value) {
           return value.replace(/[&<>"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character]);
         }
 
-        function renderSearch(query) {
-          const normalized = query.trim().toLowerCase();
-          const hasQuery = normalized.length > 0;
-          searchClear.hidden = !hasQuery;
-          searchInput.setAttribute('aria-expanded', String(hasQuery));
-
-          if (!hasQuery) {
-            searchResults.hidden = true;
-            searchResults.innerHTML = '';
-            searchHint.textContent = 'Popular: setup, returns, warranty';
-            return;
-          }
-
-          const matches = searchEntries.filter(entry => entry.keywords.includes(normalized)).slice(0, 6);
-          searchResults.hidden = false;
-          searchHint.textContent = matches.length ? `${matches.length} result${matches.length === 1 ? '' : 's'}` : 'No matching guide yet';
-          searchResults.innerHTML = matches.length
-            ? matches.map(entry => `
-                <a class="support-search-result" href="${escapeHtml(entry.href)}">
-                  <span class="support-search-result__kind">${entry.kind}</span>
-                  <span class="support-search-result__copy"><strong>${escapeHtml(entry.title)}</strong><small>${escapeHtml(entry.detail)}</small></span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>`).join('')
-            : `<div class="support-search-result support-search-result--empty"><strong>No exact match.</strong><span>Try another phrase or <a href="mailto:support@honeysleep.com">email support</a>.</span></div>`;
+        function addMessage(text, role) {
+          const bubble = document.createElement('div');
+          bubble.className = `support-chat__bubble support-chat__bubble--${role}`;
+          bubble.innerHTML = `<span>${escapeChatHtml(text)}</span>`;
+          chatMessages.appendChild(bubble);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
         }
 
-        if (searchInput) {
-          searchInput.addEventListener('input', () => renderSearch(searchInput.value));
+        function showTyping() {
+          const typing = document.createElement('div');
+          typing.className = 'support-chat__typing';
+          typing.id = 'chatTyping';
+          typing.innerHTML = '<span></span><span></span><span></span>';
+          chatMessages.appendChild(typing);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
 
-          searchClear.addEventListener('click', () => {
-            searchInput.value = '';
-            renderSearch('');
-            searchInput.focus();
-          });
+        function hideTyping() {
+          const typing = document.getElementById('chatTyping');
+          if (typing) typing.remove();
+        }
 
-          searchResults.addEventListener('click', event => {
-            const faqLink = event.target.closest('a[href^="#faq-"]');
-            if (!faqLink) return;
-            const item = document.querySelector(faqLink.getAttribute('href'));
-            const button = item?.querySelector('.faq__question');
-            document.querySelectorAll('#faqList .faq__item.is-open').forEach(i => i.classList.remove('is-open'));
-            document.querySelectorAll('#faqList .faq__question[aria-expanded="true"]').forEach(q => q.setAttribute('aria-expanded', 'false'));
-            item?.classList.add('is-open');
-            button?.setAttribute('aria-expanded', 'true');
+        async function sendMessage() {
+          const message = chatInput.value.trim();
+          if (!message || isWaiting) return;
+
+          chatInput.value = '';
+          chatHint.style.display = 'none';
+          addMessage(message, 'user');
+          showTyping();
+          isWaiting = true;
+          chatSend.disabled = true;
+
+          try {
+            const resp = await fetch('/api/chat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ message })
+            });
+            const data = await resp.json();
+            hideTyping();
+            addMessage(data.reply || 'Sorry, I couldn\'t process that. Please try again.', 'bot');
+          } catch (_) {
+            hideTyping();
+            addMessage('Something went wrong connecting to support. Please email support@honeysleep.com and we\'ll get back to you within 24 hours.', 'bot');
+          } finally {
+            isWaiting = false;
+            chatSend.disabled = false;
+            chatInput.focus();
+          }
+        }
+
+        if (chatSend) {
+          chatSend.addEventListener('click', sendMessage);
+          chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              sendMessage();
+            }
           });
         }
       })();
