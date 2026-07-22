@@ -118,13 +118,21 @@ function findCssClosingBrace(source, openingBrace) {
   return -1;
 }
 
-function cssBlock(source, query) {
-  const start = source.search(query);
-  if (start === -1) return '';
-  const openingBrace = findCssOpeningBrace(source, start);
-  if (openingBrace === -1) return '';
-  const closingBrace = findCssClosingBrace(source, openingBrace);
-  return closingBrace === -1 ? '' : source.slice(openingBrace + 1, closingBrace);
+function cssBlocks(source, query) {
+  const blocks = [];
+  let cursor = 0;
+  while (cursor < source.length) {
+    const relativeStart = source.slice(cursor).search(query);
+    if (relativeStart === -1) break;
+    const start = cursor + relativeStart;
+    const openingBrace = findCssOpeningBrace(source, start);
+    if (openingBrace === -1) break;
+    const closingBrace = findCssClosingBrace(source, openingBrace);
+    if (closingBrace === -1) break;
+    blocks.push(source.slice(openingBrace + 1, closingBrace));
+    cursor = closingBrace + 1;
+  }
+  return blocks;
 }
 
 function cssRules(source) {
@@ -195,6 +203,20 @@ function hasForbiddenGlobalHtmlSink(source) {
     || /document\s*(?:\.\s*write\b|\[\s*['"]write['"]\s*\])\s*\(/.test(source);
 }
 
+function hasMobileChatStyles(block) {
+  const rules = cssRules(block);
+  const widgetRules = rules.filter((rule) => /\.support-chat-widget(?![\w-])/.test(rule.selector));
+  const modeRules = rules.filter((rule) => /(?:\.support-chat--[\w-]+|\.support-chat-launcher)(?![\w-])/.test(rule.selector));
+  const placement = /\b(?:right|bottom|width|max-height)\s*:\s*[^;{}]+/;
+  return widgetRules.some((rule) => placement.test(rule.body))
+    && modeRules.some((rule) => placement.test(rule.body));
+}
+
+function hasReducedMotionChatStyles(block) {
+  const chatRules = cssRules(block).filter((rule) => /(?:^|[,\s>+~])\.support-chat(?:\b|[-_])/.test(rule.selector));
+  return chatRules.some((rule) => /\b(?:animation\s*:\s*none|transition\s*:\s*none|scroll-behavior\s*:\s*auto)\b/.test(rule.body));
+}
+
 function assertSafeController(source) {
   const appendMessage = appendMessageBlock(source);
   assert.ok(appendMessage, 'chat-widget.js must define const appendMessage = ... };');
@@ -222,25 +244,17 @@ function assertChatStyles(source) {
     widgetRules.some((rule) => /\bbottom\s*:\s*[^;{}]*env\(\s*safe-area-inset-bottom\b/.test(rule.body)),
     'styles.css must apply safe-area bottom placement in .support-chat-widget',
   );
-  const mobile = cssBlock(source, /@media\s*\(max-width:\s*640px\)/);
-  assert.ok(mobile, 'styles.css must define a max-width: 640px media block');
-  const mobileRules = cssRules(mobile);
-  const mobileWidgetRules = mobileRules.filter((rule) => /\.support-chat-widget(?![\w-])/.test(rule.selector));
-  const mobileModeRules = mobileRules.filter((rule) => /(?:\.support-chat--[\w-]+|\.support-chat-launcher)(?![\w-])/.test(rule.selector));
-  assert.ok(mobileWidgetRules.length > 0, 'mobile chat styles must include .support-chat-widget');
-  assert.ok(mobileModeRules.length > 0, 'mobile chat styles must include a chat mode or launcher');
-  const placement = /\b(?:right|bottom|width|max-height)\s*:\s*[^;{}]+/;
+  const mobileBlocks = cssBlocks(source, /@media\s*\(max-width:\s*640px\)/);
+  assert.ok(mobileBlocks.length > 0, 'styles.css must define a max-width: 640px media block');
   assert.ok(
-    mobileWidgetRules.some((rule) => placement.test(rule.body)) && mobileModeRules.some((rule) => placement.test(rule.body)),
-    'mobile chatbot rules must include placement or sizing declarations',
+    mobileBlocks.some(hasMobileChatStyles),
+    'mobile chat styles must include widget and mode placement or sizing declarations in one 640px block',
   );
-  const reducedMotion = cssBlock(source, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
-  assert.ok(reducedMotion, 'styles.css must define a reduced-motion media block');
-  const reducedChatRules = cssRules(reducedMotion).filter((rule) => /(?:^|[,\s>+~])\.support-chat(?:\b|[-_])/.test(rule.selector));
-  assert.ok(reducedChatRules.length > 0, 'reduced-motion styles must target chat controls');
+  const reducedMotionBlocks = cssBlocks(source, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.ok(reducedMotionBlocks.length > 0, 'styles.css must define a reduced-motion media block');
   assert.ok(
-    reducedChatRules.some((rule) => /\b(?:animation\s*:\s*none|transition\s*:\s*none|scroll-behavior\s*:\s*auto)\b/.test(rule.body)),
-    'chat controls must define reduced-motion behavior',
+    reducedMotionBlocks.some(hasReducedMotionChatStyles),
+    'reduced-motion styles must target chat controls with reduced-motion behavior in one block',
   );
 }
 
@@ -351,4 +365,8 @@ test('widget contract helpers reject malformed rollout variants', () => {
   assert.throws(() => assertChatStyles(emptyScopedRules), /placement or sizing|reduced-motion behavior/);
   const scopedCss = '.support-chat-widget { bottom: calc(16px + env(safe-area-inset-bottom)); } @media (max-width: 640px) { .support-chat-widget { right: 16px; } .support-chat--floating { width: calc(100vw - 32px); } } @media (prefers-reduced-motion: reduce) { .support-chat *, .support-chat-launcher__label { transition: none; } }';
   assert.doesNotThrow(() => assertChatStyles(scopedCss), 'planned scoped selector lists must remain valid');
+  const laterScopedMedia = '.support-chat-widget { bottom: env(safe-area-inset-bottom); } @media (max-width: 640px) { .other { width: 100%; } } @media (prefers-reduced-motion: reduce) { .other { transition: none; } } @media (max-width: 640px) { .support-chat-widget { right: 16px; } .support-chat--floating { width: 100%; } } @media (prefers-reduced-motion: reduce) { .support-chat { animation: none; } }';
+  assert.doesNotThrow(() => assertChatStyles(laterScopedMedia), 'later chatbot media blocks must satisfy scoped contracts');
+  const onlyUnrelatedMedia = '.support-chat-widget { bottom: env(safe-area-inset-bottom); } @media (max-width: 640px) { .other { width: 100%; } } @media (max-width: 640px) { .support-chat-widget {} .support-chat--floating {} } @media (prefers-reduced-motion: reduce) { .other { transition: none; } } @media (prefers-reduced-motion: reduce) { .support-chat {} }';
+  assert.throws(() => assertChatStyles(onlyUnrelatedMedia), /placement or sizing|reduced-motion behavior/);
 });
