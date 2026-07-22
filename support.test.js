@@ -32,6 +32,13 @@ test('support routes retain topic metadata for guided help', () => {
   assert.match(html, /warranty claim coverage defect replacement/);
 });
 
+test('support uses the embedded shared concierge without duplicate inline chat', () => {
+  assert.match(html, /data-chat-root data-chat-mode="embedded"/);
+  assert.match(html, /src="\.\/chat-widget\.js" defer/);
+  assert.doesNotMatch(html, /fetch\('\/api\/chat'/);
+  assert.doesNotMatch(html, /[\u201c\u201d]/);
+});
+
 test("mobile support styles prevent nav and hero overflow", () => {
   assert.match(css, /\.support-page \.nav-links\s*\{[^}]*display:\s*none/s);
   assert.match(css, /\.support-nav-toggle\s*\{/);

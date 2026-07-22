@@ -47,26 +47,32 @@
             <p class="support-hero__eyebrow">HoneySleep support</p>
             <h1 class="support-hero__headline" id="support-headline">Answers for tonight.<br /> A real person when you need one.</h1>
             <p class="support-hero__sub">Find setup guidance, order help, and clear policies without a phone tree or ticket queue.</p>
-            <div class=”support-hero__search”>
-              <div class=”support-chat” id=”supportChat”>
-                <label class=”support-chat__label” for=”chatInput”>Ask HoneySleep anything</label>
-                <div class=”support-chat__messages” id=”chatMessages” aria-live=”polite”></div>
-                <div class=”support-chat__input-wrap”>
-                  <input
-                    class=”support-chat__input”
-                    id=”chatInput”
-                    type=”text”
-                    placeholder=”Try “How do I set up the cover?” or “What's the return policy?””
-                    autocomplete=”off”
-                    aria-label=”Ask a question about HoneySleep”
-                  />
-                  <button class=”support-chat__send” id=”chatSend” type=”button” aria-label=”Send message”>
-                    <svg width=”20” height=”20” viewBox=”0 0 20 20” fill=”none” aria-hidden=”true”>
-                      <path d=”M2 10l16-8-8 16-2-6-6-2z” stroke=”currentColor” stroke-width=”1.5” stroke-linejoin=”round” />
-                    </svg>
-                  </button>
+            <div class="support-hero__search">
+              <div class="support-chat support-chat--embedded" data-chat-root data-chat-mode="embedded" aria-label="HoneySleep concierge">
+                <header class="support-chat__header">
+                  <div>
+                    <span class="support-chat__status-dot" aria-hidden="true"></span>
+                    <strong>HoneySleep concierge</strong>
+                    <small>Online</small>
+                  </div>
+                  <span class="support-chat__index" aria-hidden="true">01</span>
+                </header>
+                <div class="support-chat__transcript" data-chat-transcript aria-live="polite">
+                  <div class="support-chat__welcome" data-chat-welcome>
+                    <p>What can we help you solve tonight?</p>
+                    <div class="support-chat__quick-actions">
+                      <button class="support-chat__quick-action" type="button" data-chat-query="How do I set up the cover?"><span><small>01</small>Set up my cover</span><span aria-hidden="true">&rarr;</span></button>
+                      <button class="support-chat__quick-action" type="button" data-chat-query="When will my order ship?"><span><small>02</small>Track an order</span><span aria-hidden="true">&rarr;</span></button>
+                      <button class="support-chat__quick-action" type="button" data-chat-query="What is the return policy?"><span><small>03</small>Return policy</span><span aria-hidden="true">&rarr;</span></button>
+                      <button class="support-chat__quick-action" type="button" data-chat-query="What does the warranty cover?"><span><small>04</small>Warranty coverage</span><span aria-hidden="true">&rarr;</span></button>
+                    </div>
+                  </div>
                 </div>
-                <p class=”support-chat__hint” id=”chatHint”>Try “setup help”, “return policy”, or “warranty”</p>
+                <form class="support-chat__composer" data-chat-form>
+                  <label class="sr-only" for="supportChatInput">Ask a question about HoneySleep</label>
+                  <input id="supportChatInput" data-chat-input autocomplete="off" placeholder="Ask a question about HoneySleep" />
+                  <button type="submit" data-chat-send aria-label="Send message">&rarr;</button>
+                </form>
               </div>
             </div>
           </div>
@@ -337,79 +343,6 @@
           });
         });
 
-        /* ── AI Chat ── */
-        const chatMessages = document.getElementById('chatMessages');
-        const chatInput = document.getElementById('chatInput');
-        const chatSend = document.getElementById('chatSend');
-        const chatHint = document.getElementById('chatHint');
-
-        let isWaiting = false;
-
-        function escapeChatHtml(value) {
-          return value.replace(/[&<>"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character]);
-        }
-
-        function addMessage(text, role) {
-          const bubble = document.createElement('div');
-          bubble.className = `support-chat__bubble support-chat__bubble--${role}`;
-          bubble.innerHTML = `<span>${escapeChatHtml(text)}</span>`;
-          chatMessages.appendChild(bubble);
-          chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-
-        function showTyping() {
-          const typing = document.createElement('div');
-          typing.className = 'support-chat__typing';
-          typing.id = 'chatTyping';
-          typing.innerHTML = '<span></span><span></span><span></span>';
-          chatMessages.appendChild(typing);
-          chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-
-        function hideTyping() {
-          const typing = document.getElementById('chatTyping');
-          if (typing) typing.remove();
-        }
-
-        async function sendMessage() {
-          const message = chatInput.value.trim();
-          if (!message || isWaiting) return;
-
-          chatInput.value = '';
-          chatHint.style.display = 'none';
-          addMessage(message, 'user');
-          showTyping();
-          isWaiting = true;
-          chatSend.disabled = true;
-
-          try {
-            const resp = await fetch('/api/chat', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ message })
-            });
-            const data = await resp.json();
-            hideTyping();
-            addMessage(data.reply || 'Sorry, I couldn\'t process that. Please try again.', 'bot');
-          } catch (_) {
-            hideTyping();
-            addMessage('Something went wrong connecting to support. Please email support@honeysleep.com and we\'ll get back to you within 24 hours.', 'bot');
-          } finally {
-            isWaiting = false;
-            chatSend.disabled = false;
-            chatInput.focus();
-          }
-        }
-
-        if (chatSend) {
-          chatSend.addEventListener('click', sendMessage);
-          chatInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-              e.preventDefault();
-              sendMessage();
-            }
-          });
-        }
       })();
     </script>
 
@@ -444,5 +377,6 @@
         });
       })();
     </script>
+    <script src="./chat-widget.js" defer></script>
   </body>
 </html>
