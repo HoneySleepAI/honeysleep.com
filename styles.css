@@ -2272,7 +2272,7 @@ a.support-contact-card:hover {
   min-height: 48px;
   padding: 10px 12px;
   color: var(--chat-muted);
-  font: 500 0.76rem/1.35 var(--font-body);
+  font: 500 0.76rem/1.35 var(--font-display);
   text-align: left;
   background: rgba(255, 255, 255, 0.018);
   border: 0;
@@ -2386,7 +2386,7 @@ a.support-contact-card:hover {
   min-width: 0;
   padding: 10px 0;
   color: var(--chat-text);
-  font: 400 0.88rem/1.35 var(--font-body);
+  font: 400 0.88rem/1.35 var(--font-display);
   background: transparent;
   border: 0;
   border-radius: 2px;
@@ -2409,7 +2409,7 @@ a.support-contact-card:hover {
   place-items: center;
   padding: 0;
   color: #07100d;
-  font: 600 1rem/1 var(--font-body);
+  font: 600 1rem/1 var(--font-display);
   background: var(--chat-accent);
   border: 1px solid transparent;
   border-radius: 4px;
@@ -2514,7 +2514,7 @@ a.support-contact-card:hover {
   bottom: 14px;
   padding: 7px 9px;
   color: rgba(241, 243, 239, 0.84);
-  font: 500 0.68rem/1 var(--font-body);
+  font: 500 0.68rem/1 var(--font-display);
   white-space: nowrap;
   background: #111612;
   border: 1px solid var(--chat-line, rgba(255, 255, 255, 0.12));
