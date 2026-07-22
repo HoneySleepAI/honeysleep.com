@@ -26,11 +26,10 @@ test("contact actions have real destinations", () => {
   assert.doesNotMatch(html, /class="contact-strip__action" href="#"/);
 });
 
-test("search exposes an inline result region and searchable route metadata", () => {
-  assert.match(html, /id="supportSearchResults"/);
-  assert.match(html, /aria-controls="supportSearchResults"/);
+test('support routes retain topic metadata for guided help', () => {
   assert.match(html, /data-support-search=/);
-  assert.match(html, /const searchEntries =/);
+  assert.match(html, /track order shipping delivery timeline/);
+  assert.match(html, /warranty claim coverage defect replacement/);
 });
 
 test("mobile support styles prevent nav and hero overflow", () => {
