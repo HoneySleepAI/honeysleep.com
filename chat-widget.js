@@ -64,10 +64,16 @@
 
     const showTyping = () => {
       const row = document.createElement('div');
+      const status = document.createElement('span');
+      const dots = document.createElement('span');
       row.className = 'support-chat__typing';
       row.dataset.chatTyping = '';
-      row.setAttribute('aria-hidden', 'true');
-      row.innerHTML = '<span></span><span></span><span></span>';
+      status.className = 'support-chat__typing-status';
+      status.textContent = 'HoneySleep is responding';
+      dots.className = 'support-chat__typing-dots';
+      dots.setAttribute('aria-hidden', 'true');
+      dots.innerHTML = '<span></span><span></span><span></span>';
+      row.append(status, dots);
       transcript.appendChild(row);
       transcript.scrollTop = transcript.scrollHeight;
     };

@@ -298,6 +298,22 @@ test('shared controller preserves the chat API and accessible panel contract', (
   assert.ok(!/sessionStorage|localStorage/.test(widgetScript), 'chat-widget.js must not persist chat history in browser storage');
 });
 
+test('pending state is announced once while only its visual dots are hidden', () => {
+  assert.equal(
+    (widgetScript.match(/HoneySleep is responding/g) || []).length,
+    1,
+    'chat-widget.js must include one pending-state announcement',
+  );
+  assert.ok(
+    !/row\.setAttribute\(\s*['"]aria-hidden['"]\s*,\s*['"]true['"]\s*\)/.test(widgetScript),
+    'the typing container must remain exposed to the transcript live region',
+  );
+  assert.ok(
+    /dots\.setAttribute\(\s*['"]aria-hidden['"]\s*,\s*['"]true['"]\s*\)/.test(widgetScript),
+    'only the decorative typing dots must be hidden from assistive technology',
+  );
+});
+
 test('chat styles cover embedded, floating, mobile, and reduced-motion modes', () => {
   assert.ok(/\.support-chat--embedded/.test(css), 'styles.css must define embedded chat styles');
   assert.ok(/\.support-chat-widget/.test(css), 'styles.css must define floating chat styles');
