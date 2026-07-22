@@ -48,20 +48,31 @@
             <h1 class="support-hero__headline" id="support-headline">Answers for tonight.<br /> A real person when you need one.</h1>
             <p class="support-hero__sub">Find setup guidance, order help, and clear policies without a phone tree or ticket queue.</p>
             <div class="support-hero__search">
-              <div class="support-search">
-                <label class="support-search__label" for="faqSearch">What can we help you find?</label>
-                <div class="support-search__input-wrap">
-                  <svg class="support-search__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5" />
-                    <path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                  </svg>
-                  <input class="support-search__input" id="faqSearch" type="search" placeholder="Try “setup”, “return”, or “WiFi”" autocomplete="off" aria-controls="supportSearchResults" aria-expanded="false" />
-                  <button class="support-search__clear" id="faqSearchClear" aria-label="Clear search" type="button" hidden>
-                    <span aria-hidden="true">&times;</span>
-                  </button>
+              <div class="support-chat support-chat--embedded" data-chat-root data-chat-mode="embedded" role="region" aria-label="HoneySleep concierge">
+                <header class="support-chat__header">
+                  <div>
+                    <span class="support-chat__status-dot" aria-hidden="true"></span>
+                    <strong>HoneySleep concierge</strong>
+                    <small>Online</small>
+                  </div>
+                  <span class="support-chat__index" aria-hidden="true">01</span>
+                </header>
+                <div class="support-chat__transcript" data-chat-transcript aria-live="polite">
+                  <div class="support-chat__welcome" data-chat-welcome>
+                    <p>What can we help you solve tonight?</p>
+                    <div class="support-chat__quick-actions">
+                      <button class="support-chat__quick-action" type="button" data-chat-query="How do I set up the cover?"><span><small>01</small>Set up my cover</span><span aria-hidden="true">&rarr;</span></button>
+                      <button class="support-chat__quick-action" type="button" data-chat-query="When will my order ship?"><span><small>02</small>Track an order</span><span aria-hidden="true">&rarr;</span></button>
+                      <button class="support-chat__quick-action" type="button" data-chat-query="What is the return policy?"><span><small>03</small>Return policy</span><span aria-hidden="true">&rarr;</span></button>
+                      <button class="support-chat__quick-action" type="button" data-chat-query="What does the warranty cover?"><span><small>04</small>Warranty coverage</span><span aria-hidden="true">&rarr;</span></button>
+                    </div>
+                  </div>
                 </div>
-                <div class="support-search__results" id="supportSearchResults" aria-live="polite" hidden></div>
-                <p class="support-search__hint" id="faqSearchHint">Popular: setup, returns, warranty</p>
+                <form class="support-chat__composer" data-chat-form>
+                  <label class="sr-only" for="supportChatInput">Ask a question about HoneySleep</label>
+                  <input id="supportChatInput" data-chat-input autocomplete="off" placeholder="Ask a question about HoneySleep" />
+                  <button type="submit" data-chat-send aria-label="Send message">&rarr;</button>
+                </form>
               </div>
             </div>
           </div>
@@ -332,81 +343,6 @@
           });
         });
 
-        /* ── FAQ Search ── */
-        const searchInput = document.getElementById('faqSearch');
-        const searchClear = document.getElementById('faqSearchClear');
-        const searchHint = document.getElementById('faqSearchHint');
-        const searchResults = document.getElementById('supportSearchResults');
-        const faqItems = [...document.querySelectorAll('#faqList .faq__item')];
-        const routeItems = [...document.querySelectorAll('[data-support-search]')];
-
-        const searchEntries = [
-          ...routeItems.map(item => ({
-            title: item.querySelector('strong')?.textContent || item.querySelector('span')?.textContent || item.textContent.trim(),
-            detail: item.querySelector('small')?.textContent || item.querySelector('.support-primary-action__copy > span:last-child')?.textContent || 'Open support guide',
-            href: item.getAttribute('href'),
-            keywords: `${item.dataset.supportSearch} ${item.textContent}`.toLowerCase(),
-            kind: 'Guide'
-          })),
-          ...faqItems.map(item => ({
-            title: item.querySelector('.faq__question span')?.textContent || 'Frequently asked question',
-            detail: item.querySelector('.faq__answer p')?.textContent || '',
-            href: `#${item.id}`,
-            keywords: `${item.dataset.faqKeywords} ${item.textContent}`.toLowerCase(),
-            kind: 'Answer'
-          }))
-        ];
-
-        function escapeHtml(value) {
-          return value.replace(/[&<>"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character]);
-        }
-
-        function renderSearch(query) {
-          const normalized = query.trim().toLowerCase();
-          const hasQuery = normalized.length > 0;
-          searchClear.hidden = !hasQuery;
-          searchInput.setAttribute('aria-expanded', String(hasQuery));
-
-          if (!hasQuery) {
-            searchResults.hidden = true;
-            searchResults.innerHTML = '';
-            searchHint.textContent = 'Popular: setup, returns, warranty';
-            return;
-          }
-
-          const matches = searchEntries.filter(entry => entry.keywords.includes(normalized)).slice(0, 6);
-          searchResults.hidden = false;
-          searchHint.textContent = matches.length ? `${matches.length} result${matches.length === 1 ? '' : 's'}` : 'No matching guide yet';
-          searchResults.innerHTML = matches.length
-            ? matches.map(entry => `
-                <a class="support-search-result" href="${escapeHtml(entry.href)}">
-                  <span class="support-search-result__kind">${entry.kind}</span>
-                  <span class="support-search-result__copy"><strong>${escapeHtml(entry.title)}</strong><small>${escapeHtml(entry.detail)}</small></span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>`).join('')
-            : `<div class="support-search-result support-search-result--empty"><strong>No exact match.</strong><span>Try another phrase or <a href="mailto:support@honeysleep.com">email support</a>.</span></div>`;
-        }
-
-        if (searchInput) {
-          searchInput.addEventListener('input', () => renderSearch(searchInput.value));
-
-          searchClear.addEventListener('click', () => {
-            searchInput.value = '';
-            renderSearch('');
-            searchInput.focus();
-          });
-
-          searchResults.addEventListener('click', event => {
-            const faqLink = event.target.closest('a[href^="#faq-"]');
-            if (!faqLink) return;
-            const item = document.querySelector(faqLink.getAttribute('href'));
-            const button = item?.querySelector('.faq__question');
-            document.querySelectorAll('#faqList .faq__item.is-open').forEach(i => i.classList.remove('is-open'));
-            document.querySelectorAll('#faqList .faq__question[aria-expanded="true"]').forEach(q => q.setAttribute('aria-expanded', 'false'));
-            item?.classList.add('is-open');
-            button?.setAttribute('aria-expanded', 'true');
-          });
-        }
       })();
     </script>
 
@@ -441,5 +377,6 @@
         });
       })();
     </script>
+    <script src="./chat-widget.js" defer></script>
   </body>
 </html>

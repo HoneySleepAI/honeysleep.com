@@ -26,11 +26,20 @@ test("contact actions have real destinations", () => {
   assert.doesNotMatch(html, /class="contact-strip__action" href="#"/);
 });
 
-test("search exposes an inline result region and searchable route metadata", () => {
-  assert.match(html, /id="supportSearchResults"/);
-  assert.match(html, /aria-controls="supportSearchResults"/);
+test('support routes retain topic metadata for guided help', () => {
   assert.match(html, /data-support-search=/);
-  assert.match(html, /const searchEntries =/);
+  assert.match(html, /track order shipping delivery timeline/);
+  assert.match(html, /warranty claim coverage defect replacement/);
+});
+
+test('support uses the embedded shared concierge without duplicate inline chat', () => {
+  assert.match(html, /data-chat-root data-chat-mode="embedded"/);
+  assert.match(html, /data-chat-mode="embedded" role="region" aria-label="HoneySleep concierge"/);
+  assert.equal((html.match(/\bdata-chat-root\b/g) || []).length, 1);
+  assert.match(html, /src="\.\/chat-widget\.js" defer/);
+  assert.doesNotMatch(html, /fetch\('\/api\/chat'/);
+  assert.doesNotMatch(html, /id=["'](?:supportChat|chatMessages|chatInput|chatSend|chatTyping)["']/);
+  assert.match(html, /<script src="\.\/chat-widget\.js" defer><\/script>\s*<\/body>/);
 });
 
 test("mobile support styles prevent nav and hero overflow", () => {
