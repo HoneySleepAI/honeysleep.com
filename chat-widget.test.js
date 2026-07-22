@@ -146,9 +146,53 @@ function appendMessageBlock(source) {
   return match ? match[0] : '';
 }
 
-function hasDynamicHtmlAssignment(source) {
-  const assignments = source.matchAll(/(?:\.\s*(?:innerHTML|outerHTML)\b|\[\s*(['"])(?:innerHTML|outerHTML)\1\s*\])\s*(?:\|\||&&|\?\?|\*\*|>>>|<<|>>|[+\-*/%&|^])?=(?!=)\s*/g);
-  return [...assignments].some((match) => !/^['"`]/.test(source.slice(match.index + match[0].length).trimStart()));
+function javascriptRhs(source, start) {
+  let quote = '';
+  for (let index = start; index < source.length; index += 1) {
+    const character = source[index];
+    if (quote) {
+      if (character === '\\') index += 1;
+      else if (character === quote) quote = '';
+    } else if (character === '"' || character === "'" || character === '`') {
+      quote = character;
+    } else if (character === ';') {
+      return source.slice(start, index).trim();
+    }
+  }
+  return source.slice(start).trim();
+}
+
+function innerHtmlAssignments(source) {
+  const assignmentPattern = /(?:\.\s*innerHTML\b|\[\s*(['"])innerHTML\1\s*\])\s*((?:\|\||&&|\?\?|\*\*|>>>|<<|>>|[+\-*/%&|^])?=)(?!=)\s*/g;
+  return [...source.matchAll(assignmentPattern)].map((match) => ({
+    operator: match[2],
+    rhs: javascriptRhs(source, match.index + match[0].length),
+  }));
+}
+
+function isTrustedHtmlLiteral({ operator, rhs }) {
+  if (operator !== '=') return false;
+  if (/^'(?:\\[\s\S]|[^'\\])*'$/.test(rhs) || /^"(?:\\[\s\S]|[^"\\])*"$/.test(rhs)) return true;
+  if (!rhs.startsWith('`') || !rhs.endsWith('`')) return false;
+
+  for (let index = 1; index < rhs.length - 1; index += 1) {
+    if (rhs[index] === '\\') {
+      index += 1;
+    } else if (rhs[index] === '`') {
+      return false;
+    } else if (rhs[index] === '$' && rhs[index + 1] === '{') {
+      const closingBrace = rhs.indexOf('}', index + 2);
+      if (closingBrace === -1 || !/^\s*actionMarkup\(\s*\)\s*$/.test(rhs.slice(index + 2, closingBrace))) return false;
+      index = closingBrace;
+    }
+  }
+  return true;
+}
+
+function hasForbiddenGlobalHtmlSink(source) {
+  return /(?:\.\s*outerHTML\b|\[\s*['"]outerHTML['"]\s*\])/.test(source)
+    || /(?:\.\s*insertAdjacentHTML\b|\[\s*['"]insertAdjacentHTML['"]\s*\])\s*\(/.test(source)
+    || /document\s*(?:\.\s*write\b|\[\s*['"]write['"]\s*\])\s*\(/.test(source);
 }
 
 function assertSafeController(source) {
@@ -159,7 +203,7 @@ function assertSafeController(source) {
     'appendMessage must render text through textContent or createTextNode',
   );
   assert.ok(
-    !/(?:\.\s*(?:innerHTML|outerHTML)\b|\[\s*(['"])(?:innerHTML|outerHTML)\1\s*\]|\.\s*insertAdjacentHTML\s*\(|document\.write\s*\()/.test(appendMessage),
+    !/(?:\.\s*innerHTML\b|\[\s*['"]innerHTML['"]\s*\])/.test(appendMessage) && !hasForbiddenGlobalHtmlSink(appendMessage),
     'appendMessage must not use HTML sinks',
   );
   assert.ok(/appendMessage\(\s*text\s*,\s*['"]user['"]\s*\)/.test(source), 'user messages must call appendMessage(text, user)');
@@ -167,7 +211,8 @@ function assertSafeController(source) {
     /appendMessage\(\s*\(?data\.reply(?:\s*(?:\|\||\?\?)\s*(?:'[^']*'|"[^"]*"|`[^`]*`|[\w$]+))?\)?\s*,\s*['"]assistant['"]\s*\)/.test(source),
     'server replies must call appendMessage(data.reply, assistant)',
   );
-  assert.ok(!hasDynamicHtmlAssignment(source), 'chat-widget.js must not assign expressions to a dynamic HTML sink');
+  assert.ok(!hasForbiddenGlobalHtmlSink(source), 'chat-widget.js must not use forbidden global HTML sinks');
+  assert.ok(innerHtmlAssignments(source).every(isTrustedHtmlLiteral), 'chat-widget.js must not use an untrusted HTML assignment');
 }
 
 function assertChatStyles(source) {
@@ -266,17 +311,35 @@ test('widget contract helpers reject malformed rollout variants', () => {
   const unsafeWrite = "const appendMessage = (text, role) => { copy.textContent = text; document.write(text); }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant');";
   assert.throws(() => assertSafeController(unsafeWrite), /appendMessage must not use HTML sinks/);
   const unsafeReply = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); transcript.innerHTML = data.reply;";
-  assert.throws(() => assertSafeController(unsafeReply), /dynamic HTML sink/);
+  assert.throws(() => assertSafeController(unsafeReply), /untrusted HTML assignment/);
   const unsafeBracketReply = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); transcript['innerHTML'] = data.reply;";
-  assert.throws(() => assertSafeController(unsafeBracketReply), /dynamic HTML sink/);
+  assert.throws(() => assertSafeController(unsafeBracketReply), /untrusted HTML assignment/);
   const unsafeAliasedReply = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); const reply = data.reply; transcript.innerHTML = reply;";
-  assert.throws(() => assertSafeController(unsafeAliasedReply), /dynamic HTML sink/);
+  assert.throws(() => assertSafeController(unsafeAliasedReply), /untrusted HTML assignment/);
+  const unsafeReplyTemplate = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); transcript.innerHTML = `<p>${data.reply}</p>`;";
+  assert.throws(() => assertSafeController(unsafeReplyTemplate), /untrusted HTML assignment/);
+  const unsafeReplyConcatenation = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); transcript.innerHTML = '<p>' + data.reply + '</p>';";
+  assert.throws(() => assertSafeController(unsafeReplyConcatenation), /untrusted HTML assignment/);
+  const unsafeGlobalInsert = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); transcript.insertAdjacentHTML('beforeend', data.reply);";
+  assert.throws(() => assertSafeController(unsafeGlobalInsert), /global HTML sinks/);
+  const unsafeBracketInsert = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); transcript['insertAdjacentHTML']('beforeend', data.reply);";
+  assert.throws(() => assertSafeController(unsafeBracketInsert), /global HTML sinks/);
+  const unsafeGlobalOuter = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); transcript.outerHTML = '<div></div>';";
+  assert.throws(() => assertSafeController(unsafeGlobalOuter), /global HTML sinks/);
+  const unsafeGlobalWrite = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); document.write('<div></div>');";
+  assert.throws(() => assertSafeController(unsafeGlobalWrite), /global HTML sinks/);
+  const unsafeOtherInterpolation = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); host.innerHTML = `<p>${otherMarkup()}</p>`;";
+  assert.throws(() => assertSafeController(unsafeOtherInterpolation), /untrusted HTML assignment/);
+  const unsafeStaticConcatenation = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); row.innerHTML = '<span>' + '</span>';";
+  assert.throws(() => assertSafeController(unsafeStaticConcatenation), /untrusted HTML assignment/);
   const safeTextNode = "const appendMessage = (text, role) => { copy.appendChild(document.createTextNode(text)); }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant');";
   assert.doesNotThrow(() => assertSafeController(safeTextNode), 'createTextNode must remain a valid safe text path');
   const safeFallback = 'const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, \'user\'); appendMessage(data.reply || "Sorry, please try again.", \'assistant\');';
   assert.doesNotThrow(() => assertSafeController(safeFallback), 'quoted reply fallbacks containing commas must remain valid');
   const safeStaticMarkup = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); host.innerHTML = `<div>${actionMarkup()}</div>`;";
   assert.doesNotThrow(() => assertSafeController(safeStaticMarkup), 'trusted static template markup must remain valid');
+  const safeTypingMarkup = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); row.innerHTML = '<span></span><span></span><span></span>';";
+  assert.doesNotThrow(() => assertSafeController(safeTypingMarkup), 'plain static typing markup must remain valid');
 
   const unrelatedSafeArea = '.other { padding-bottom: env(safe-area-inset-bottom); } @media (max-width: 640px) { .support-chat-widget {} .support-chat-launcher {} } @media (prefers-reduced-motion: reduce) { .support-chat {} }';
   assert.throws(() => assertChatStyles(unrelatedSafeArea), /safe-area bottom placement/);
