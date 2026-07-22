@@ -48,3 +48,9 @@ test("mobile support styles prevent nav and hero overflow", () => {
   assert.match(css, /\.support-page \.support-hero__headline\s*\{[^}]*max-width:\s*100%/s);
   assert.match(css, /\.support-page \.support-hero__headline br\s*\{[^}]*display:\s*none/s);
 });
+
+test("embedded concierge is centered and wider on the support hero", () => {
+  assert.match(css, /\.support-hero__copy\s*\{[^}]*width:\s*100%/s);
+  assert.match(css, /\.support-page \.support-hero__search\s*\{[^}]*width:\s*min\(760px, 100%\)[^}]*margin-inline:\s*auto/s);
+  assert.match(css, /\.support-chat--embedded\s*\{[^}]*width:\s*100%/s);
+});

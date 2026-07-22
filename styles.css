@@ -1931,7 +1931,7 @@ a.support-contact-card:hover {
 }
 
 .support-hero__copy {
-  width: min(590px, 58%);
+  width: 100%;
 }
 
 .support-page .support-hero__eyebrow,
@@ -1974,8 +1974,9 @@ a.support-contact-card:hover {
 }
 
 .support-page .support-hero__search {
-  width: min(560px, 100%);
+  width: min(760px, 100%);
   margin-top: 34px;
+  margin-inline: auto;
 }
 
 .support-page .support-search {
@@ -2467,7 +2468,7 @@ a.support-contact-card:hover {
 }
 
 .support-chat--embedded {
-  width: min(560px, 100%);
+  width: 100%;
   margin-top: 34px;
   background: rgba(11, 15, 12, 0.94);
   box-shadow: 0 22px 56px rgba(3, 17, 13, 0.34);
@@ -3123,7 +3124,7 @@ a.support-contact-card:hover {
   }
 
   .support-hero__copy {
-    width: min(570px, 72%);
+    width: 100%;
   }
 
   .support-page .support-hero__headline {
