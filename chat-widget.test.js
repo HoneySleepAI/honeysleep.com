@@ -25,24 +25,120 @@ const widgetScript = fs.existsSync(path.join(root, 'chat-widget.js'))
   ? read('chat-widget.js')
   : '';
 const css = read('styles.css');
-const scriptTags = (source) => source.match(/<script\b[^>]*>/gi) || [];
-const widgetScriptTags = (source) => scriptTags(source).filter((tag) =>
-  /(?:^|\s)src\s*=\s*(['"])\.\/chat-widget\.js\1/i.test(tag),
-);
-const tagMarkup = (source) => (source.match(/<[^>]+>/g) || []).join('\n');
 
-function mediaBlock(source, query) {
+function htmlTags(source) {
+  const tags = [];
+  let start = -1;
+  let quote = '';
+
+  for (let index = 0; index < source.length; index += 1) {
+    const character = source[index];
+    if (start === -1) {
+      if (character === '<') start = index;
+      continue;
+    }
+    if (quote) {
+      if (character === quote) quote = '';
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+    } else if (character === '>') {
+      tags.push(source.slice(start, index + 1));
+      start = -1;
+    }
+  }
+  if (start !== -1) tags.push(source.slice(start));
+  return tags;
+}
+
+function scriptSrc(tag) {
+  const match = tag.match(/(?:^|[\t\n\f\r ])src[\t\n\f\r ]*=[\t\n\f\r ]*(?:"([^"]*)"|'([^']*)'|([^\t\n\f\r "'=<>`]+))(?=[\t\n\f\r ]|\/?>)/i);
+  if (!match) return '';
+  return (match[1] ?? match[2] ?? match[3]).trim();
+}
+
+const scriptTags = (source) => htmlTags(source).filter((tag) => /^<script\b/i.test(tag) && tag.endsWith('>'));
+const widgetScriptTags = (source) => scriptTags(source).filter((tag) => scriptSrc(tag) === './chat-widget.js');
+const tagMarkup = (source) => htmlTags(source).join('\n');
+
+function findCssOpeningBrace(source, start) {
+  let quote = '';
+  let inComment = false;
+  for (let index = start; index < source.length; index += 1) {
+    const character = source[index];
+    const next = source[index + 1];
+    if (inComment) {
+      if (character === '*' && next === '/') {
+        inComment = false;
+        index += 1;
+      }
+    } else if (quote) {
+      if (character === '\\') index += 1;
+      else if (character === quote) quote = '';
+    } else if (character === '/' && next === '*') {
+      inComment = true;
+      index += 1;
+    } else if (character === '"' || character === "'") {
+      quote = character;
+    } else if (character === '{') {
+      return index;
+    }
+  }
+  return -1;
+}
+
+function findCssClosingBrace(source, openingBrace) {
+  let depth = 0;
+  let quote = '';
+  let inComment = false;
+  for (let index = openingBrace; index < source.length; index += 1) {
+    const character = source[index];
+    const next = source[index + 1];
+    if (inComment) {
+      if (character === '*' && next === '/') {
+        inComment = false;
+        index += 1;
+      }
+    } else if (quote) {
+      if (character === '\\') index += 1;
+      else if (character === quote) quote = '';
+    } else if (character === '/' && next === '*') {
+      inComment = true;
+      index += 1;
+    } else if (character === '"' || character === "'") {
+      quote = character;
+    } else if (character === '{') {
+      depth += 1;
+    } else if (character === '}') {
+      depth -= 1;
+      if (depth === 0) return index;
+    }
+  }
+  return -1;
+}
+
+function cssBlock(source, query) {
   const start = source.search(query);
   if (start === -1) return '';
+  const openingBrace = findCssOpeningBrace(source, start);
+  if (openingBrace === -1) return '';
+  const closingBrace = findCssClosingBrace(source, openingBrace);
+  return closingBrace === -1 ? '' : source.slice(openingBrace + 1, closingBrace);
+}
 
-  const openingBrace = source.indexOf('{', start);
-  let depth = 0;
-  for (let index = openingBrace; index < source.length; index += 1) {
-    if (source[index] === '{') depth += 1;
-    if (source[index] === '}') depth -= 1;
-    if (depth === 0) return source.slice(openingBrace + 1, index);
+function cssRules(source) {
+  const rules = [];
+  let cursor = 0;
+  while (cursor < source.length) {
+    const openingBrace = findCssOpeningBrace(source, cursor);
+    if (openingBrace === -1) break;
+    const closingBrace = findCssClosingBrace(source, openingBrace);
+    if (closingBrace === -1) break;
+    rules.push({ selector: source.slice(cursor, openingBrace).trim(), body: source.slice(openingBrace + 1, closingBrace) });
+    cursor = closingBrace + 1;
   }
-  return '';
+  return rules;
 }
 
 function appendMessageBlock(source) {
@@ -50,34 +146,57 @@ function appendMessageBlock(source) {
   return match ? match[0] : '';
 }
 
+function hasDynamicHtmlAssignment(source) {
+  const assignments = source.matchAll(/(?:\.\s*(?:innerHTML|outerHTML)\b|\[\s*(['"])(?:innerHTML|outerHTML)\1\s*\])\s*(?:\|\||&&|\?\?|\*\*|>>>|<<|>>|[+\-*/%&|^])?=(?!=)\s*/g);
+  return [...assignments].some((match) => !/^['"`]/.test(source.slice(match.index + match[0].length).trimStart()));
+}
+
 function assertSafeController(source) {
   const appendMessage = appendMessageBlock(source);
   assert.ok(appendMessage, 'chat-widget.js must define const appendMessage = ... };');
-  assert.ok(/copy\.textContent\s*=\s*text/.test(appendMessage), 'appendMessage must render text with copy.textContent');
-  assert.ok(!/innerHTML/.test(appendMessage), 'appendMessage must not use innerHTML');
+  assert.ok(
+    /\btextContent\s*=\s*text\b/.test(appendMessage) || /document\.createTextNode\(\s*text\s*\)/.test(appendMessage),
+    'appendMessage must render text through textContent or createTextNode',
+  );
+  assert.ok(
+    !/(?:\.\s*(?:innerHTML|outerHTML)\b|\[\s*(['"])(?:innerHTML|outerHTML)\1\s*\]|\.\s*insertAdjacentHTML\s*\(|document\.write\s*\()/.test(appendMessage),
+    'appendMessage must not use HTML sinks',
+  );
   assert.ok(/appendMessage\(\s*text\s*,\s*['"]user['"]\s*\)/.test(source), 'user messages must call appendMessage(text, user)');
   assert.ok(
     /appendMessage\(\s*\(?data\.reply(?:\s*(?:\|\||\?\?)\s*(?:'[^']*'|"[^"]*"|`[^`]*`|[\w$]+))?\)?\s*,\s*['"]assistant['"]\s*\)/.test(source),
     'server replies must call appendMessage(data.reply, assistant)',
   );
-  assert.ok(
-    !/\binnerHTML\s*(?:\|\||&&|\?\?|\*\*|>>>|<<|>>|[+\-*/%&|^])?=\s*[^;]*(?:\btext\b|data\.reply|\bmessage\b)/s.test(source),
-    'chat-widget.js must not assign untrusted chat values through innerHTML',
-  );
+  assert.ok(!hasDynamicHtmlAssignment(source), 'chat-widget.js must not assign expressions to a dynamic HTML sink');
 }
 
 function assertChatStyles(source) {
+  const rootRules = cssRules(source);
+  const widgetRules = rootRules.filter((rule) => /\.support-chat-widget(?![\w-])/.test(rule.selector));
   assert.ok(
-    /\.support-chat-widget\s*\{[^}]*env\(safe-area-inset-bottom[^}]*\}/s.test(source),
-    'styles.css must apply safe-area padding in the .support-chat-widget rule',
+    widgetRules.some((rule) => /\bbottom\s*:\s*[^;{}]*env\(\s*safe-area-inset-bottom\b/.test(rule.body)),
+    'styles.css must apply safe-area bottom placement in .support-chat-widget',
   );
-  const mobile = mediaBlock(source, /@media\s*\(max-width:\s*640px\)/);
+  const mobile = cssBlock(source, /@media\s*\(max-width:\s*640px\)/);
   assert.ok(mobile, 'styles.css must define a max-width: 640px media block');
-  assert.ok(/\.support-chat-widget\s*\{/.test(mobile), 'mobile chat styles must include .support-chat-widget');
-  assert.ok(/(?:\.support-chat--[\w-]+|\.support-chat-launcher)\s*\{/.test(mobile), 'mobile chat styles must include a chat mode or launcher');
-  const reducedMotion = mediaBlock(source, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  const mobileRules = cssRules(mobile);
+  const mobileWidgetRules = mobileRules.filter((rule) => /\.support-chat-widget(?![\w-])/.test(rule.selector));
+  const mobileModeRules = mobileRules.filter((rule) => /(?:\.support-chat--[\w-]+|\.support-chat-launcher)(?![\w-])/.test(rule.selector));
+  assert.ok(mobileWidgetRules.length > 0, 'mobile chat styles must include .support-chat-widget');
+  assert.ok(mobileModeRules.length > 0, 'mobile chat styles must include a chat mode or launcher');
+  const placement = /\b(?:right|bottom|width|max-height)\s*:\s*[^;{}]+/;
+  assert.ok(
+    mobileWidgetRules.some((rule) => placement.test(rule.body)) && mobileModeRules.some((rule) => placement.test(rule.body)),
+    'mobile chatbot rules must include placement or sizing declarations',
+  );
+  const reducedMotion = cssBlock(source, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.ok(reducedMotion, 'styles.css must define a reduced-motion media block');
-  assert.ok(/(?:^|[,\s>+~])\.support-chat(?:\b|[-_])/.test(reducedMotion), 'reduced-motion styles must target chat controls');
+  const reducedChatRules = cssRules(reducedMotion).filter((rule) => /(?:^|[,\s>+~])\.support-chat(?:\b|[-_])/.test(rule.selector));
+  assert.ok(reducedChatRules.length > 0, 'reduced-motion styles must target chat controls');
+  assert.ok(
+    reducedChatRules.some((rule) => /\b(?:animation\s*:\s*none|transition\s*:\s*none|scroll-behavior\s*:\s*auto)\b/.test(rule.body)),
+    'chat controls must define reduced-motion behavior',
+  );
 }
 
 test('every active public page loads one shared chatbot controller', () => {
@@ -117,7 +236,7 @@ test('shared controller preserves the chat API and accessible panel contract', (
   assert.ok(/event\.key === 'Escape'/.test(widgetScript), 'chat-widget.js must handle Escape');
   assert.ok(/launcher\.focus\(\)/.test(widgetScript), 'chat-widget.js must restore launcher focus');
   assertSafeController(widgetScript);
-  assert.doesNotMatch(widgetScript, /sessionStorage|localStorage/);
+  assert.ok(!/sessionStorage|localStorage/.test(widgetScript), 'chat-widget.js must not persist chat history in browser storage');
 });
 
 test('chat styles cover embedded, floating, mobile, and reduced-motion modes', () => {
@@ -130,23 +249,43 @@ test('chat styles cover embedded, floating, mobile, and reduced-motion modes', (
 test('widget contract helpers reject malformed rollout variants', () => {
   const duplicateScripts = '<script src="./chat-widget.js" defer></script><script defer src=\'./chat-widget.js\'></script>';
   assert.equal(widgetScriptTags(duplicateScripts).length, 2, 'alternate attribute order must count as a duplicate controller');
+  const unquotedDuplicate = '<script src="./chat-widget.js" defer></script><script defer src=./chat-widget.js></script>';
+  assert.equal(widgetScriptTags(unquotedDuplicate).length, 2, 'unquoted src values must count as duplicate controllers');
   assert.equal(widgetScriptTags('<script data-src="./chat-widget.js"></script>').length, 0, 'data-src must not count as the controller source');
+  assert.equal(widgetScriptTags('<script src=./chat-widget.js-extra></script><script src=./chat-widget.js?v=1></script>').length, 0, 'controller src prefixes and suffixes must not match');
   assert.match(tagMarkup('<div class="support-chat\u201d>'), /[\u201c\u201d]/, 'smart closing delimiters must be detected in tags');
+  assert.match(tagMarkup('<div title="x > y" class=\u201dbad\u201d>'), /[\u201c\u201d]/, 'quoted greater-than signs must not truncate tag scanning');
   assert.doesNotMatch(tagMarkup('<p>Readers may use \u201csmart punctuation\u201d here.</p>'), /[\u201c\u201d]/, 'visible prose may use smart punctuation');
 
   const unsafeAppend = "const appendMessage = (text, role) => { copy.textContent = text; copy.innerHTML = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant');";
-  assert.throws(() => assertSafeController(unsafeAppend), /appendMessage must not use innerHTML/);
+  assert.throws(() => assertSafeController(unsafeAppend), /appendMessage must not use HTML sinks/);
+  const unsafeInsert = "const appendMessage = (text, role) => { copy.textContent = text; copy.insertAdjacentHTML('beforeend', text); }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant');";
+  assert.throws(() => assertSafeController(unsafeInsert), /appendMessage must not use HTML sinks/);
+  const unsafeOuter = "const appendMessage = (text, role) => { copy.textContent = text; copy['outerHTML'] = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant');";
+  assert.throws(() => assertSafeController(unsafeOuter), /appendMessage must not use HTML sinks/);
+  const unsafeWrite = "const appendMessage = (text, role) => { copy.textContent = text; document.write(text); }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant');";
+  assert.throws(() => assertSafeController(unsafeWrite), /appendMessage must not use HTML sinks/);
   const unsafeReply = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); transcript.innerHTML = data.reply;";
-  assert.throws(() => assertSafeController(unsafeReply), /must not assign untrusted chat values through innerHTML/);
+  assert.throws(() => assertSafeController(unsafeReply), /dynamic HTML sink/);
+  const unsafeBracketReply = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); transcript['innerHTML'] = data.reply;";
+  assert.throws(() => assertSafeController(unsafeBracketReply), /dynamic HTML sink/);
+  const unsafeAliasedReply = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); const reply = data.reply; transcript.innerHTML = reply;";
+  assert.throws(() => assertSafeController(unsafeAliasedReply), /dynamic HTML sink/);
+  const safeTextNode = "const appendMessage = (text, role) => { copy.appendChild(document.createTextNode(text)); }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant');";
+  assert.doesNotThrow(() => assertSafeController(safeTextNode), 'createTextNode must remain a valid safe text path');
   const safeFallback = 'const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, \'user\'); appendMessage(data.reply || "Sorry, please try again.", \'assistant\');';
   assert.doesNotThrow(() => assertSafeController(safeFallback), 'quoted reply fallbacks containing commas must remain valid');
+  const safeStaticMarkup = "const appendMessage = (text, role) => { copy.textContent = text; }; appendMessage(text, 'user'); appendMessage(data.reply, 'assistant'); host.innerHTML = `<div>${actionMarkup()}</div>`;";
+  assert.doesNotThrow(() => assertSafeController(safeStaticMarkup), 'trusted static template markup must remain valid');
 
   const unrelatedSafeArea = '.other { padding-bottom: env(safe-area-inset-bottom); } @media (max-width: 640px) { .support-chat-widget {} .support-chat-launcher {} } @media (prefers-reduced-motion: reduce) { .support-chat {} }';
-  assert.throws(() => assertChatStyles(unrelatedSafeArea), /safe-area padding/);
-  const unrelatedMobile = '.support-chat-widget { padding-bottom: env(safe-area-inset-bottom); } @media (max-width: 640px) { .other {} } @media (prefers-reduced-motion: reduce) { .support-chat {} }';
+  assert.throws(() => assertChatStyles(unrelatedSafeArea), /safe-area bottom placement/);
+  const unrelatedMobile = '.support-chat-widget { bottom: env(safe-area-inset-bottom); } @media (max-width: 640px) { .other { right: 0; } } @media (prefers-reduced-motion: reduce) { .support-chat { transition: none; } }';
   assert.throws(() => assertChatStyles(unrelatedMobile), /mobile chat styles must include/);
-  const unrelatedReducedMotion = '.support-chat-widget { padding-bottom: env(safe-area-inset-bottom); } @media (max-width: 640px) { .support-chat-widget {} .support-chat-launcher {} } @media (prefers-reduced-motion: reduce) { .other {} }';
+  const unrelatedReducedMotion = '.support-chat-widget { bottom: env(safe-area-inset-bottom); } @media (max-width: 640px) { .support-chat-widget { right: 0; } .support-chat--floating { width: 100%; } } @media (prefers-reduced-motion: reduce) { .other { transition: none; } }';
   assert.throws(() => assertChatStyles(unrelatedReducedMotion), /reduced-motion styles must target chat controls/);
-  const scopedCss = '.support-chat-widget { padding-bottom: env(safe-area-inset-bottom); } @media (max-width: 640px) { .support-chat-widget {} .support-chat--floating {} } @media (prefers-reduced-motion: reduce) { .support-chat *, .support-chat-launcher__label {} }';
+  const emptyScopedRules = '.support-chat-widget { bottom: env(safe-area-inset-bottom); } @media (max-width: 640px) { .support-chat-widget {} .support-chat--floating {} } @media (prefers-reduced-motion: reduce) { .support-chat {} }';
+  assert.throws(() => assertChatStyles(emptyScopedRules), /placement or sizing|reduced-motion behavior/);
+  const scopedCss = '.support-chat-widget { bottom: calc(16px + env(safe-area-inset-bottom)); } @media (max-width: 640px) { .support-chat-widget { right: 16px; } .support-chat--floating { width: calc(100vw - 32px); } } @media (prefers-reduced-motion: reduce) { .support-chat *, .support-chat-launcher__label { transition: none; } }';
   assert.doesNotThrow(() => assertChatStyles(scopedCss), 'planned scoped selector lists must remain valid');
 });
