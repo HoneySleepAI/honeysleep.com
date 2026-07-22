@@ -305,6 +305,12 @@ test('chat styles cover embedded, floating, mobile, and reduced-motion modes', (
   assertChatStyles(css);
 });
 
+test('chat styles use defined project font tokens', () => {
+  assert.ok(!/var\(--font-body\)/.test(css), 'styles.css must not use the undefined --font-body token');
+  const chatRules = cssRules(css).filter((rule) => /(?:^|[,\s>+~])\.support-chat(?:\b|[-_])/.test(rule.selector));
+  assert.ok(chatRules.some((rule) => /var\(--font-display\)/.test(rule.body)), 'chat controls must use --font-display');
+});
+
 test('widget contract helpers reject malformed rollout variants', () => {
   const duplicateScripts = '<script src="./chat-widget.js" defer></script><script defer src=\'./chat-widget.js\'></script>';
   assert.equal(widgetScriptTags(duplicateScripts).length, 2, 'alternate attribute order must count as a duplicate controller');
