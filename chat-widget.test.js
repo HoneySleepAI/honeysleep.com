@@ -318,6 +318,14 @@ test('chat styles cover embedded, floating, mobile, and reduced-motion modes', (
   assert.ok(/\.support-chat--embedded/.test(css), 'styles.css must define embedded chat styles');
   assert.ok(/\.support-chat-widget/.test(css), 'styles.css must define floating chat styles');
   assert.ok(/\.support-chat-launcher/.test(css), 'styles.css must define the chat launcher');
+  const composerLabelRules = cssRules(css).filter((rule) => /\.support-chat__composer\s+\.sr-only/.test(rule.selector));
+  assert.ok(
+    composerLabelRules.some((rule) => /\bposition\s*:\s*absolute\b/.test(rule.body)
+      && /\bwidth\s*:\s*1px\b/.test(rule.body)
+      && /\bheight\s*:\s*1px\b/.test(rule.body)
+      && /\boverflow\s*:\s*hidden\b/.test(rule.body)),
+    'chat composer labels must be visually hidden without leaving the accessibility tree',
+  );
   assertChatStyles(css);
 });
 
