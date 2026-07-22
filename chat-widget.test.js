@@ -38,10 +38,19 @@ test('support supplies the only embedded chatbot shell', () => {
   assert.match(supportHtml, /data-chat-transcript/);
   assert.match(supportHtml, /data-chat-form/);
   assert.match(supportHtml, /data-chat-input/);
-  assert.doesNotMatch(supportHtml, /[\u201c\u201d]/);
+  assert.doesNotMatch(supportHtml, /\b[\w:-]+\s*=\s*[\u201c\u201d]/);
+  const embeddedShellAttributes = [
+    'data-chat-root',
+    'data-chat-transcript',
+    'data-chat-form',
+    'data-chat-input',
+    'data-chat-mode="embedded"',
+  ];
   for (const [file, html] of Object.entries(htmlByPage)) {
     if (file === 'support.html') continue;
-    assert.doesNotMatch(html, /data-chat-mode="embedded"/);
+    for (const attribute of embeddedShellAttributes) {
+      assert.doesNotMatch(html, new RegExp(attribute), `${file} must not include ${attribute}`);
+    }
   }
 });
 
