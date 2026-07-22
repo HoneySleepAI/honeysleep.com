@@ -2202,7 +2202,7 @@ a.support-contact-card:hover {
   border: 1px solid transparent;
   border-radius: 3px;
   cursor: pointer;
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  transition: transform 180ms ease;
 }
 
 .support-chat__panel-close:hover {
@@ -2280,7 +2280,7 @@ a.support-contact-card:hover {
   border-bottom: 1px solid var(--chat-line);
   border-radius: 0;
   cursor: pointer;
-  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  transition: transform 180ms ease;
 }
 
 .support-chat__quick-action > span:first-child {
@@ -2414,7 +2414,7 @@ a.support-contact-card:hover {
   border: 1px solid transparent;
   border-radius: 4px;
   cursor: pointer;
-  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition: transform 180ms ease;
 }
 
 .support-chat__composer [data-chat-send]:hover {
@@ -2490,7 +2490,7 @@ a.support-contact-card:hover {
   border-radius: 50%;
   box-shadow: 0 12px 30px rgba(20, 105, 105, 0.34);
   cursor: pointer;
-  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition: transform 180ms ease;
 }
 
 .support-chat-launcher:hover {
