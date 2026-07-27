@@ -365,7 +365,7 @@ test('legacy scroll sequence and dead links are removed', () => {
   assert.doesNotMatch(html, /FRAMES_PER_FEATURE/);
   assert.doesNotMatch(html, /href="#"/);
   assert.doesNotMatch(html, /style="/);
-  assert.match(html, /href="\.\/support-warranty\.html#privacy">Privacy<\/a>/);
+  assert.match(html, /href="\.\/support-warranty\.html#privacy">Privacy Policy<\/a>/);
 });
 
 test('cinematic scenes use reversible local ScrollTrigger timelines', () => {

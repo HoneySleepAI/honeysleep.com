@@ -552,6 +552,10 @@ body.blog-page {
   gap: 8px;
 }
 
+.blog-page [data-waitlist][hidden] {
+  display: none;
+}
+
 .blog-waitlist__input,
 .blog-waitlist__button {
   min-height: 56px;
@@ -591,6 +595,14 @@ body.blog-page {
 
 .blog-waitlist__error {
   color: #ff9e86;
+}
+
+.blog-page .footer .waitlist__success:not([hidden]) {
+  display: block;
+}
+
+.blog-page .footer .waitlist__error:not([hidden]) {
+  display: block;
 }
 
 .blog-footer {

@@ -562,6 +562,10 @@ body.about-page {
   gap: 8px;
 }
 
+.about-page [data-about-waitlist][hidden] {
+  display: none;
+}
+
 .about-waitlist__input,
 .about-waitlist__button {
   min-height: 56px;
@@ -601,6 +605,14 @@ body.about-page {
 
 .about-waitlist__error {
   color: #ff9e86;
+}
+
+.about-page .about-footer .waitlist__success:not([hidden]) {
+  display: block;
+}
+
+.about-page .about-footer .waitlist__error:not([hidden]) {
+  display: block;
 }
 
 .about-footer {
