@@ -562,6 +562,10 @@ body.about-page {
   gap: 8px;
 }
 
+.about-page [data-about-waitlist][hidden] {
+  display: none;
+}
+
 .about-waitlist__input,
 .about-waitlist__button {
   min-height: 56px;
