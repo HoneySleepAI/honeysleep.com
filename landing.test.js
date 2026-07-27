@@ -161,6 +161,22 @@ test('landing stylesheet includes responsive and reduced-motion fallbacks', () =
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
 
+test('evidence story media remain constrained at stacked breakpoints', () => {
+  assert.match(css, /\.evidence-story img\s*{(?=[^}]*position:\s*absolute;)(?=[^}]*inset:\s*0;)(?=[^}]*height:\s*100%;)(?=[^}]*min-height:\s*0;)[^}]*}/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.evidence-story\s*{[^}]*min-height:\s*390px;/s);
+  assert.doesNotMatch(css, /@media \(max-width: 760px\)[\s\S]*?\.evidence-story\s*,\s*\.evidence-story img\s*{[^}]*min-height:\s*390px;/s);
+  assert.match(css, /@media \(max-width: 480px\)[\s\S]*?\.evidence-story\s*{[^}]*min-height:\s*350px;/s);
+  assert.doesNotMatch(css, /@media \(max-width: 480px\)[\s\S]*?\.evidence-story\s*,\s*\.evidence-story img\s*{[^}]*min-height:\s*350px;/s);
+});
+
+test('evidence metadata remains readable and proof links have touch targets', () => {
+  assert.match(css, /\.evidence-story__status\s*{[^}]*color:\s*var\(--landing-muted\);/s);
+  assert.match(css, /\.evidence-ledger__status\s*{[^}]*color:\s*var\(--landing-muted\);/s);
+  assert.match(css, /\.evidence__footer p\s*{[^}]*color:\s*var\(--landing-muted\);/s);
+  assert.match(css, /\.evidence-ledger__item a\s*{(?=[^}]*display:\s*inline-flex;)(?=[^}]*align-items:\s*center;)(?=[^}]*min-height:\s*44px;)[^}]*}/s);
+  assert.match(css, /\.evidence__footer \.landing-text-link\s*{(?=[^}]*flex:\s*0 0 auto;)(?=[^}]*align-items:\s*center;)(?=[^}]*min-height:\s*44px;)[^}]*}/s);
+});
+
 test('top ribbon spans the viewport at desktop and mobile widths', () => {
   assert.match(css, /--landing-shell:\s*min\(1120px, calc\(100% - 48px\)\)/);
   assert.match(css, /\.landing-page \.top-ribbon\s*{[^}]*width:\s*100%;/s);
