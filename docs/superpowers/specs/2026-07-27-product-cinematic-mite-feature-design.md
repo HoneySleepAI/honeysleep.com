@@ -15,17 +15,13 @@ Make the product showcase feel visually consistent and replace the final placeho
 
 **Headline**
 
-`97% mite removal. Built into the cover.`
+`97% mite removal · Scheduled heat cycle`
 
 **Body**
 
 `A scheduled heat cycle removes bed mites from the cover automatically. No chemical sprays. No extra treatment before bed.`
 
-**Proof line**
-
-`97% mite removal · Scheduled heat cycle`
-
-The wording is direct and specific. It names the feature, mechanism, and measured result without adding unsupported medical or allergy claims.
+Feature `06 / 06` has no separate proof line. The headline carries the measured result and mechanism, while the body explains how the feature works without adding unsupported medical or allergy claims.
 
 ## Image treatment
 
@@ -43,7 +39,7 @@ All full-screen cinematic chapters will use one shared hierarchy:
 
 - Headings use one responsive `clamp()` scale, consistent line height, letter spacing, and maximum line width.
 - Body copy uses one font size, line height, color, and maximum reading width.
-- Feature indices and proof lines use one monospace size and tracking treatment.
+- Feature indices and any retained proof lines use one monospace size and tracking treatment.
 - Copy blocks share the same desktop width, bottom alignment, and spacing between index, heading, body, and proof.
 - Mobile copy blocks share the same gutter, full available width, bottom spacing, and heading scale.
 
