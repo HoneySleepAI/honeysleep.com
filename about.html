@@ -153,7 +153,7 @@
       </section>
     </main>
 
-      <footer class="footer" role="contentinfo">
+      <footer class="about-footer footer" role="contentinfo">
         <div class="footer__inner">
           <div class="footer__brand">
             <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
@@ -195,38 +195,6 @@
         </div>
       </footer>
 
-    <!-- Footer waitlist -->
-    <script>
-      (() => {
-        const form = document.getElementById("waitlistFormFooter");
-        const input = document.getElementById("waitlistEmailFooter");
-        const submitBtn = form.querySelector(".waitlist__submit");
-        const success = document.getElementById("waitlistSuccessFooter");
-        const error = document.getElementById("waitlistErrorFooter");
-
-        async function submitEmail(email) {
-          try {
-            const resp = await fetch("/api/waitlist", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ email, source: "About" })
-            });
-            const data = await resp.json();
-            return data.ok;
-          } catch (_) { return false; }
-        }
-
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const email = input.value.trim();
-          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { error.textContent = "Please enter a valid email address."; error.style.display = "block"; return; }
-          error.style.display = "none"; submitBtn.textContent = "Sending..."; submitBtn.disabled = true;
-          const ok = await submitEmail(email);
-          if (ok) { form.style.display = "none"; success.style.display = "block"; }
-          else { error.textContent = "Something went wrong. Please try again."; error.style.display = "block"; submitBtn.textContent = "Get Early Access"; submitBtn.disabled = false; }
-        });
-      })();
-    </script>
     <script src="./chat-widget.js" defer></script>
   </body>
 </html>

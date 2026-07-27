@@ -82,6 +82,9 @@ test('one shared waitlist controller preserves the existing API contract', () =>
   for (const html of Object.values(htmlByPage)) {
     assert.match(html, /data-waitlist/);
     assert.doesNotMatch(html, /fetch\("\/api\/waitlist"/);
+    assert.match(html, /<form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" data-waitlist data-waitlist-source="Blogs"/);
+    assert.match(html, /<p class="waitlist__success" id="waitlistSuccessFooter" data-waitlist-success hidden>/);
+    assert.match(html, /<p class="waitlist__error" id="waitlistErrorFooter" data-waitlist-error role="alert" hidden><\/p>/);
   }
   assert.match(js, /fetch\('\/api\/waitlist'/);
   assert.match(js, /source:\s*form\.dataset\.waitlistSource\s*\|\|\s*'Blogs'/);

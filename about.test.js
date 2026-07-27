@@ -77,7 +77,7 @@ test('links and semantics do not retain placeholder behavior', () => {
   assert.doesNotMatch(html, /href="#"/);
   assert.doesNotMatch(html, /TODO:/);
   assert.match(html, /aria-current="page"/);
-  assert.match(html, /<footer class="about-footer"/);
+  assert.match(html, /<footer class="about-footer(?:\s|")/);
 });
 
 test('responsive styling prevents clipped content and respects motion preferences', () => {
