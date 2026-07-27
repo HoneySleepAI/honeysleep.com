@@ -100,6 +100,8 @@ test('blog styling has stable desktop, mobile, and reduced-motion contracts', ()
   assert.match(css, /\.blog-navigation\.is-open/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /overflow-wrap:\s*anywhere/);
+  assert.match(css, /\.blog-page\s+\.footer\s+\.waitlist__success:not\(\[hidden\]\)\s*\{\s*display:\s*block;/);
+  assert.match(css, /\.blog-page\s+\.footer\s+\.waitlist__error:not\(\[hidden\]\)\s*\{\s*display:\s*block;/);
 });
 
 test('editorial imagery is local and complete', () => {

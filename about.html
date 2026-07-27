@@ -158,12 +158,12 @@
           <div class="footer__brand">
             <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
             <div class="waitlist" id="waitlistFooter">
-              <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" autocomplete="off" novalidate>
+              <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" data-about-waitlist autocomplete="off" novalidate>
                 <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
                 <button class="cta waitlist__submit" type="submit">Get Early Access</button>
               </form>
-              <p class="waitlist__success" id="waitlistSuccessFooter">You're on the list!</p>
-              <p class="waitlist__error" id="waitlistErrorFooter"></p>
+              <p class="waitlist__success" id="waitlistSuccessFooter" data-about-success hidden>You're on the list!</p>
+              <p class="waitlist__error" id="waitlistErrorFooter" data-about-error role="alert" hidden></p>
             </div>
           </div>
           <nav class="footer__cols" aria-label="Footer navigation">

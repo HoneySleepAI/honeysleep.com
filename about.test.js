@@ -66,9 +66,15 @@ test('navigation and waitlist share accessible behavior', () => {
   assert.match(html, /aria-controls="about-navigation"/);
   assert.match(html, /id="about-navigation"/);
   assert.match(html, /aria-expanded="false"/);
-  assert.match(html, /data-about-waitlist/);
+  assert.equal((html.match(/data-about-waitlist/g) || []).length, 2);
+  assert.equal((html.match(/data-about-success/g) || []).length, 2);
+  assert.equal((html.match(/data-about-error/g) || []).length, 2);
+  assert.match(html, /<form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" data-about-waitlist/);
+  assert.match(html, /<p class="waitlist__success" id="waitlistSuccessFooter" data-about-success hidden>/);
+  assert.match(html, /<p class="waitlist__error" id="waitlistErrorFooter" data-about-error role="alert" hidden><\/p>/);
   assert.doesNotMatch(html, /fetch\("\/api\/waitlist"/);
   assert.match(js, /Escape/);
+  assert.match(js, /document\.querySelectorAll\('\[data-about-waitlist\]'\)\.forEach/);
   assert.match(js, /fetch\('\/api\/waitlist'/);
   assert.match(js, /source:\s*'About'/);
 });

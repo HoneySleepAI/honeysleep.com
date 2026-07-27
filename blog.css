@@ -593,6 +593,14 @@ body.blog-page {
   color: #ff9e86;
 }
 
+.blog-page .footer .waitlist__success:not([hidden]) {
+  display: block;
+}
+
+.blog-page .footer .waitlist__error:not([hidden]) {
+  display: block;
+}
+
 .blog-footer {
   padding: 64px 0 40px;
 }
