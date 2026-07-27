@@ -7,7 +7,7 @@
     <meta property="og:title" content="HoneySleep | Sleep at your temperature" />
     <meta property="og:description" content="Independent comfort for each side, quiet overnight adjustments, and intelligence that stays in the room." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="./images/product-front.jpg" />
+    <meta property="og:image" content="./images/hero.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#080a0f" />
     <title>HoneySleep | Sleep at your temperature</title>
@@ -19,6 +19,7 @@
     />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./landing.css" />
+    <script src="./top-ribbon.js" defer></script>
   </head>
   <body class="landing-page">
     <a href="#main-content" class="skip-link">Skip to content</a>
@@ -33,15 +34,29 @@
       </button>
       <nav class="nav-links" id="landingNav" aria-label="Site pages">
         <a class="nav-link nav-link--active" href="./product.html">Product</a>
-        <a class="nav-link" href="./support.html">Support</a>
-        <a class="nav-link" href="./blogs.html">Blogs</a>
+        <div class="nav-item nav-item--has-submenu">
+          <a class="nav-link" href="./support.html">Support</a>
+          <div class="nav-dropdown">
+            <a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a>
+            <a class="nav-dropdown__link" href="./support-returns.html">Returns</a>
+            <a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a>
+          </div>
+        </div>
+        <div class="nav-item nav-item--has-submenu">
+          <a class="nav-link" href="./blogs.html">Blogs</a>
+          <div class="nav-dropdown">
+            <a class="nav-dropdown__link" href="./blogs.html">Latest</a>
+            <a class="nav-dropdown__link" href="./blogs-science.html">Sleep Science</a>
+            <a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a>
+          </div>
+        </div>
         <a class="nav-link" href="./about.html">About</a>
       </nav>
     </header>
 
     <main id="main-content">
       <section class="landing-hero" id="hero" aria-labelledby="headline">
-        <img class="landing-hero__media" src="./images/product-front.jpg" alt="HoneySleep dual-zone smart cover installed on a bed" fetchpriority="high" decoding="async" />
+        <img class="landing-hero__media" src="./images/hero.png" alt="HoneySleep dual-zone smart temperature bed in a warmly lit bedroom" fetchpriority="high" decoding="async" />
         <div class="landing-hero__shade" aria-hidden="true"></div>
         <div class="landing-shell landing-hero__content">
           <div class="landing-hero__copy">
@@ -59,7 +74,7 @@
         <div class="landing-shell landing-proof__layout">
           <div class="landing-proof__visual">
             <img class="landing-proof__cover" src="./images/product-front.jpg" alt="Close view of the HoneySleep cover and bedside system" loading="lazy" decoding="async" />
-            <img class="landing-proof__hub" src="./images/feature-privacy.jpg" alt="HoneySleep local processing hub" loading="lazy" decoding="async" />
+            <img class="landing-proof__hub" src="./images/hub-rendering.png" alt="HoneySleep local processing hub beside a temperature-controlled bed" loading="lazy" decoding="async" />
           </div>
           <div class="landing-proof__copy">
             <h2 id="proof-heading">Engineered for the whole night.</h2>
@@ -111,15 +126,20 @@
       <section class="engineering reveal-on-scroll" aria-labelledby="engineering-heading">
         <div class="landing-shell engineering__layout">
           <div class="engineering__visuals" aria-label="HoneySleep product details">
-            <figure class="engineering__visual engineering__visual--primary">
+            <figure class="engineering__visual engineering__visual--companion">
               <img src="./images/feature-companion.jpg" alt="HoneySleep bedside companion and night light" loading="lazy" decoding="async" />
             </figure>
-            <figure class="engineering__visual engineering__visual--sound">
-              <img src="./images/feature-sound.jpg" alt="Sound distributed through the HoneySleep cover" loading="lazy" decoding="async" />
-            </figure>
-            <figure class="engineering__visual engineering__visual--refresh">
-              <img src="./images/feature-mite.jpg" alt="Close view of the HoneySleep textile surface" loading="lazy" decoding="async" />
-            </figure>
+            <div class="engineering__visual-strip">
+              <figure class="engineering__visual engineering__visual--privacy">
+                <img src="./images/feature-privacy.jpg" alt="HoneySleep hub processing sleep intelligence locally" loading="lazy" decoding="async" />
+              </figure>
+              <figure class="engineering__visual engineering__visual--temperature">
+                <img src="./images/feature-temp.jpg" alt="Independent temperature zones on each side of the HoneySleep cover" loading="lazy" decoding="async" />
+              </figure>
+              <figure class="engineering__visual engineering__visual--sound">
+                <img src="./images/feature-sound.jpg" alt="Sound distributed through the HoneySleep cover" loading="lazy" decoding="async" />
+              </figure>
+            </div>
           </div>
           <div class="engineering__copy">
             <h2 id="engineering-heading">Quiet intelligence, built in.</h2>

@@ -57,9 +57,9 @@ test('landing stylesheet includes responsive and reduced-motion fallbacks', () =
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
 
-test('content shell aligns with the ribbon at desktop and mobile widths', () => {
+test('top ribbon spans the viewport at desktop and mobile widths', () => {
   assert.match(css, /--landing-shell:\s*min\(1120px, calc\(100% - 48px\)\)/);
-  assert.match(css, /\.landing-page \.top-ribbon\s*{[^}]*width:\s*var\(--landing-shell\);/s);
+  assert.match(css, /\.landing-page \.top-ribbon\s*{[^}]*width:\s*100%;/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?--landing-shell:\s*calc\(100% - 32px\)/);
   assert.match(css, /@media \(max-width: 480px\)[\s\S]*?--landing-shell:\s*calc\(100% - 32px\)/);
 });
