@@ -36,7 +36,25 @@ test('all five original audience groups are preserved', () => {
   assert.match(html, /Recovery Athletes/);
 });
 
-test('proof content avoids unsupported social-proof claims', () => {
+test('landing proof section layers human, scientific, and inspectable evidence', () => {
+  const storyPanels = html.match(/class="evidence-story(?:\s[^"]*)?"/g) || [];
+  const ledgerItems = html.match(/class="evidence-ledger__item"/g) || [];
+
+  assert.equal(storyPanels.length, 2);
+  assert.equal(ledgerItems.length, 3);
+  assert.match(html, /Proof, from the bedroom to the lab\./);
+  assert.match(html, /Beta sleeper stories/);
+  assert.match(html, /Why temperature shapes sleep/);
+  assert.match(html, /Prototype testing/);
+  assert.match(html, /Private by architecture/);
+  assert.match(html, /Source-linked claims/);
+});
+
+test('landing proof section uses honest launch states and valid destinations', () => {
+  assert.match(html, /Testing report in preparation/);
+  assert.match(html, /href="\.\/blog-article\.html"/);
+  assert.match(html, /href="\.\/product\.html#product-features"/);
+  assert.match(html, /href="\.\/blogs-science\.html"/);
   assert.doesNotMatch(html, /98%|Stanford|Dr\. Sarah Lin|James K\./);
   assert.doesNotMatch(html, /href="#"/);
   assert.doesNotMatch(html, /[\u2013\u2014]/);
@@ -53,7 +71,10 @@ test('waitlist integration and accessible navigation remain intact', () => {
 test('landing stylesheet includes responsive and reduced-motion fallbacks', () => {
   assert.match(css, /\.landing-hero/);
   assert.match(css, /\.audience-panels/);
-  assert.match(css, /@media \(max-width: 760px\)/);
+  assert.match(css, /\.evidence__media-grid\s*{[^}]*grid-template-columns:\s*minmax\(0, 1\.45fr\) minmax\(280px, 0\.75fr\);/s);
+  assert.match(css, /\.evidence-ledger\s*{[^}]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\);/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.evidence__media-grid\s*{[^}]*grid-template-columns:\s*1fr;/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.evidence-ledger\s*{[^}]*grid-template-columns:\s*1fr;/s);
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
 
