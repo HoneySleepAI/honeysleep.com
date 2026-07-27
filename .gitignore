@@ -2,4 +2,5 @@ rendering/
 skills-lock.json
 *.backup.*
 node_modules/
+.worktrees/
 .DS_Store
