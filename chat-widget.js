@@ -46,6 +46,7 @@
     const form = root.querySelector('[data-chat-form]');
     const input = root.querySelector('[data-chat-input]');
     const sendButton = root.querySelector('[data-chat-send]');
+    const history = [];
     let waiting = false;
 
     const dismissWelcome = () => {
@@ -97,13 +98,22 @@
         const response = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text }),
+          body: JSON.stringify({
+            message: text,
+            history: history.slice(-8),
+          }),
         });
         if (!response.ok) throw new Error('Chat request failed');
 
         const data = await response.json();
+        const assistantReply = data.reply || "Sorry, I couldn't process that. Please try again.";
         hideTyping();
         appendMessage(data.reply || "Sorry, I couldn't process that. Please try again.", 'assistant');
+        history.push(
+          { role: 'user', content: text },
+          { role: 'assistant', content: assistantReply },
+        );
+        if (history.length > 8) history.splice(0, history.length - 8);
       } catch (error) {
         hideTyping();
         appendMessage(FALLBACK, 'assistant');
