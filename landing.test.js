@@ -83,7 +83,7 @@ test('landing proof section layers human, scientific, and inspectable evidence',
   assert.equal((evidenceHtml.match(/<li class="evidence-ledger__item">/g) || []).length, 3);
   assert.match(evidenceHtml, /Proof, from the bedroom to the lab\./);
   assert.match(evidenceHtml, /Beta stories · Sleep science · Testing in progress/);
-  assert.match(evidenceHtml, /See how HoneySleep is being tested, read the science that informs the product, and follow the evidence as verified stories and reports are published\./);
+  assert.match(evidenceHtml, /Follow HoneySleep's testing progress, read the science that informs the product, and see verified stories and reports as they are published\./);
   assert.match(evidenceHtml, /Beta sleeper stories/);
   assert.match(evidenceHtml, /Beta stories are being documented\./);
   assert.match(evidenceHtml, /Why temperature shapes sleep/);
@@ -115,6 +115,7 @@ test('landing proof section uses honest launch states and valid destinations', (
   assert.equal(scienceStory.tagName, 'a');
   assert.match(scienceStory.openingTag, /\bhref\s*=\s*["']\.\/blog-article\.html["']/);
   assert.match(scienceStory.openingTag, /\baria-label="Read the field note: Why temperature shapes sleep"/);
+  assert.doesNotMatch(scienceStory.openingTag, /\baria-labelledby\s*=/);
   assert.ok(prototypeItem, 'Expected a Prototype testing ledger item.');
   assert.equal(prototypeItem.tagName, 'li');
   assert.match(prototypeItem.source, /<span class="evidence-ledger__status">Testing report in preparation<\/span>/);
@@ -154,7 +155,7 @@ test('landing stylesheet includes responsive and reduced-motion fallbacks', () =
   assert.match(css, /\.landing-hero/);
   assert.match(css, /\.audience-panels/);
   assert.match(css, /\.evidence__media-grid\s*{[^}]*grid-template-columns:\s*minmax\(0, 1\.45fr\) minmax\(280px, 0\.75fr\);/s);
-  assert.match(css, /\.evidence-ledger\s*{[^}]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\);/s);
+  assert.match(css, /\.evidence-ledger\s*{(?=[^}]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\);)(?=[^}]*list-style:\s*none;)(?=[^}]*padding:\s*0;)(?=[^}]*margin:\s*0;)[^}]*}/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.evidence__media-grid\s*{[^}]*grid-template-columns:\s*1fr;/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.evidence-ledger\s*{[^}]*grid-template-columns:\s*1fr;/s);
   assert.match(css, /prefers-reduced-motion: reduce/);
