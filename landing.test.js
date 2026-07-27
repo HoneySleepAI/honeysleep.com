@@ -79,14 +79,17 @@ test('landing proof section layers human, scientific, and inspectable evidence',
 
   assert.equal(storyPanels.length, 2);
   assert.equal(ledgerItems.length, 3);
+  assert.match(evidenceHtml, /<ol class="evidence-ledger" aria-label="HoneySleep evidence paths">/);
+  assert.equal((evidenceHtml.match(/<li class="evidence-ledger__item">/g) || []).length, 3);
   assert.match(evidenceHtml, /Proof, from the bedroom to the lab\./);
-  assert.match(evidenceHtml, /Real sleepers · Independent experts · Open methods/);
-  assert.match(evidenceHtml, /See what changes for real sleepers, understand why temperature matters, and inspect the methods and sources behind every product claim\./);
+  assert.match(evidenceHtml, /Beta stories · Sleep science · Testing in progress/);
+  assert.match(evidenceHtml, /See how HoneySleep is being tested, read the science that informs the product, and follow the evidence as verified stories and reports are published\./);
   assert.match(evidenceHtml, /Beta sleeper stories/);
+  assert.match(evidenceHtml, /Beta stories are being documented\./);
   assert.match(evidenceHtml, /Why temperature shapes sleep/);
   assert.match(evidenceHtml, /Prototype testing/);
   assert.match(evidenceHtml, /Private by architecture/);
-  assert.match(evidenceHtml, /Source-linked claims/);
+  assert.match(evidenceHtml, /Evidence library in progress/);
 });
 
 test('landing proof section uses honest launch states and valid destinations', () => {
@@ -96,18 +99,36 @@ test('landing proof section uses honest launch states and valid destinations', (
   const ledgerHtml = ledgerItems.map((item) => item.source).join('\n');
   const sleeperStory = storyPanels.find((story) => /Beta sleeper stories/.test(story.source));
   const scienceStory = storyPanels.find((story) => /Why temperature shapes sleep/.test(story.source));
+  const prototypeItem = ledgerItems.find((item) => /Prototype testing/.test(item.source));
+  const architectureItem = ledgerItems.find((item) => /Private by architecture/.test(item.source));
+  const evidenceLibraryItem = ledgerItems.find((item) => /Evidence library in progress/.test(item.source));
 
-  assert.match(evidenceHtml, /Testing report in preparation/);
   assert.ok(sleeperStory, 'Expected a Beta sleeper stories evidence story.');
   assert.equal(sleeperStory.tagName, 'article');
+  assert.match(sleeperStory.source, /src="\.\/images\/product-front\.jpg"/);
+  assert.match(sleeperStory.source, /alt="HoneySleep cover and bedside system shown in a bedroom setting"/);
+  assert.doesNotMatch(sleeperStory.source, /user-couple\.png/);
   assert.match(sleeperStory.source, /Stories coming soon/);
   assert.doesNotMatch(sleeperStory.source, /<(?:a|button|video)\b/i);
   assert.doesNotMatch(sleeperStory.source, /\b(?:class|aria-label)\s*=\s*["'][^"']*(?<![A-Za-z0-9])(?:play(?:[-_\s]?control)?|playback|media-control)\b[^"']*["']/i);
   assert.ok(scienceStory, 'Expected a Why temperature shapes sleep evidence story.');
   assert.equal(scienceStory.tagName, 'a');
   assert.match(scienceStory.openingTag, /\bhref\s*=\s*["']\.\/blog-article\.html["']/);
-  assert.match(ledgerHtml, /href="\.\/product\.html#product-features"/);
-  assert.match(ledgerHtml, /href="\.\/blogs-science\.html"/);
+  assert.match(scienceStory.openingTag, /\baria-label="Read the field note: Why temperature shapes sleep"/);
+  assert.ok(prototypeItem, 'Expected a Prototype testing ledger item.');
+  assert.equal(prototypeItem.tagName, 'li');
+  assert.match(prototypeItem.source, /<span class="evidence-ledger__status">Testing report in preparation<\/span>/);
+  assert.ok(architectureItem, 'Expected a Private by architecture ledger item.');
+  assert.equal(architectureItem.tagName, 'li');
+  assert.match(architectureItem.source, /href="\.\/product\.html#product-features"/);
+  assert.match(architectureItem.source, /Read about local processing/);
+  assert.ok(evidenceLibraryItem, 'Expected an Evidence library in progress ledger item.');
+  assert.equal(evidenceLibraryItem.tagName, 'li');
+  assert.match(evidenceLibraryItem.source, /Research citations and verified testing will be added as each report is completed\./);
+  assert.match(evidenceLibraryItem.source, /<span class="evidence-ledger__status">Source index in preparation<\/span>/);
+  assert.doesNotMatch(evidenceLibraryItem.source, /<a\b|href="\.\/blogs-science\.html"/i);
+  assert.match(evidenceHtml, /<footer class="evidence__footer">[\s\S]*?href="\.\/blogs-science\.html"/);
+  assert.doesNotMatch(ledgerHtml, /href="\.\/blogs-science\.html"/);
   assert.doesNotMatch(evidenceHtml, /98%|Stanford|Dr\. Sarah Lin|James K\./);
   assert.doesNotMatch(evidenceHtml, /\bhref\s*=\s*["']#["']/i);
   assert.doesNotMatch(evidenceHtml, /[\u2013\u2014]/);
@@ -115,6 +136,7 @@ test('landing proof section uses honest launch states and valid destinations', (
   for (const destination of ['blog-article.html', 'product.html', 'blogs-science.html']) {
     assert.ok(fs.existsSync(path.join(root, destination)), `Expected ${destination} to exist.`);
   }
+  assert.ok(fs.existsSync(path.join(root, 'images', 'product-front.jpg')), 'Expected the local product-front image to exist.');
 
   const productHtml = fs.readFileSync(path.join(root, 'product.html'), 'utf8');
   assert.match(productHtml, /id="product-features"/);
