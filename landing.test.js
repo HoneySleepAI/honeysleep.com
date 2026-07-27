@@ -10,6 +10,42 @@ const css = fs.existsSync(landingCssPath)
   ? fs.readFileSync(landingCssPath, 'utf8')
   : '';
 
+function hasClass(openingTag, className) {
+  const classAttribute = openingTag.match(/\bclass\s*=\s*(["'])([^"']*)\1/i);
+  return classAttribute?.[2].split(/\s+/).includes(className) ?? false;
+}
+
+function getEvidenceSection(document) {
+  const section = [...document.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/gi)]
+    .find((match) => hasClass(match[0].match(/^<section\b[^>]*>/i)[0], 'evidence'));
+
+  assert.ok(section, 'Expected index.html to include a <section> with the evidence class.');
+  return section[0];
+}
+
+function elementsWithClass(fragment, className) {
+  const openTagPattern = /<([a-z][\w:-]*)\b[^>]*\bclass\s*=\s*(["'])([^"']*)\2[^>]*>/gi;
+  const elements = [];
+
+  for (const match of fragment.matchAll(openTagPattern)) {
+    const [openingTag, tagName, , classNames] = match;
+    if (!classNames.split(/\s+/).includes(className)) continue;
+
+    const contentStart = match.index + openingTag.length;
+    const closeTag = new RegExp(`</${tagName}\\s*>`, 'i');
+    const closingMatch = closeTag.exec(fragment.slice(contentStart));
+    elements.push({
+      tagName: tagName.toLowerCase(),
+      openingTag,
+      source: closingMatch
+        ? fragment.slice(match.index, contentStart + closingMatch.index + closingMatch[0].length)
+        : openingTag,
+    });
+  }
+
+  return elements;
+}
+
 test('landing page opens with an image-led cinematic hero', () => {
   assert.match(html, /<body class="landing-page">/);
   assert.match(html, /class="landing-hero__media"/);
@@ -37,27 +73,49 @@ test('all five original audience groups are preserved', () => {
 });
 
 test('landing proof section layers human, scientific, and inspectable evidence', () => {
-  const storyPanels = html.match(/class="evidence-story(?:\s[^"]*)?"/g) || [];
-  const ledgerItems = html.match(/class="evidence-ledger__item"/g) || [];
+  const evidenceHtml = getEvidenceSection(html);
+  const storyPanels = elementsWithClass(evidenceHtml, 'evidence-story');
+  const ledgerItems = elementsWithClass(evidenceHtml, 'evidence-ledger__item');
 
   assert.equal(storyPanels.length, 2);
   assert.equal(ledgerItems.length, 3);
-  assert.match(html, /Proof, from the bedroom to the lab\./);
-  assert.match(html, /Beta sleeper stories/);
-  assert.match(html, /Why temperature shapes sleep/);
-  assert.match(html, /Prototype testing/);
-  assert.match(html, /Private by architecture/);
-  assert.match(html, /Source-linked claims/);
+  assert.match(evidenceHtml, /Proof, from the bedroom to the lab\./);
+  assert.match(evidenceHtml, /Real sleepers · Independent experts · Open methods/);
+  assert.match(evidenceHtml, /See what changes for real sleepers/);
+  assert.match(evidenceHtml, /Beta sleeper stories/);
+  assert.match(evidenceHtml, /Why temperature shapes sleep/);
+  assert.match(evidenceHtml, /Prototype testing/);
+  assert.match(evidenceHtml, /Private by architecture/);
+  assert.match(evidenceHtml, /Source-linked claims/);
 });
 
 test('landing proof section uses honest launch states and valid destinations', () => {
-  assert.match(html, /Testing report in preparation/);
-  assert.match(html, /href="\.\/blog-article\.html"/);
-  assert.match(html, /href="\.\/product\.html#product-features"/);
-  assert.match(html, /href="\.\/blogs-science\.html"/);
-  assert.doesNotMatch(html, /98%|Stanford|Dr\. Sarah Lin|James K\./);
-  assert.doesNotMatch(html, /href="#"/);
-  assert.doesNotMatch(html, /[\u2013\u2014]/);
+  const evidenceHtml = getEvidenceSection(html);
+  const storyPanels = elementsWithClass(evidenceHtml, 'evidence-story');
+  const ledgerItems = elementsWithClass(evidenceHtml, 'evidence-ledger__item');
+  const ledgerHtml = ledgerItems.map((item) => item.source).join('\n');
+  const sleeperStory = storyPanels.find((story) => /Beta sleeper stories/.test(story.source));
+  const scienceStory = storyPanels.find((story) => /Why temperature shapes sleep/.test(story.source));
+
+  assert.match(evidenceHtml, /Stories coming soon/);
+  assert.match(evidenceHtml, /Testing report in preparation/);
+  assert.ok(sleeperStory, 'Expected a Beta sleeper stories evidence story.');
+  assert.equal(sleeperStory.tagName, 'article');
+  assert.ok(scienceStory, 'Expected a Why temperature shapes sleep evidence story.');
+  assert.equal(scienceStory.tagName, 'a');
+  assert.match(scienceStory.openingTag, /\bhref\s*=\s*["']\.\/blog-article\.html["']/);
+  assert.match(ledgerHtml, /href="\.\/product\.html#product-features"/);
+  assert.match(ledgerHtml, /href="\.\/blogs-science\.html"/);
+  assert.doesNotMatch(evidenceHtml, /98%|Stanford|Dr\. Sarah Lin|James K\./);
+  assert.doesNotMatch(evidenceHtml, /href="#"/);
+  assert.doesNotMatch(evidenceHtml, /[\u2013\u2014]/);
+
+  for (const destination of ['blog-article.html', 'product.html', 'blogs-science.html']) {
+    assert.ok(fs.existsSync(path.join(root, destination)), `Expected ${destination} to exist.`);
+  }
+
+  const productHtml = fs.readFileSync(path.join(root, 'product.html'), 'utf8');
+  assert.match(productHtml, /id="product-features"/);
 });
 
 test('waitlist integration and accessible navigation remain intact', () => {
