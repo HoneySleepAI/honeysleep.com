@@ -155,7 +155,7 @@ test('landing stylesheet includes responsive and reduced-motion fallbacks', () =
   assert.match(css, /\.landing-hero/);
   assert.match(css, /\.audience-panels/);
   assert.match(css, /\.evidence__media-grid\s*{[^}]*grid-template-columns:\s*minmax\(0, 1\.45fr\) minmax\(280px, 0\.75fr\);/s);
-  assert.match(css, /\.evidence-ledger\s*{(?=[^}]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\);)(?=[^}]*list-style:\s*none;)(?=[^}]*padding:\s*0;)(?=[^}]*margin:\s*0;)[^}]*}/s);
+  assert.match(css, /\.evidence-ledger\s*{(?=[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);)(?=[^}]*list-style:\s*none;)(?=[^}]*padding:\s*0;)(?=[^}]*margin:\s*0;)[^}]*}/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.evidence__media-grid\s*{[^}]*grid-template-columns:\s*1fr;/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.evidence-ledger\s*{[^}]*grid-template-columns:\s*1fr;/s);
   assert.match(css, /prefers-reduced-motion: reduce/);
