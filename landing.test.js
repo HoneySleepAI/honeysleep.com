@@ -72,7 +72,7 @@ test('all five original audience groups are preserved', () => {
   assert.match(html, /Recovery Athletes/);
 });
 
-test('landing proof section layers human, scientific, and inspectable evidence', () => {
+test('landing proof section layers human, editorial, and inspectable evidence', () => {
   const evidenceHtml = getEvidenceSection(html);
   const storyPanels = elementsWithClass(evidenceHtml, 'evidence-story');
   const ledgerItems = elementsWithClass(evidenceHtml, 'evidence-ledger__item');
@@ -82,10 +82,11 @@ test('landing proof section layers human, scientific, and inspectable evidence',
   assert.match(evidenceHtml, /<ol class="evidence-ledger" aria-label="HoneySleep evidence paths">/);
   assert.equal((evidenceHtml.match(/<li class="evidence-ledger__item">/g) || []).length, 3);
   assert.match(evidenceHtml, /Proof, from the bedroom to the lab\./);
-  assert.match(evidenceHtml, /Beta stories · Sleep science · Testing in progress/);
-  assert.match(evidenceHtml, /Follow HoneySleep's testing progress, read the science that informs the product, and see verified stories and reports as they are published\./);
+  assert.match(evidenceHtml, /Beta stories · Sleep journal · Testing in progress/);
+  assert.match(evidenceHtml, /Follow HoneySleep's testing progress, read our field notes on sleep and temperature, and see verified stories and reports as they are published\./);
   assert.match(evidenceHtml, /Beta sleeper stories/);
   assert.match(evidenceHtml, /Beta stories are being documented\./);
+  assert.match(evidenceHtml, /Editorial field note/);
   assert.match(evidenceHtml, /Why temperature shapes sleep/);
   assert.match(evidenceHtml, /Prototype testing/);
   assert.match(evidenceHtml, /Private by architecture/);
@@ -114,22 +115,24 @@ test('landing proof section uses honest launch states and valid destinations', (
   assert.ok(scienceStory, 'Expected a Why temperature shapes sleep evidence story.');
   assert.equal(scienceStory.tagName, 'a');
   assert.match(scienceStory.openingTag, /\bhref\s*=\s*["']\.\/blog-article\.html["']/);
-  assert.match(scienceStory.openingTag, /\baria-label="Read the field note: Why temperature shapes sleep"/);
+  assert.match(scienceStory.openingTag, /\baria-label="Read the editorial field note: Why temperature shapes sleep"/);
   assert.doesNotMatch(scienceStory.openingTag, /\baria-labelledby\s*=/);
   assert.ok(prototypeItem, 'Expected a Prototype testing ledger item.');
   assert.equal(prototypeItem.tagName, 'li');
   assert.match(prototypeItem.source, /<span class="evidence-ledger__status">Testing report in preparation<\/span>/);
   assert.ok(architectureItem, 'Expected a Private by architecture ledger item.');
   assert.equal(architectureItem.tagName, 'li');
-  assert.match(architectureItem.source, /href="\.\/product\.html#product-features"/);
+  assert.match(architectureItem.source, /href="\.\/product\.html#local-processing"/);
   assert.match(architectureItem.source, /Read about local processing/);
   assert.ok(evidenceLibraryItem, 'Expected an Evidence library in progress ledger item.');
   assert.equal(evidenceLibraryItem.tagName, 'li');
   assert.match(evidenceLibraryItem.source, /Research citations and verified testing will be added as each report is completed\./);
   assert.match(evidenceLibraryItem.source, /<span class="evidence-ledger__status">Source index in preparation<\/span>/);
   assert.doesNotMatch(evidenceLibraryItem.source, /<a\b|href="\.\/blogs-science\.html"/i);
-  assert.match(evidenceHtml, /<footer class="evidence__footer">[\s\S]*?href="\.\/blogs-science\.html"/);
+  assert.match(evidenceHtml, /<footer class="evidence__footer">[\s\S]*?<a class="landing-text-link" href="\.\/blogs-science\.html">Visit the sleep journal/);
   assert.doesNotMatch(ledgerHtml, /href="\.\/blogs-science\.html"/);
+  assert.doesNotMatch(evidenceHtml, /Independent experts|the science that informs the product/);
+  assert.doesNotMatch(scienceStory.openingTag, /\baria-label="Read the field note: Why temperature shapes sleep"/);
   assert.doesNotMatch(evidenceHtml, /98%|Stanford|Dr\. Sarah Lin|James K\./);
   assert.doesNotMatch(evidenceHtml, /\bhref\s*=\s*["']#["']/i);
   assert.doesNotMatch(evidenceHtml, /[\u2013\u2014]/);
@@ -140,7 +143,13 @@ test('landing proof section uses honest launch states and valid destinations', (
   assert.ok(fs.existsSync(path.join(root, 'images', 'product-front.jpg')), 'Expected the local product-front image to exist.');
 
   const productHtml = fs.readFileSync(path.join(root, 'product.html'), 'utf8');
-  assert.match(productHtml, /id="product-features"/);
+  const productFeatures = elementsWithClass(productHtml, 'product-feature');
+  const localProcessingFeature = productFeatures.find((feature) => /Processing stays in the room\./.test(feature.source));
+
+  assert.ok(localProcessingFeature, 'Expected the local-processing product feature to exist.');
+  assert.equal(localProcessingFeature.tagName, 'article');
+  assert.match(localProcessingFeature.openingTag, /\bid="local-processing"/);
+  assert.match(localProcessingFeature.source, /The hub runs the sleep model locally by default, so core adjustments do not depend on a cloud connection or a monthly service\./);
 });
 
 test('waitlist integration and accessible navigation remain intact', () => {
