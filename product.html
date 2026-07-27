@@ -25,7 +25,9 @@
     />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./product.css" />
+    <script src="./top-ribbon.js" defer></script>
     <script src="./product.js" defer></script>
+    <script src="./product-explorer.js" defer></script>
   </head>
   <body class="product-page">
     <a href="#product-content" class="skip-link">Skip to product details</a>
@@ -48,17 +50,41 @@
 
       <nav class="nav-links product-navigation" id="product-navigation" aria-label="Site pages">
         <a class="nav-link nav-link--active" href="./product.html" aria-current="page">Product</a>
-        <a class="nav-link" href="./support.html">Support</a>
-        <a class="nav-link" href="./blogs.html">Blogs</a>
+        <div class="nav-item nav-item--has-submenu">
+          <a class="nav-link" href="./support.html">Support</a>
+          <div class="nav-dropdown">
+            <a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a>
+            <a class="nav-dropdown__link" href="./support-returns.html">Returns</a>
+            <a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a>
+          </div>
+        </div>
+        <div class="nav-item nav-item--has-submenu">
+          <a class="nav-link" href="./blogs.html">Blogs</a>
+          <div class="nav-dropdown">
+            <a class="nav-dropdown__link" href="./blogs.html">Latest</a>
+            <a class="nav-dropdown__link" href="./blogs-science.html">Sleep Science</a>
+            <a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a>
+          </div>
+        </div>
         <a class="nav-link" href="./about.html">About</a>
       </nav>
     </header>
 
     <main id="product-content">
       <section class="product-hero" aria-labelledby="product-headline">
+        <figure class="product-hero__media">
+          <img
+            src="./images/prod_hero.png"
+            width="1672"
+            height="941"
+            alt="HoneySleep smart mattress system glowing blue and amber in a softly lit bedroom"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </figure>
+
         <div class="product-shell product-hero__inner">
           <div class="product-hero__copy" data-reveal>
-            <p class="product-kicker">Private preview</p>
             <h1 id="product-headline">Sleep climate that learns both sides.</h1>
             <p class="product-hero__lede">
               A smart mattress cover that cools and warms each side automatically—without replacing your bed or paying a subscription.
@@ -69,90 +95,52 @@
             </div>
             <p class="product-hero__compatibility">Queen and King · Fits 8–16 in mattresses</p>
           </div>
-
-          <figure class="product-hero__media" data-reveal>
-            <img
-              src="https://picsum.photos/seed/product-hero-cover/1200/900"
-              width="1200"
-              height="900"
-              alt="Temporary rendering slot for the HoneySleep smart mattress cover on a bed"
-              decoding="async"
-              fetchpriority="high"
-            />
-            <figcaption class="product-media-note">Hero rendering · 4:3 replacement frame</figcaption>
-          </figure>
         </div>
       </section>
 
       <section class="product-system" aria-labelledby="product-system-heading">
         <div class="product-shell">
           <header class="product-section-heading product-system__heading" data-reveal>
-            <p class="product-kicker">The system</p>
             <h2 id="product-system-heading">One system. Three quiet parts.</h2>
             <p>The cover senses and responds. The hub does the processing. The companion keeps control within reach.</p>
           </header>
 
-          <div class="product-system__stage" data-reveal>
-            <figure class="product-system__part product-system__part--cover">
-              <div class="product-system__media">
-                <img
-                  src="https://picsum.photos/seed/mattress-cover/1000/700"
-                  width="1000"
-                  height="700"
-                  alt="Temporary rendering slot for the HoneySleep cover"
-                  loading="lazy"
-                  decoding="async"
-                />
+          <div class="product-system__stage" data-reveal data-product-explorer>
+            <div class="product-explorer__viewport" aria-label="Interactive product view of the HoneySleep system">
+              <img
+                class="product-explorer__image product-explorer__image--current"
+                src="./images/product-angle-perspective.png"
+                width="1672"
+                height="941"
+                alt="HoneySleep bed system shown from a front perspective"
+                decoding="async"
+              />
+              <div class="product-explorer__hotspots" aria-label="Select a product feature">
+                <button type="button" data-explorer-hotspot="companion" aria-label="Explore the personalized sleep companion"><span>Sleep companion</span></button>
+                <button type="button" data-explorer-hotspot="climate" aria-label="Explore adaptive dual-zone climate"><span>Adaptive climate</span></button>
+                <button type="button" data-explorer-hotspot="wake" aria-label="Explore gentle wake and sleep audio"><span>Gentle wake</span></button>
+                <button type="button" data-explorer-hotspot="textile" aria-label="Explore the washable skin-soft cover"><span>Washable cover</span></button>
+                <button type="button" data-explorer-hotspot="hygiene" aria-label="Explore hygiene and water care"><span>Hygiene and water care</span></button>
+                <button type="button" data-explorer-hotspot="hub" aria-label="Explore the quiet accessory-ready hub"><span>Quiet hub</span></button>
               </div>
-              <figcaption>
-                <span>01</span>
-                <h3>Cover — climate, sound and sensing</h3>
-                <p>Fits over the mattress you already own.</p>
-              </figcaption>
-            </figure>
-
-            <figure class="product-system__part product-system__part--hub">
-              <div class="product-system__media">
-                <img
-                  src="https://picsum.photos/seed/hub-plug/800/700"
-                  width="800"
-                  height="700"
-                  alt="Temporary rendering slot for the HoneySleep hub"
-                  loading="lazy"
-                  decoding="async"
-                />
+              <div class="product-explorer__overlay" data-explorer-overlay aria-hidden="true">
+                <p><span data-explorer-overlay-count>01</span> / 06</p>
+                <h4 data-explorer-overlay-title>Personalized sleep companion</h4>
+                <p data-explorer-overlay-description>Sleep insights and bedside control without reaching for your phone.</p>
+                <ul data-explorer-overlay-facts>
+                  <li>Sleep insights with personalized wellness guidance</li>
+                  <li>Temperature, alarms, music and night-light controls</li>
+                </ul>
               </div>
-              <figcaption>
-                <span>02</span>
-                <h3>Hub — local processing and airflow</h3>
-                <p>Runs the sleep model and climate system locally.</p>
-              </figcaption>
-            </figure>
-
-            <figure class="product-system__part product-system__part--companion">
-              <div class="product-system__media">
-                <img
-                  src="https://picsum.photos/seed/companion-nightstand/700/700"
-                  width="700"
-                  height="700"
-                  alt="Temporary rendering slot for the HoneySleep bedside companion"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption>
-                <span>03</span>
-                <h3>Companion — bedside control</h3>
-                <p>Keeps essential controls close without adding another screen.</p>
-              </figcaption>
-            </figure>
+              <p class="product-explorer__hint">Select a feature to explore.</p>
+              <p class="product-explorer__status" aria-live="polite"></p>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="product-features" id="product-features" aria-labelledby="product-features-heading">
         <div class="product-shell product-features__intro" data-reveal>
-          <p class="product-kicker">Six connected features</p>
           <h2 id="product-features-heading">Designed around the whole night.</h2>
           <p>Each feature has one job. Together, they remove the small interruptions that make sleep harder.</p>
         </div>
@@ -161,14 +149,14 @@
           <div class="product-shell product-feature__inner">
             <figure class="product-feature__media" data-reveal>
               <img
-                src="https://picsum.photos/seed/dual-zone-temp/1600/1000"
-                width="1600"
-                height="1000"
-                alt="Temporary rendering slot illustrating independent climate zones on each side of a bed"
+                src="./images/prod_dualtemp.png"
+                width="1672"
+                height="941"
+                alt="A couple sleeping under independently warmed and cooled sides of the HoneySleep mattress system"
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption class="product-media-note">Feature rendering · 16:10 replacement frame</figcaption>
+              <figcaption class="product-media-note">Dual-zone climate rendering</figcaption>
             </figure>
             <div class="product-feature__copy" data-reveal>
               <p class="product-feature__index">01 / 06</p>
@@ -183,20 +171,20 @@
           <div class="product-shell product-feature__inner">
             <figure class="product-feature__media" data-reveal>
               <img
-                src="https://picsum.photos/seed/edge-ai-hub/1600/1000"
-                width="1600"
-                height="1000"
-                alt="Temporary rendering slot for the HoneySleep local-processing hub"
+                src="./images/hub-rendering.png"
+                width="1448"
+                height="1086"
+                alt="HoneySleep local-processing hub beside a temperature-controlled bed"
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption class="product-media-note">Feature rendering · 16:10 replacement frame</figcaption>
+              <figcaption class="product-media-note">Local-processing hub rendering</figcaption>
             </figure>
             <div class="product-feature__copy" data-reveal>
               <p class="product-feature__index">02 / 06</p>
               <h3>Processing stays in the room.</h3>
               <p>The hub runs the sleep model locally by default, so core adjustments do not depend on a cloud connection or a monthly service.</p>
-              <p class="product-feature__proof">RK3562 · 1 TOPS · No subscription</p>
+              <p class="product-feature__proof">Local processing · No subscription</p>
             </div>
           </div>
         </article>
@@ -205,7 +193,7 @@
           <div class="product-shell product-feature__inner">
             <figure class="product-feature__media product-feature__media--quiet" data-reveal>
               <img
-                src="./images/less_than30dB.png"
+                src="./images/30dB.png"
                 width="1672"
                 height="941"
                 alt="Graphic showing the HoneySleep hub operating below 30 decibels"
@@ -216,9 +204,9 @@
             </figure>
             <div class="product-feature__copy" data-reveal>
               <p class="product-feature__index">03 / 06</p>
-              <h3>Below 30 dB. Designed for the bedroom.</h3>
+              <h3>30 dB. Designed for the bedroom.</h3>
               <p>Four fans manage airflow around the processor while keeping the hub quieter than a whisper at normal operating distance.</p>
-              <p class="product-feature__proof">Below 30 dB · Four-fan airflow</p>
+              <p class="product-feature__proof">30 dB at 1 metre · Four-fan airflow</p>
             </div>
           </div>
         </article>
@@ -249,10 +237,10 @@
           <div class="product-shell product-feature__inner">
             <figure class="product-feature__media" data-reveal>
               <img
-                src="./images/sleep-companion-reference.png"
-                width="360"
-                height="284"
-                alt="HoneySleep Sleep Companion showing sleep data while a person adjusts the bedside display"
+                src="./images/bedside-screen.png"
+                width="1672"
+                height="941"
+                alt="HoneySleep bedside companion displaying sleep insights, dual-zone temperature, music, and night-light controls"
                 loading="lazy"
                 decoding="async"
               />
@@ -260,34 +248,106 @@
             </figure>
             <div class="product-feature__copy" data-reveal>
               <p class="product-feature__index">05 / 06</p>
-              <h3>Your sleep companion, bedside.</h3>
-              <p>See your sleep data, adjust temperature, play music, and receive practical health guidance without reaching for your phone. Sleep Companion detects when you wake and glows softly as a night light, with more capabilities planned over time.</p>
-              <p class="product-feature__proof">Sleep insights · Bedside control · Night light</p>
+              <h3>Your personalized sleep companion.</h3>
+              <p>Wake up to a clear view of how you slept, plus practical wellness guidance shaped by your nightly trends. Adjust either side's temperature, set alarms, play music, or switch on a soft night light—all from the bedside.</p>
+              <p class="product-feature__proof">Sleep insights · Temperature · Alarms · Music · Night light</p>
             </div>
           </div>
         </article>
 
-        <article class="product-feature">
+        <article class="product-feature product-feature--cinematic product-feature--mite">
           <div class="product-shell product-feature__inner">
             <figure class="product-feature__media" data-reveal>
               <img
-                src="https://picsum.photos/seed/mite-free-cover/1600/1000"
-                width="1600"
-                height="1000"
-                alt="Temporary rendering slot for the HoneySleep scheduled cover-hygiene cycle"
+                src="./images/mite-free-v2.png"
+                width="1536"
+                height="1024"
+                alt="Woman checking the HoneySleep cover after its scheduled mite-removal cycle"
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption class="product-media-note">Feature rendering · 16:10 replacement frame</figcaption>
+              <figcaption class="product-media-note">Scheduled mite-removal cycle rendering</figcaption>
             </figure>
             <div class="product-feature__copy" data-reveal>
               <p class="product-feature__index">06 / 06</p>
-              <h3>A scheduled hygiene cycle.</h3>
-              <p>A controlled heat cycle supports cover hygiene on a schedule, without adding another nightly task or chemical treatment.</p>
-              <p class="product-feature__proof">Scheduled cycle · Detachable cover</p>
+              <h3>97% mite removal · Scheduled heat cycle</h3>
+              <p>A scheduled heat cycle removes bed mites from the cover automatically. No chemical sprays. No extra treatment before bed.</p>
             </div>
           </div>
         </article>
+      </section>
+
+      <section class="product-details" aria-labelledby="product-details-heading">
+        <div class="product-shell">
+          <header class="product-details__heading" data-reveal>
+            <div>
+              <p class="product-kicker">Thoughtful details</p>
+              <h2 id="product-details-heading">Comfort lives in the small things.</h2>
+            </div>
+            <p>Everyday touches that make HoneySleep easier to use, care for, and wake up with.</p>
+          </header>
+
+          <div class="product-details__rails">
+            <section class="product-detail-rail" aria-labelledby="comfort-wake-heading" data-reveal>
+              <header class="product-detail-rail__heading">
+                <span>01</span>
+                <h3 id="comfort-wake-heading">Comfort &amp; wake</h3>
+              </header>
+              <div class="product-detail-rail__items">
+                <article class="product-detail-rail__item">
+                  <span>01</span>
+                  <h4>Gentle vibration wake</h4>
+                  <p>A quieter bedside cue for the start of your morning.</p>
+                </article>
+                <article class="product-detail-rail__item">
+                  <span>02</span>
+                  <h4>Bedside controls</h4>
+                  <p>Adjust warmer or cooler without reaching for a phone.</p>
+                </article>
+                <article class="product-detail-rail__item">
+                  <span>03</span>
+                  <h4>Skin-soft cover</h4>
+                  <p>A smooth, breathable surface selected for nightly contact.</p>
+                </article>
+                <article class="product-detail-rail__item">
+                  <span>04</span>
+                  <h4>Easy to wash</h4>
+                  <p>Detach the electronics and refresh the cover in the wash.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="product-detail-rail" aria-labelledby="care-system-heading" data-reveal>
+              <header class="product-detail-rail__heading">
+                <span>02</span>
+                <h3 id="care-system-heading">Care &amp; system</h3>
+              </header>
+              <div class="product-detail-rail__items">
+                <article class="product-detail-rail__item">
+                  <span>05</span>
+                  <h4>Water-care alerts</h4>
+                  <p>Maintenance guidance when the circulation system needs attention.</p>
+                </article>
+                <article class="product-detail-rail__item">
+                  <span>06</span>
+                  <h4>Silver-ion water care</h4>
+                  <p>Designed to help keep the internal water path clean between care cycles.</p>
+                </article>
+                <article class="product-detail-rail__item">
+                  <span>07</span>
+                  <h4>Accessory-ready</h4>
+                  <p>Reserved support for future pillow and blanket accessories.</p>
+                  <small>Planned</small>
+                </article>
+                <article class="product-detail-rail__item">
+                  <span>08</span>
+                  <h4>Built-in soundscapes</h4>
+                  <p>White noise, rain, and sleep audio arrive through the cover.</p>
+                </article>
+              </div>
+            </section>
+          </div>
+        </div>
       </section>
 
       <section class="product-setup" aria-labelledby="product-setup-heading">
@@ -350,9 +410,8 @@
             <dl class="product-spec-index" data-reveal>
               <div><dt>Sizes</dt><dd>US Queen, US King</dd></div>
               <div><dt>Mattress depth</dt><dd>8–16 in</dd></div>
-              <div><dt>Processor</dt><dd>RK3562, 1 TOPS</dd></div>
               <div><dt>Sensing</dt><dd>mmWave movement and sleep patterns</dd></div>
-              <div><dt>Noise</dt><dd>Below 30 dB</dd></div>
+              <div><dt>Noise</dt><dd>30 dB at 1 metre</dd></div>
               <div><dt>Temperature range</dt><dd>59°F–110°F system range</dd></div>
               <div><dt>Sound</dt><dd>Integrated into cover</dd></div>
               <div><dt>Care</dt><dd>Detachable, machine washable</dd></div>
@@ -368,8 +427,8 @@
                 </thead>
                 <tbody>
                   <tr><th scope="row">Monthly fee</th><td>Often included with service</td><td>None for core system</td></tr>
-                  <tr><th scope="row">Offline use</th><td>Cloud features need a connection</td><td>Core adjustments continue</td></tr>
                   <tr><th scope="row">Default data location</th><td>Typically remote</td><td>On device by default</td></tr>
+                  <tr><th scope="row">Offline use</th><td>Cloud features need a connection</td><td>Core adjustments continue</td></tr>
                 </tbody>
               </table>
             </div>

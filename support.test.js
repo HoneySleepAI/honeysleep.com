@@ -7,7 +7,8 @@ const css = fs.readFileSync("styles.css", "utf8");
 
 test("support hub uses an image-led hero with service facts", () => {
   assert.match(html, /class="support-hero__media"/);
-  assert.match(html, /images\/product-front\.jpg/);
+  assert.match(html, /images\/support-hero\.png/);
+  assert.match(html, /alt="HoneySleep smart mattress cover, bedside companion, and hub in a warmly lit bedroom"/);
   assert.match(html, /class="support-facts"/);
   assert.match(html, /Replies within 24 hours/);
   assert.doesNotMatch(html, /heroCanvas|PARTICLES|requestAnimationFrame\(draw\)/);
@@ -24,6 +25,11 @@ test("contact actions have real destinations", () => {
   assert.match(html, /href="mailto:support@honeysleep\.com"/);
   assert.match(html, /href="mailto:support@honeysleep\.com\?subject=Book%20a%2015-minute%20HoneySleep%20support%20call"/);
   assert.doesNotMatch(html, /class="contact-strip__action" href="#"/);
+});
+
+test("support contact callout uses the supplied bedroom render", () => {
+  assert.match(html, /src="\.\/images\/support-still-need-help\.png"/);
+  assert.match(html, /alt="HoneySleep smart mattress cover and bedside companion in a softly lit bedroom"/);
 });
 
 test('support routes retain topic metadata for guided help', () => {

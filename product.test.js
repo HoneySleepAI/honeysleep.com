@@ -12,6 +12,7 @@ const read = (file) => {
 const html = read('product.html');
 const css = read('product.css');
 const script = read('product.js');
+const explorerScript = read('product-explorer.js');
 const packageJson = JSON.parse(read('package.json') || '{}');
 const remoteScriptSources = (markup) => [...markup.matchAll(/<script\b[^>]*\bsrc=(["'])(.*?)\1/gi)]
   .map(([, , source]) => source)
@@ -50,10 +51,10 @@ test('hero leads with compatibility and a local waitlist action', () => {
 
 test('system section explains exactly three physical parts', () => {
   assert.match(html, /class="product-system"/);
-  assert.equal((html.match(/class="product-system__part/g) || []).length, 3);
-  assert.match(html, /Cover — climate, sound and sensing/);
-  assert.match(html, /Hub — local processing and airflow/);
-  assert.match(html, /Companion — bedside control/);
+  assert.doesNotMatch(html, /class="product-explorer__panel"/);
+  assert.match(explorerScript, /Adaptive dual-zone climate/);
+  assert.match(explorerScript, /Quiet, accessory-ready hub/);
+  assert.match(explorerScript, /Personalized sleep companion/);
 });
 
 test('all six product feature chapters remain', () => {
@@ -63,13 +64,69 @@ test('all six product feature chapters remain', () => {
   }
   assert.match(html, /Two sides\. Two climates\./);
   assert.match(html, /Processing stays in the room\./);
-  assert.match(html, /Below 30 dB/);
+  assert.match(html, /30 dB at 1 metre/);
   assert.match(html, /Sound lives in the cover\./);
-  assert.match(html, /Your sleep companion, bedside\./);
-  assert.match(html, /A scheduled hygiene cycle\./);
+  assert.match(html, /Your personalized sleep companion\./);
+  assert.match(html, /wellness guidance shaped by your nightly trends/);
+  assert.match(html, /Temperature · Alarms · Music · Night light/);
+  assert.match(html, /97% mite removal · Scheduled heat cycle/);
 });
 
-test('sensory benefits use exactly four cinematic feature chapters', () => {
+test('interactive system explorer uses the supplied local product renders', () => {
+  assert.equal(packageJson.dependencies?.three, undefined);
+  assert.match(html, /data-product-explorer/);
+  assert.match(html, /src="\.\/product-explorer\.js"/);
+  assert.match(html, /src="\.\/images\/product-angle-perspective\.png"/);
+  assert.doesNotMatch(html, /product-explorer__canvas/);
+  assert.equal((html.match(/data-explorer-part=/g) || []).length, 0);
+  assert.equal((html.match(/data-explorer-hotspot=/g) || []).length, 6);
+  assert.equal((html.match(/data-explorer-view=/g) || []).length, 0);
+  assert.match(explorerScript, /companion: 'perspective'/);
+  assert.match(explorerScript, /climate: 'top'/);
+  assert.match(explorerScript, /wake: 'top'/);
+  assert.match(explorerScript, /textile: 'front'/);
+  assert.match(explorerScript, /hygiene: 'front'/);
+  assert.match(explorerScript, /hub: 'perspective'/);
+  assert.match(explorerScript, /Gentle wake and sleep audio/);
+  assert.match(explorerScript, /Washable, skin-soft cover/);
+  assert.match(explorerScript, /Hygiene and water care/);
+});
+
+test('secondary benefits use two open feature rails before setup', () => {
+  const sectionStart = html.indexOf('<section class="product-details"');
+  const sectionEnd = html.indexOf('<section class="product-setup"');
+  const section = sectionStart > -1 && sectionEnd > sectionStart
+    ? html.slice(sectionStart, sectionEnd)
+    : '';
+  assert.ok(section, 'missing compact secondary-benefits section');
+  assert.ok(html.indexOf('class="product-details"') > html.indexOf('id="product-features"'));
+  assert.ok(html.indexOf('class="product-details"') < html.indexOf('class="product-setup"'));
+  assert.equal((section.match(/class="product-detail-rail"/g) || []).length, 2);
+  assert.equal((section.match(/class="product-detail-rail__item"/g) || []).length, 8);
+  assert.match(section, /Comfort &amp; wake/);
+  assert.match(section, /Care &amp; system/);
+  for (const benefit of [
+    'Gentle vibration wake',
+    'Bedside controls',
+    'Skin-soft cover',
+    'Easy to wash',
+    'Water-care alerts',
+    'Silver-ion water care',
+    'Accessory-ready',
+    'Built-in soundscapes',
+  ]) {
+    assert.match(section, new RegExp(benefit));
+  }
+  assert.doesNotMatch(section, /<table\b|<dl\b|product-card/);
+  assert.match(css, /\.product-detail-rail__items\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\);/s);
+
+  const mobileStart = css.indexOf('@media (max-width: 720px)');
+  const mobileEnd = css.indexOf('@media (max-width: 480px)');
+  const mobileCss = css.slice(mobileStart, mobileEnd);
+  assert.match(mobileCss, /\.product-detail-rail__items\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/s);
+});
+
+test('product showcase uses five cinematic feature chapters', () => {
   const articles = [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)];
   const features = articles
     .map(([, attributes, content]) => {
@@ -94,28 +151,54 @@ test('sensory benefits use exactly four cinematic feature chapters', () => {
   assert.deepEqual(modifiers(byIndex.get('03 / 06')), ['product-feature--cinematic', 'product-feature--cinematic-right']);
   assert.deepEqual(modifiers(byIndex.get('04 / 06')), ['product-feature--cinematic']);
   assert.deepEqual(modifiers(byIndex.get('05 / 06')), ['product-feature--cinematic', 'product-feature--cinematic-right', 'product-feature--companion']);
-  assert.deepEqual(modifiers(byIndex.get('06 / 06')), []);
+  assert.deepEqual(modifiers(byIndex.get('06 / 06')), ['product-feature--cinematic', 'product-feature--mite']);
   assert.match(byIndex.get('01 / 06').content, /Two sides\. Two climates\./);
-  assert.match(byIndex.get('03 / 06').content, /Below 30 dB/);
+  assert.match(byIndex.get('03 / 06').content, /30 dB at 1 metre/);
   assert.match(byIndex.get('04 / 06').content, /Sound lives in the cover\./);
-  assert.match(byIndex.get('05 / 06').content, /Your sleep companion, bedside\./);
+  assert.match(byIndex.get('05 / 06').content, /Your personalized sleep companion\./);
+  assert.match(byIndex.get('06 / 06').content, /97% mite removal · Scheduled heat cycle/);
+  assert.match(byIndex.get('06 / 06').content, /A scheduled heat cycle removes bed mites from the cover automatically\./);
+  assert.doesNotMatch(byIndex.get('06 / 06').content, /product-feature__proof/);
 });
 
 test('sleep companion uses the supplied local reference asset', () => {
-  assert.ok(fs.existsSync(path.join(root, 'images', 'sleep-companion-reference.png')));
-  assert.match(html, /Six connected features/);
-  assert.match(html, /src="\.\/images\/sleep-companion-reference\.png"/);
-  assert.match(html, /alt="HoneySleep Sleep Companion showing sleep data while a person adjusts the bedside display"/);
+  assert.ok(fs.existsSync(path.join(root, 'images', 'bedside-screen.png')));
+  assert.doesNotMatch(html, />Six connected features</);
+  assert.match(html, /src="\.\/images\/bedside-screen\.png"/);
+  assert.match(html, /width="1672"/);
+  assert.match(html, /height="941"/);
+  assert.match(html, /alt="HoneySleep bedside companion displaying sleep insights, dual-zone temperature, music, and night-light controls"/);
   assert.match(html, /Sleep Companion concept · Display under development/);
-  assert.match(html, /adjust temperature, play music, and receive practical health guidance/);
-  assert.match(html, /detects when you wake and glows softly as a night light/);
+  assert.match(html, /wellness guidance shaped by your nightly trends/);
+  assert.match(html, /set alarms, play music, or switch on a soft night light/);
   assert.match(css, /\.product-feature--companion \.product-feature__media/);
   assert.match(css, /\.product-feature--companion \.product-feature__media img/);
 });
 
+test('dual-zone climate chapter uses the supplied local rendering', () => {
+  assert.ok(fs.existsSync(path.join(root, 'images', 'prod_dualtemp.png')));
+  assert.match(html, /src="\.\/images\/prod_dualtemp\.png"/);
+  assert.match(html, /width="1672"/);
+  assert.match(html, /height="941"/);
+  assert.match(html, /Dual-zone climate rendering/);
+});
+
+test('mite-removal chapter uses the supplied local cinematic rendering', () => {
+  assert.ok(fs.existsSync(path.join(root, 'images', 'mite-free-v2.png')));
+  assert.match(html, /src="\.\/images\/mite-free-v2\.png"/);
+  assert.match(html, /width="1536"/);
+  assert.match(html, /height="1024"/);
+  assert.match(html, /alt="Woman checking the HoneySleep cover after its scheduled mite-removal cycle"/);
+  assert.match(html, /Scheduled mite-removal cycle rendering/);
+  assert.doesNotMatch(html, /picsum\.photos\/seed\/mite-free-cover/);
+});
+
 test('cinematic chapters use a full-bleed viewport poster system', () => {
   const ruleBody = (selector) => {
-    const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const escapedSelector = selector
+      .trim()
+      .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/\s+/g, '\\s+');
     const match = css.match(new RegExp(`${escapedSelector}\\s*\\{([^}]*)\\}`));
     assert.ok(match, `missing CSS rule: ${selector}`);
     return match[1];
@@ -142,6 +225,24 @@ test('cinematic chapters use a full-bleed viewport poster system', () => {
 
   const image = ruleBody('.product-feature--cinematic .product-feature__media img');
   assert.match(image, /transform:\s*scale\(1\);/);
+
+  const heading = ruleBody('.product-feature--cinematic .product-feature__copy h3');
+  assert.match(heading, /max-width:\s*14ch;/);
+  assert.match(heading, /font-size:\s*clamp\(2\.8rem,\s*4\.4vw,\s*4\.7rem\);/);
+
+  const body = ruleBody('.product-feature--cinematic .product-feature__copy > p:not(.product-feature__index, .product-feature__proof)');
+  assert.match(body, /max-width:\s*48ch;/);
+  assert.match(body, /font-size:\s*clamp\(0\.98rem,\s*1vw,\s*1\.08rem\);/);
+
+  const labels = ruleBody(`.product-feature--cinematic .product-feature__index,
+.product-feature--cinematic .product-feature__proof`);
+  assert.match(labels, /font-size:\s*0\.7rem;/);
+
+  const miteImage = ruleBody('.product-feature--mite .product-feature__media img');
+  assert.match(miteImage, /object-position:\s*center 48%;/);
+
+  const miteHeading = ruleBody('.product-feature--mite .product-feature__copy h3');
+  assert.match(miteHeading, /text-wrap:\s*wrap;/);
 
   const stableReveal = ruleBody('.product-page.is-reveal-ready .product-feature--cinematic [data-reveal]');
   assert.match(stableReveal, /opacity:\s*1;/);
@@ -316,6 +417,12 @@ test('cinematic chapters keep mobile viewport and reduced-motion fallbacks', () 
   const quietImage = ruleBody(mobileCss, '.product-feature--cinematic .product-feature__media--quiet img');
   assert.match(quietImage, /object-fit:\s*contain;/);
   assert.match(quietImage, /object-position:\s*center 42%;/);
+
+  const mobileHeading = ruleBody(mobileCss, '.product-feature--cinematic .product-feature__copy h3');
+  assert.match(mobileHeading, /font-size:\s*clamp\(2\.3rem,\s*10\.5vw,\s*3\.15rem\);/);
+
+  const mobileMiteImage = ruleBody(mobileCss, '.product-feature--mite .product-feature__media img');
+  assert.match(mobileMiteImage, /object-position:\s*62% center;/);
 
   const reducedCinematic = ruleBody(reducedCss, '.product-page.has-cinematic-scroll .product-feature--cinematic');
   assert.match(reducedCinematic, /min-height:\s*100dvh;/);

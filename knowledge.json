@@ -11,7 +11,7 @@
     "topic": "product",
     "keywords": ["parts", "components", "system", "cover", "hub", "companion", "three", "pieces", "what", "included", "comes", "box"],
     "question": "What components are included with HoneySleep?",
-    "answer": "HoneySleep has three parts: (1) The Cover — fits over your mattress with embedded sensors, heating/cooling, and speakers. (2) The Hub — a small bedside unit with a 1 TOPS processor that runs the sleep model and climate system locally. (3) The Companion — a bedside display for sleep insights, temperature control, music, and a night light."
+    "answer": "HoneySleep has three parts: (1) The Cover — fits over your mattress and provides sensing, heating/cooling, and sound. (2) The Hub — a small bedside unit that supports the climate system and core processing. (3) The Companion — a bedside display for sleep insights, temperature control, music, and a night light."
   },
   {
     "id": "how-it-works",
@@ -28,18 +28,32 @@
     "answer": "Yes. Each side of the bed has an independent climate zone. Your side follows your rhythm, their side follows theirs. The dual-zone system adjusts automatically through the night without any manual switching or negotiation."
   },
   {
+    "id": "manual-temperature-control",
+    "topic": "features",
+    "keywords": ["manual", "temperature", "adjust", "control", "button", "bedside", "companion", "warmer", "cooler", "automatic", "mode"],
+    "question": "Can I adjust the temperature manually?",
+    "answer": "Yes. You can adjust your side from the bedside controls or Sleep Companion, and the change takes effect right away. You can use manual control or let the automatic mode adapt overnight around your comfort preferences."
+  },
+  {
+    "id": "gentle-vibration-wake",
+    "topic": "features",
+    "keywords": ["wake", "alarm", "vibration", "vibrate", "gentle", "silent", "morning"],
+    "question": "Can HoneySleep wake me with vibration?",
+    "answer": "Yes. HoneySleep includes a gentle vibration wake option, so you can wake without relying only on an audible alarm. It is a comfort feature, not a medical function."
+  },
+  {
     "id": "local-processing",
     "topic": "features",
-    "keywords": ["local", "processing", "edge", "ai", "cloud", "offline", "privacy", "data", "rk3562", "processor", "chip", "tops"],
+    "keywords": ["local", "processing", "edge", "ai", "cloud", "offline", "privacy", "data"],
     "question": "Does HoneySleep require the cloud to work?",
-    "answer": "No. The hub runs a local sleep model on an RK3562 processor with 1 TOPS of compute. Core climate adjustments happen on-device. You do not need a cloud connection or a monthly subscription. WiFi is only needed for optional firmware updates."
+    "answer": "No. Core climate adjustments are designed to run on the HoneySleep system without a cloud connection or monthly subscription. Connectivity may be used for optional features and product updates."
   },
   {
     "id": "noise-level",
     "topic": "features",
     "keywords": ["noise", "quiet", "loud", "sound", "decibel", "db", "fan", "whisper", "bedroom", "30db", "30"],
     "question": "How loud is the HoneySleep hub?",
-    "answer": "The hub operates below 30 decibels — quieter than a whisper at normal operating distance. Four internal fans manage airflow around the processor while keeping noise levels suitable for a bedroom."
+    "answer": "The hub is designed for quiet bedroom operation. HoneySleep is still in private preview, so the final verified acoustic specification will be published before general availability."
   },
   {
     "id": "built-in-sound",
@@ -53,7 +67,7 @@
     "topic": "features",
     "keywords": ["companion", "bedside", "display", "screen", "sleep", "data", "insights", "night", "light", "control", "phone"],
     "question": "What does the bedside companion do?",
-    "answer": "The Sleep Companion is a bedside display that shows your sleep data, lets you adjust temperature, play music, and receive practical health guidance — all without reaching for your phone. It detects when you wake and glows softly as a night light. More capabilities are planned over time."
+    "answer": "The Sleep Companion is a bedside display that shows your sleep insights and lets you adjust temperature or play music without reaching for your phone. It also provides a soft night light."
   },
   {
     "id": "hygiene-cycle",
@@ -123,7 +137,7 @@
     "topic": "warranty",
     "keywords": ["warranty", "coverage", "covered", "2", "year", "defect", "replace", "component", "what", "guarantee"],
     "question": "What does the warranty cover?",
-    "answer": "Every component is covered against defects for 2 years from delivery: the smart cover (fabric, sensors, speakers, heating/cooling elements), hub (processor, fans, power regulation), companion (touch surface, display, wireless module), and all cables and the power adapter. This applies to the original purchaser only."
+    "answer": "The smart cover, hub, companion, cables, and power adapter are covered against defects for 2 years from delivery. This applies to the original purchaser only."
   },
   {
     "id": "warranty-claim",
@@ -144,7 +158,7 @@
     "topic": "privacy",
     "keywords": ["privacy", "data", "sleep", "personal", "sell", "share", "upload", "cloud", "security", "who", "sees", "safe"],
     "question": "What happens to my sleep data?",
-    "answer": "Your sleep data stays on the device by default — by architecture, not by promise. Nothing is uploaded unless you explicitly opt in. You control your data always. Even during a warranty claim, we diagnose hardware issues from the symptoms you describe, not from your sleep logs. There is nothing to leak, nothing to sell, and nothing to subpoena."
+    "answer": "Core sleep history and processing stay on the device by default. Optional sharing or connected features are separate choices that you control. HoneySleep does not require access to your sleep logs to begin a hardware support or warranty request."
   },
   {
     "id": "hsa-fsa",

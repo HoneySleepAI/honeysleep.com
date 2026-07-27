@@ -18,8 +18,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./top-ribbon.js" defer></script>
   </head>
-  <body>
+  <body class="support-subpage">
     <a href="#warranty-content" class="skip-link">Skip to content</a>
 
     <!-- Nav Ribbon -->
@@ -27,10 +28,28 @@
       <a class="brand" href="./index.html#hero" aria-label="HoneySleep home">
         <span class="brand__text">HoneySleep</span>
       </a>
-      <nav class="nav-links" aria-label="Site pages">
+      <button class="support-nav-toggle" type="button" aria-expanded="false" aria-controls="supportSubpageNav" aria-label="Open navigation" data-ribbon-nav-toggle>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="supportSubpageNav" aria-label="Site pages">
         <a class="nav-link" href="./product.html">Product</a>
-        <a class="nav-link nav-link--active" href="./support.html">Support</a>
-        <a class="nav-link" href="./blogs.html">Blogs</a>
+        <div class="nav-item nav-item--has-submenu">
+          <a class="nav-link nav-link--active" href="./support.html">Support</a>
+          <div class="nav-dropdown">
+            <a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a>
+            <a class="nav-dropdown__link" href="./support-returns.html">Returns</a>
+            <a class="nav-dropdown__link" href="./support-warranty.html" aria-current="page">Warranty</a>
+          </div>
+        </div>
+        <div class="nav-item nav-item--has-submenu">
+          <a class="nav-link" href="./blogs.html">Blogs</a>
+          <div class="nav-dropdown">
+            <a class="nav-dropdown__link" href="./blogs.html">Latest</a>
+            <a class="nav-dropdown__link" href="./blogs-science.html">Sleep Science</a>
+            <a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a>
+          </div>
+        </div>
         <a class="nav-link" href="./about.html">About</a>
       </nav>
     </header>
@@ -250,6 +269,7 @@
         });
       })();
     </script>
+    <script src="./ribbon-nav.js" defer></script>
     <script src="./chat-widget.js" defer></script>
   </body>
 </html>
