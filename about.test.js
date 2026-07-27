@@ -94,4 +94,6 @@ test('responsive styling prevents clipped content and respects motion preference
   assert.match(css, /\.about-navigation\.is-open/);
   assert.match(css, /overflow-wrap:\s*anywhere/);
   assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /\.about-page\s+\.about-footer\s+\.waitlist__success:not\(\[hidden\]\)\s*\{\s*display:\s*block;/);
+  assert.match(css, /\.about-page\s+\.about-footer\s+\.waitlist__error:not\(\[hidden\]\)\s*\{\s*display:\s*block;/);
 });

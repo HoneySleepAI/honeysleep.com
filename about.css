@@ -603,6 +603,14 @@ body.about-page {
   color: #ff9e86;
 }
 
+.about-page .about-footer .waitlist__success:not([hidden]) {
+  display: block;
+}
+
+.about-page .about-footer .waitlist__error:not([hidden]) {
+  display: block;
+}
+
 .about-footer {
   padding: 64px 0 40px;
   border-top: 1px solid var(--about-line);
