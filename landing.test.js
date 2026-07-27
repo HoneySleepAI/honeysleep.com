@@ -81,7 +81,7 @@ test('landing proof section layers human, scientific, and inspectable evidence',
   assert.equal(ledgerItems.length, 3);
   assert.match(evidenceHtml, /Proof, from the bedroom to the lab\./);
   assert.match(evidenceHtml, /Real sleepers · Independent experts · Open methods/);
-  assert.match(evidenceHtml, /See what changes for real sleepers/);
+  assert.match(evidenceHtml, /See what changes for real sleepers, understand why temperature matters, and inspect the methods and sources behind every product claim\./);
   assert.match(evidenceHtml, /Beta sleeper stories/);
   assert.match(evidenceHtml, /Why temperature shapes sleep/);
   assert.match(evidenceHtml, /Prototype testing/);
@@ -97,17 +97,19 @@ test('landing proof section uses honest launch states and valid destinations', (
   const sleeperStory = storyPanels.find((story) => /Beta sleeper stories/.test(story.source));
   const scienceStory = storyPanels.find((story) => /Why temperature shapes sleep/.test(story.source));
 
-  assert.match(evidenceHtml, /Stories coming soon/);
   assert.match(evidenceHtml, /Testing report in preparation/);
   assert.ok(sleeperStory, 'Expected a Beta sleeper stories evidence story.');
   assert.equal(sleeperStory.tagName, 'article');
+  assert.match(sleeperStory.source, /Stories coming soon/);
+  assert.doesNotMatch(sleeperStory.source, /<(?:a|button|video)\b/i);
+  assert.doesNotMatch(sleeperStory.source, /\b(?:class|aria-label)\s*=\s*["'][^"']*(?<![A-Za-z0-9])(?:play(?:[-_\s]?control)?|playback|media-control)\b[^"']*["']/i);
   assert.ok(scienceStory, 'Expected a Why temperature shapes sleep evidence story.');
   assert.equal(scienceStory.tagName, 'a');
   assert.match(scienceStory.openingTag, /\bhref\s*=\s*["']\.\/blog-article\.html["']/);
   assert.match(ledgerHtml, /href="\.\/product\.html#product-features"/);
   assert.match(ledgerHtml, /href="\.\/blogs-science\.html"/);
   assert.doesNotMatch(evidenceHtml, /98%|Stanford|Dr\. Sarah Lin|James K\./);
-  assert.doesNotMatch(evidenceHtml, /href="#"/);
+  assert.doesNotMatch(evidenceHtml, /\bhref\s*=\s*["']#["']/i);
   assert.doesNotMatch(evidenceHtml, /[\u2013\u2014]/);
 
   for (const destination of ['blog-article.html', 'product.html', 'blogs-science.html']) {

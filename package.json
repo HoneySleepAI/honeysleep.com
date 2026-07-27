@@ -5,7 +5,7 @@
   "description": "HoneySleep — Private Preview Site",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test about.test.js blog.test.js chat-widget.test.js knowledge.test.js landing.test.js navigation.test.js product.test.js support.test.js"
+    "test": "node --test"
   },
   "dependencies": {
     "express": "^4.21.0",
