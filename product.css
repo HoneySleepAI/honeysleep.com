@@ -867,6 +867,12 @@
   background: var(--product-bg);
 }
 
+.product-cinematic-runway.is-cinematic-ready:not(.is-cinematic-active) .product-cinematic-stage {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .product-cinematic-runway.is-cinematic-ready .product-feature--cinematic {
   position: absolute;
   inset: 0;

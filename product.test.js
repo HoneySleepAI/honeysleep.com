@@ -502,9 +502,8 @@ test('cinematic controller uses one solo timeline and one shared sequence timeli
   assert.match(controller, /const createSequenceController =/);
   assert.equal((controller.match(/gsap\.timeline\(/g) || []).length, 2);
   assert.match(controller, /scrub:\s*0\.65/g);
-  assert.match(controller, /start:\s*\(\) => `top top\+=\$\{getRibbonHeight\(\)\}`/);
-  assert.match(controller, /end:\s*'bottom bottom'/);
-  assert.doesNotMatch(controller, /start:\s*'top bottom'/);
+  assert.equal((controller.match(/start:\s*\(\) => `top top\+=\$\{getRibbonHeight\(\)\}`/g) || []).length, 2);
+  assert.equal((controller.match(/end:\s*'bottom bottom'/g) || []).length, 2);
   assert.doesNotMatch(script, /addEventListener\(['"]scroll['"]/);
   assert.doesNotMatch(script, /requestAnimationFrame/);
 });
@@ -527,6 +526,29 @@ test('cinematic setup validates and activates each runway independently', () => 
   assert.match(script, /cinematicControllers\.push\(createSoloController/);
   assert.match(script, /cinematicControllers\.push\(createSequenceController/);
   assert.match(script, /context\.revert\(\)/);
+});
+
+test('cinematic stages clear whenever their runways are inactive', () => {
+  const inactiveStage = css.match(
+    /\.product-cinematic-runway\.is-cinematic-ready:not\(\.is-cinematic-active\) \.product-cinematic-stage\s*\{([^}]*)\}/
+  );
+  const controllerStart = script.indexOf('const setupCinematicScroll = async () => {');
+  const controllerEnd = script.indexOf("const form = document.getElementById('product-waitlist-form');");
+  const controller = script.slice(controllerStart, controllerEnd);
+
+  assert.ok(inactiveStage, 'missing inactive cinematic stage gate');
+  assert.match(inactiveStage[1], /opacity:\s*0;/);
+  assert.match(inactiveStage[1], /visibility:\s*hidden;/);
+  assert.match(inactiveStage[1], /pointer-events:\s*none;/);
+  assert.match(script, /const setRunwayActive = \(runway, isActive\) =>/);
+  assert.match(controller, /const createRunwayVisibilityTrigger = \(runway\) => ScrollTrigger\.create\(\{/);
+  assert.match(controller, /start:\s*'top bottom'/);
+  assert.match(controller, /end:\s*'bottom top'/);
+  assert.match(controller, /onEnter:\s*\(\) => setRunwayActive\(runway, true\)/);
+  assert.match(controller, /onEnterBack:\s*\(\) => setRunwayActive\(runway, true\)/);
+  assert.match(controller, /onLeave:\s*\(\) => setRunwayActive\(runway, false\)/);
+  assert.match(controller, /onLeaveBack:\s*\(\) => setRunwayActive\(runway, false\)/);
+  assert.equal((controller.match(/createRunwayVisibilityTrigger\(runway\);/g) || []).length, 2);
 });
 
 test('cinematic rendering notes follow each scene visibility window', () => {

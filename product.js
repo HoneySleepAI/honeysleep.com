@@ -87,9 +87,14 @@
       : [];
   };
 
+  const setRunwayActive = (runway, isActive) => {
+    runway?.classList.toggle('is-cinematic-active', isActive);
+  };
+
   const cleanupCinematicScroll = () => {
     cinematicControllers.forEach(({ context, runway }) => {
       context.revert();
+      runway.classList.remove('is-cinematic-active');
       runway.classList.remove('is-cinematic-ready');
     });
     cinematicControllers = [];
@@ -124,9 +129,20 @@
         const soloTargets = getSceneTargets(soloRunway);
         const sequenceTargets = getSceneTargets(sequenceRunway);
 
+        const createRunwayVisibilityTrigger = (runway) => ScrollTrigger.create({
+          trigger: runway,
+          start: 'top bottom',
+          end: 'bottom top',
+          onEnter: () => setRunwayActive(runway, true),
+          onEnterBack: () => setRunwayActive(runway, true),
+          onLeave: () => setRunwayActive(runway, false),
+          onLeaveBack: () => setRunwayActive(runway, false)
+        });
+
         const createSoloController = (runway, target) => {
           let timeline;
           const context = gsap.context(() => {
+            createRunwayVisibilityTrigger(runway);
             timeline = gsap.timeline({
               scrollTrigger: {
                 id: 'product-cinematic-solo',
@@ -162,6 +178,7 @@
           const heroHoldEnd = 0.78;
 
           const context = gsap.context(() => {
+            createRunwayVisibilityTrigger(runway);
             gsap.set(targets.map(({ scene }) => scene), { autoAlpha: 0 });
             timeline = gsap.timeline({
               scrollTrigger: {
