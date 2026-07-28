@@ -62,3 +62,20 @@ test('primary ribbons switch to a light palette after scrolling', () => {
   assert.match(css, /\.top-ribbon\.top-ribbon--scrolled\s*\{[^}]*background:\s*rgba\(246, 246, 242, 0\.94\)/s);
   assert.match(css, /\.top-ribbon--scrolled \.brand__text\s*\{[^}]*color:\s*#111517/s);
 });
+
+test('primary ribbons share compact dimensions and a visible blurred edge', () => {
+  const sharedCss = fs.readFileSync('styles.css', 'utf8');
+  const landingCss = fs.readFileSync('landing.css', 'utf8');
+  const productCss = fs.readFileSync('product.css', 'utf8');
+
+  assert.match(sharedCss, /\.top-ribbon\s*\{[^}]*min-height:\s*66px;[^}]*padding:\s*7px clamp\(20px,\s*4vw,\s*64px\);/s);
+  assert.match(sharedCss, /\.top-ribbon::after\s*\{[^}]*bottom:\s*-5px;[^}]*height:\s*9px;[^}]*filter:\s*blur\(3px\);/s);
+  assert.match(sharedCss, /\.support-page \.top-ribbon,\s*\.support-subpage \.top-ribbon\s*\{[^}]*width:\s*100%;[^}]*min-height:\s*66px;[^}]*1120px/s);
+  assert.match(sharedCss, /@media \(max-width:\s*720px\)[\s\S]*?\.top-ribbon\s*\{[^}]*min-height:\s*58px;[^}]*padding:\s*6px 16px;/s);
+
+  assert.match(landingCss, /\.landing-page \.top-ribbon\s*\{[^}]*min-height:\s*66px;[^}]*padding:\s*7px max\(24px,\s*calc\(\(100% - 1120px\) \/ 2\)\);/s);
+  assert.match(landingCss, /@media \(max-width:\s*760px\)[\s\S]*?\.landing-page \.top-ribbon\s*\{[^}]*min-height:\s*58px;[^}]*padding:\s*6px 16px;/s);
+
+  assert.match(productCss, /\.product-page \.product-ribbon\s*\{[^}]*padding-inline:\s*max\(24px,\s*calc\(\(100% - 1120px\) \/ 2\)\);/s);
+  assert.match(productCss, /@media \(max-width:\s*720px\)[\s\S]*?\.product-page \.product-ribbon\s*\{[^}]*min-height:\s*58px;[^}]*padding:\s*6px 16px;/s);
+});

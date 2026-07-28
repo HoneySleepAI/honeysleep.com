@@ -70,11 +70,11 @@ body::after {
   display: flex; align-items: center; justify-content: space-between;
   gap: 28px;
   width: 100%;
-  min-height: 72px;
-  padding: 10px clamp(20px, 4vw, 64px);
+  min-height: 66px;
+  padding: 7px clamp(20px, 4vw, 64px);
   background: rgba(15, 15, 18, 0.75);
   border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 0;
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
@@ -88,6 +88,20 @@ body::after {
     color 0.35s var(--ease-out);
 }
 
+.top-ribbon::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 9px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.14), transparent 72%);
+  filter: blur(3px);
+  opacity: 0.78;
+  transition: background-color 0.35s var(--ease-out), opacity 0.35s var(--ease-out);
+}
+
 .top-ribbon:hover {
   border-color: rgba(255, 255, 255, 0.16);
 }
@@ -98,6 +112,11 @@ body .top-ribbon.top-ribbon--scrolled {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.7) inset,
     0 12px 34px rgba(7, 10, 12, 0.14);
+}
+
+body .top-ribbon.top-ribbon--scrolled::after {
+  background: linear-gradient(to bottom, rgba(13, 18, 20, 0.2), transparent 72%);
+  opacity: 0.68;
 }
 
 .top-ribbon--scrolled .brand__text {
@@ -1649,7 +1668,7 @@ a.support-contact-card:hover {
 
   .top-ribbon {
     top: 0; width: 100%; gap: 14px;
-    min-height: 64px; padding: 8px 16px;
+    min-height: 58px; padding: 6px 16px;
     border-radius: 0;
   }
 
@@ -2058,6 +2077,13 @@ a.support-contact-card:hover {
   --support-ink: #101412;
   --support-paper: #e8ebe5;
   --support-shell: min(1160px, calc(100% - 48px));
+}
+
+.support-page .top-ribbon,
+.support-subpage .top-ribbon {
+  width: 100%;
+  min-height: 66px;
+  padding: 7px max(24px, calc((100% - 1120px) / 2));
 }
 
 .support-page #support-content {
@@ -3372,8 +3398,11 @@ a.support-contact-card:hover {
     --support-shell: calc(100% - 36px);
   }
 
-  .support-page .top-ribbon {
+  .support-page .top-ribbon,
+  .support-subpage .top-ribbon {
     align-items: center;
+    min-height: 58px;
+    padding: 6px 16px;
     overflow: visible;
   }
 

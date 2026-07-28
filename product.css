@@ -57,7 +57,7 @@
 
 .product-page .product-ribbon {
   width: 100%;
-  padding-inline: max(24px, 14vw);
+  padding-inline: max(24px, calc((100% - 1120px) / 2));
   background: rgba(10, 13, 13, 0.82);
   border-bottom-color: var(--product-line);
   box-shadow:
@@ -1676,8 +1676,8 @@
   .product-page .product-ribbon {
     top: 0;
     width: 100%;
-    min-height: 64px;
-    padding: 8px 16px;
+    min-height: 58px;
+    padding: 6px 16px;
     overflow: visible;
   }
 

@@ -149,7 +149,10 @@ test('landing proof section uses honest launch states and valid destinations', (
   assert.ok(localProcessingFeature, 'Expected the local-processing product feature to exist.');
   assert.equal(localProcessingFeature.tagName, 'article');
   assert.match(localProcessingFeature.openingTag, /\bid="local-processing"/);
-  assert.match(localProcessingFeature.source, /The hub runs the sleep model locally by default, so core adjustments do not depend on a cloud connection or a monthly service\./);
+  assert.match(
+    localProcessingFeature.source,
+    /Powered by an on-device processor, our hub handles all sleep data locally\. Enjoy total data privacy, reliable offline functionality, and full core features without a monthly fee\./
+  );
 });
 
 test('waitlist integration and accessible navigation remain intact', () => {

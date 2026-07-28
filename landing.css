@@ -62,8 +62,8 @@
 .landing-page .top-ribbon {
   top: 0;
   width: 100%;
-  min-height: 72px;
-  padding: 9px max(24px, calc((100% - 1120px) / 2));
+  min-height: 66px;
+  padding: 7px max(24px, calc((100% - 1120px) / 2));
   background: rgba(9, 12, 18, 0.76);
   border-bottom-color: rgba(255, 255, 255, 0.13);
   box-shadow:
@@ -1099,8 +1099,8 @@
   .landing-page .top-ribbon {
     top: 0;
     width: 100%;
-    min-height: 64px;
-    padding: 7px 16px;
+    min-height: 58px;
+    padding: 6px 16px;
     overflow: visible;
   }
 
