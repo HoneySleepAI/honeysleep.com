@@ -848,12 +848,8 @@
   gap: 0;
 }
 
-.product-cinematic-runway--solo.is-cinematic-ready {
-  min-height: 200dvh;
-}
-
 .product-cinematic-runway--sequence.is-cinematic-ready {
-  min-height: 480dvh;
+  min-height: 365dvh;
 }
 
 .product-cinematic-runway.is-cinematic-ready .product-cinematic-stage {
@@ -1882,12 +1878,8 @@
     gap: 0;
   }
 
-  .product-cinematic-runway--solo.is-cinematic-ready {
-    min-height: 175svh;
-  }
-
   .product-cinematic-runway--sequence.is-cinematic-ready {
-    min-height: 420svh;
+    min-height: 325svh;
   }
 
   .product-cinematic-runway.is-cinematic-ready .product-cinematic-stage {

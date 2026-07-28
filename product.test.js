@@ -306,14 +306,13 @@ test('enhanced cinematic stages are sticky and bounded by their runways', () => 
   assert.doesNotMatch(css, /\.product-feature--cinematic::before\s*\{/);
   assert.doesNotMatch(css, /\.product-feature--cinematic::after\s*\{/);
 
-  const solo = ruleBody('.product-cinematic-runway--solo.is-cinematic-ready');
   const sequence = ruleBody('.product-cinematic-runway--sequence.is-cinematic-ready');
   const stage = ruleBody('.product-cinematic-runway.is-cinematic-ready .product-cinematic-stage');
   const scene = ruleBody('.product-cinematic-runway.is-cinematic-ready .product-feature--cinematic');
   const inner = ruleBody('.product-cinematic-runway.is-cinematic-ready .product-feature--cinematic .product-feature__inner');
 
-  assert.match(solo, /min-height:\s*200dvh;/);
-  assert.match(sequence, /min-height:\s*480dvh;/);
+  assert.doesNotMatch(css, /\.product-cinematic-runway--solo\.is-cinematic-ready\s*\{/);
+  assert.match(sequence, /min-height:\s*365dvh;/);
   assert.match(stage, /position:\s*sticky;/);
   assert.match(stage, /top:\s*var\(--product-ribbon-height,\s*66px\);/);
   assert.match(stage, /height:\s*calc\(100dvh - var\(--product-ribbon-height,\s*66px\)\);/);
@@ -393,10 +392,9 @@ test('cinematic chapters keep mobile viewport and reduced-motion fallbacks', () 
   assert.match(cinematic, /min-height:\s*100svh;/);
   assert.match(cinematic, /padding:\s*0;/);
 
-  const soloRunway = ruleBody(mobileCss, '.product-cinematic-runway--solo.is-cinematic-ready');
   const sequenceRunway = ruleBody(mobileCss, '.product-cinematic-runway--sequence.is-cinematic-ready');
-  assert.match(soloRunway, /min-height:\s*175svh;/);
-  assert.match(sequenceRunway, /min-height:\s*420svh;/);
+  assert.doesNotMatch(mobileCss, /\.product-cinematic-runway--solo\.is-cinematic-ready\s*\{/);
+  assert.match(sequenceRunway, /min-height:\s*325svh;/);
 
   const mobileStage = ruleBody(mobileCss, '.product-cinematic-runway.is-cinematic-ready .product-cinematic-stage');
   assert.match(mobileStage, /top:\s*var\(--product-ribbon-height,\s*58px\);/);
@@ -486,7 +484,7 @@ test('legacy scroll sequence and dead links are removed', () => {
   assert.match(html, /href="\.\/support-warranty\.html#privacy">Privacy Policy<\/a>/);
 });
 
-test('cinematic controller uses one solo timeline and one shared sequence timeline', () => {
+test('cinematic controller enhances only the shared sequence timeline', () => {
   const controllerStart = script.indexOf('const setupCinematicScroll = async () => {');
   const controllerEnd = script.indexOf("const form = document.getElementById('product-waitlist-form');");
   assert.notEqual(controllerStart, -1, 'missing cinematic scroll controller');
@@ -496,14 +494,15 @@ test('cinematic controller uses one solo timeline and one shared sequence timeli
   assert.match(script, /import\(['"]\.\/node_modules\/gsap\/index\.js['"]\)/);
   assert.match(script, /import\(['"]\.\/node_modules\/gsap\/ScrollTrigger\.js['"]\)/);
   assert.match(script, /gsap\.registerPlugin\(ScrollTrigger\)/);
-  assert.match(controller, /querySelector\('\[data-cinematic-runway="solo"\]'\)/);
+  assert.doesNotMatch(controller, /querySelector\('\[data-cinematic-runway="solo"\]'\)/);
   assert.match(controller, /querySelector\('\[data-cinematic-runway="sequence"\]'\)/);
-  assert.match(controller, /const createSoloController =/);
+  assert.doesNotMatch(controller, /const createSoloController =/);
   assert.match(controller, /const createSequenceController =/);
-  assert.equal((controller.match(/gsap\.timeline\(/g) || []).length, 2);
-  assert.match(controller, /scrub:\s*0\.65/g);
-  assert.equal((controller.match(/start:\s*\(\) => `top top\+=\$\{getRibbonHeight\(\)\}`/g) || []).length, 2);
-  assert.equal((controller.match(/end:\s*'bottom bottom'/g) || []).length, 2);
+  assert.equal((controller.match(/gsap\.timeline\(/g) || []).length, 1);
+  assert.equal((controller.match(/scrub:\s*0\.65/g) || []).length, 1);
+  assert.equal((controller.match(/start:\s*\(\) => `top top\+=\$\{getRibbonHeight\(\)\}`/g) || []).length, 1);
+  assert.equal((controller.match(/end:\s*'bottom bottom'/g) || []).length, 1);
+  assert.doesNotMatch(controller, /product-cinematic-solo/);
   assert.doesNotMatch(script, /addEventListener\(['"]scroll['"]/);
   assert.doesNotMatch(script, /requestAnimationFrame/);
 });
@@ -518,12 +517,12 @@ test('shared sequence gives 30 dB a complete hold before scene 04', () => {
   assert.match(script, /duration:\s*0\.54/);
 });
 
-test('cinematic setup validates and activates each runway independently', () => {
+test('cinematic setup validates and activates only the sequence runway', () => {
   assert.match(script, /const getSceneTargets = \(runway\) =>/);
   assert.match(script, /return targets\.length && targets\.every/);
   assert.match(script, /runway\.classList\.add\('is-cinematic-ready'\)/);
   assert.match(script, /runway\.classList\.remove\('is-cinematic-ready'\)/);
-  assert.match(script, /cinematicControllers\.push\(createSoloController/);
+  assert.doesNotMatch(script, /createSoloController/);
   assert.match(script, /cinematicControllers\.push\(createSequenceController/);
   assert.match(script, /context\.revert\(\)/);
 });
@@ -548,7 +547,15 @@ test('cinematic stages clear whenever their runways are inactive', () => {
   assert.match(controller, /onEnterBack:\s*\(\) => setRunwayActive\(runway, true\)/);
   assert.match(controller, /onLeave:\s*\(\) => setRunwayActive\(runway, false\)/);
   assert.match(controller, /onLeaveBack:\s*\(\) => setRunwayActive\(runway, false\)/);
-  assert.equal((controller.match(/createRunwayVisibilityTrigger\(runway\);/g) || []).length, 2);
+  assert.equal((controller.match(/createRunwayVisibilityTrigger\(runway\);/g) || []).length, 1);
+});
+
+test('first cinematic feature remains a natural full-screen section', () => {
+  assert.match(html, /data-cinematic-runway="solo"[\s\S]*?data-cinematic-scene/);
+  assert.match(css, /\.product-feature--cinematic\s*\{[^}]*min-height:\s*100dvh;/s);
+  assert.doesNotMatch(css, /\.product-cinematic-runway--solo\.is-cinematic-ready\s*\{/);
+  assert.doesNotMatch(script, /product-cinematic-solo/);
+  assert.doesNotMatch(script, /createSoloController/);
 });
 
 test('cinematic rendering notes follow each scene visibility window', () => {

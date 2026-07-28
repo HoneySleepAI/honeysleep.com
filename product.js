@@ -124,9 +124,7 @@
 
         gsap.registerPlugin(ScrollTrigger);
 
-        const soloRunway = page.querySelector('[data-cinematic-runway="solo"]');
         const sequenceRunway = page.querySelector('[data-cinematic-runway="sequence"]');
-        const soloTargets = getSceneTargets(soloRunway);
         const sequenceTargets = getSceneTargets(sequenceRunway);
 
         const createRunwayVisibilityTrigger = (runway) => ScrollTrigger.create({
@@ -138,38 +136,6 @@
           onLeave: () => setRunwayActive(runway, false),
           onLeaveBack: () => setRunwayActive(runway, false)
         });
-
-        const createSoloController = (runway, target) => {
-          let timeline;
-          const context = gsap.context(() => {
-            createRunwayVisibilityTrigger(runway);
-            timeline = gsap.timeline({
-              scrollTrigger: {
-                id: 'product-cinematic-solo',
-                trigger: runway,
-                start: () => `top top+=${getRibbonHeight()}`,
-                end: 'bottom bottom',
-                scrub: 0.65,
-                invalidateOnRefresh: true
-              }
-            });
-
-            timeline
-              .fromTo(target.media, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18, ease: 'none' }, 0)
-              .fromTo(target.image, { scale: 1.025 }, { scale: 1, duration: 0.18, ease: 'none' }, 0)
-              .fromTo(target.copy, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.16, ease: 'none' }, 0.12)
-              .fromTo(target.note, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16, ease: 'none' }, 0.12)
-              .to(target.copy, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'none' }, 0.28)
-              .to(target.note, { autoAlpha: 1, duration: 0.5, ease: 'none' }, 0.28)
-              .to(target.copy, { autoAlpha: 0, y: -16, duration: 0.16, ease: 'none' }, 0.78)
-              .to(target.note, { autoAlpha: 0, duration: 0.16, ease: 'none' }, 0.78)
-              .to(target.media, { autoAlpha: 0, duration: 0.18, ease: 'none' }, 0.82)
-              .to(target.image, { scale: 1.005, duration: 0.18, ease: 'none' }, 0.82);
-          }, runway);
-
-          runway.classList.add('is-cinematic-ready');
-          return { context, runway, timeline };
-        };
 
         const createSequenceController = (runway, targets) => {
           let timeline;
@@ -216,15 +182,6 @@
         };
 
         syncRibbonHeight();
-
-        if (soloRunway && soloTargets.length === 1) {
-          try {
-            cinematicControllers.push(createSoloController(soloRunway, soloTargets[0]));
-          } catch (error) {
-            soloRunway.classList.remove('is-cinematic-ready');
-            console.warn('Solo cinematic runway unavailable.', error);
-          }
-        }
 
         if (sequenceRunway && sequenceTargets.length === 4) {
           try {
