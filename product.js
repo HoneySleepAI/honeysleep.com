@@ -59,35 +59,54 @@
     editorialRevealItems.forEach((item) => revealObserver.observe(item));
   }
 
-  let cinematicContext = null;
+  const ribbon = document.querySelector('.product-ribbon');
+  let cinematicControllers = [];
   let cinematicSetupPromise = null;
   let cinematicPageActive = true;
+  let ribbonObserver = null;
 
-  const cleanupCinematicScroll = () => {
-    if (cinematicContext) {
-      cinematicContext.revert();
-      cinematicContext = null;
-    }
-    if (page) page.classList.remove('has-cinematic-scroll');
+  const getRibbonHeight = () => Math.ceil(ribbon?.getBoundingClientRect().height || 0);
+
+  const syncRibbonHeight = () => {
+    if (!page) return;
+    const height = getRibbonHeight();
+    if (height > 0) page.style.setProperty('--product-ribbon-height', `${height}px`);
   };
 
-  const setupCinematicScroll = async () => {
-    const scenes = page
-      ? [...page.querySelectorAll('.product-feature--cinematic')]
-      : [];
-
-    if (reducedMotion || !page || !scenes.length) return;
-    if (cinematicContext) return;
-    if (cinematicSetupPromise) return cinematicSetupPromise;
-
-    const sceneTargets = scenes.map((scene) => {
+  const getSceneTargets = (runway) => {
+    if (!runway) return [];
+    const targets = [...runway.querySelectorAll('[data-cinematic-scene]')].map((scene) => {
       const media = scene.querySelector('.product-feature__media');
       const image = media?.querySelector('img');
       const copy = scene.querySelector('.product-feature__copy');
       const note = scene.querySelector('.product-media-note');
       return { scene, media, image, copy, note };
     });
-    if (sceneTargets.some(({ media, image, copy, note }) => !media || !image || !copy || !note)) return;
+    return targets.length && targets.every(({ media, image, copy, note }) => media && image && copy && note)
+      ? targets
+      : [];
+  };
+
+  const cleanupCinematicScroll = () => {
+    cinematicControllers.forEach(({ context, runway }) => {
+      context.revert();
+      runway.classList.remove('is-cinematic-ready');
+    });
+    cinematicControllers = [];
+    if (ribbonObserver) {
+      ribbonObserver.disconnect();
+      ribbonObserver = null;
+    }
+    if (page) {
+      page.classList.remove('has-cinematic-scroll');
+      page.style.removeProperty('--product-ribbon-height');
+    }
+  };
+
+  const setupCinematicScroll = async () => {
+    if (reducedMotion || !page) return;
+    if (cinematicControllers.length) return;
+    if (cinematicSetupPromise) return cinematicSetupPromise;
 
     cinematicSetupPromise = (async () => {
       try {
@@ -99,69 +118,117 @@
         if (!cinematicPageActive) return;
 
         gsap.registerPlugin(ScrollTrigger);
-        cinematicContext = gsap.context(() => {}, page);
-        page.classList.add('has-cinematic-scroll');
 
-        let contextError = null;
-        cinematicContext.add(() => {
-          try {
-            sceneTargets.forEach(({ scene, media, image, copy, note }, index) => {
-              const copyEntryPosition = 0.04;
-              const copyHoldPosition = 0.18;
-              const copyHoldDuration = 0.60;
+        const soloRunway = page.querySelector('[data-cinematic-runway="solo"]');
+        const sequenceRunway = page.querySelector('[data-cinematic-runway="sequence"]');
+        const soloTargets = getSceneTargets(soloRunway);
+        const sequenceTargets = getSceneTargets(sequenceRunway);
 
-              const timeline = gsap.timeline({
-                scrollTrigger: {
-                  id: `product-cinematic-${index + 1}`,
-                  trigger: scene,
-                  start: 'top bottom',
-                  end: 'bottom top',
-                  scrub: 0.35,
-                  invalidateOnRefresh: true
-                }
-              });
+        const createSoloController = (runway, target) => {
+          let timeline;
+          const context = gsap.context(() => {
+            timeline = gsap.timeline({
+              scrollTrigger: {
+                id: 'product-cinematic-solo',
+                trigger: runway,
+                start: () => `top top+=${getRibbonHeight()}`,
+                end: 'bottom bottom',
+                scrub: 0.65,
+                invalidateOnRefresh: true
+              }
+            });
+
+            timeline
+              .fromTo(target.media, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18, ease: 'none' }, 0)
+              .fromTo(target.image, { scale: 1.025 }, { scale: 1, duration: 0.18, ease: 'none' }, 0)
+              .fromTo(target.copy, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.16, ease: 'none' }, 0.12)
+              .fromTo(target.note, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16, ease: 'none' }, 0.12)
+              .to(target.copy, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'none' }, 0.28)
+              .to(target.note, { autoAlpha: 1, duration: 0.5, ease: 'none' }, 0.28)
+              .to(target.copy, { autoAlpha: 0, y: -16, duration: 0.16, ease: 'none' }, 0.78)
+              .to(target.note, { autoAlpha: 0, duration: 0.16, ease: 'none' }, 0.78)
+              .to(target.media, { autoAlpha: 0, duration: 0.18, ease: 'none' }, 0.82)
+              .to(target.image, { scale: 1.005, duration: 0.18, ease: 'none' }, 0.82);
+          }, runway);
+
+          runway.classList.add('is-cinematic-ready');
+          return { context, runway, timeline };
+        };
+
+        const createSequenceController = (runway, targets) => {
+          let timeline;
+          const sceneStep = 1;
+          const transitionDuration = 0.22;
+          const heroHoldEnd = 0.78;
+
+          const context = gsap.context(() => {
+            gsap.set(targets.map(({ scene }) => scene), { autoAlpha: 0 });
+            timeline = gsap.timeline({
+              scrollTrigger: {
+                id: 'product-cinematic-sequence',
+                trigger: runway,
+                start: () => `top top+=${getRibbonHeight()}`,
+                end: 'bottom bottom',
+                scrub: 0.65,
+                invalidateOnRefresh: true
+              }
+            });
+
+            targets.forEach((target, index) => {
+              const sceneStart = index * sceneStep;
+              const entryStart = index === 0 ? 0 : sceneStart - transitionDuration;
+              const copyStart = sceneStart + 0.08;
+              const exitStart = sceneStart + heroHoldEnd;
 
               timeline
-                .fromTo(
-                  media,
-                  { autoAlpha: 0 },
-                  { autoAlpha: 1, duration: 0.18, ease: 'none' },
-                  0
-                )
-                .fromTo(
-                  image,
-                  { scale: 1.025 },
-                  { scale: 1, duration: 0.18, ease: 'none' },
-                  0
-                )
-                .fromTo(
-                  copy,
-                  { autoAlpha: 0, y: 24 },
-                  { autoAlpha: 1, y: 0, duration: 0.14, ease: 'none' },
-                  copyEntryPosition
-                )
-                .fromTo(
-                  note,
-                  { autoAlpha: 0 },
-                  { autoAlpha: 1, duration: 0.14, ease: 'none' },
-                  copyEntryPosition
-                )
-                .to(copy, { autoAlpha: 1, y: 0, duration: copyHoldDuration, ease: 'none' }, copyHoldPosition)
-                .to(note, { autoAlpha: 1, duration: copyHoldDuration, ease: 'none' }, copyHoldPosition)
-                .to(media, { autoAlpha: 1, duration: 0.60, ease: 'none' }, 0.18)
-                .to(image, { scale: 1, duration: 0.60, ease: 'none' }, 0.18)
-                .to(copy, { autoAlpha: 0, y: -16, duration: 0.22, ease: 'none' }, 0.78)
-                .to(note, { autoAlpha: 0, duration: 0.22, ease: 'none' }, 0.78)
-                .to(media, { autoAlpha: 0, duration: 0.22, ease: 'none' }, 0.78)
-                .to(image, { scale: 1.005, duration: 0.22, ease: 'none' }, 0.78);
+                .fromTo(target.scene, { autoAlpha: 0 }, { autoAlpha: 1, duration: transitionDuration, ease: 'none' }, entryStart)
+                .fromTo(target.image, { scale: 1.025 }, { scale: 1, duration: transitionDuration, ease: 'none' }, entryStart)
+                .fromTo(target.copy, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.16, ease: 'none' }, copyStart)
+                .fromTo(target.note, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16, ease: 'none' }, copyStart)
+                .to(target.copy, { autoAlpha: 1, y: 0, duration: 0.54, ease: 'none' }, sceneStart + 0.24)
+                .to(target.note, { autoAlpha: 1, duration: 0.54, ease: 'none' }, sceneStart + 0.24)
+                .to(target.copy, { autoAlpha: 0, y: -16, duration: transitionDuration, ease: 'none' }, exitStart)
+                .to(target.note, { autoAlpha: 0, duration: transitionDuration, ease: 'none' }, exitStart)
+                .to(target.scene, { autoAlpha: 0, duration: transitionDuration, ease: 'none' }, exitStart)
+                .to(target.image, { scale: 1.005, duration: transitionDuration, ease: 'none' }, exitStart);
             });
-          } catch (error) {
-            contextError = error;
-          }
-        });
+          }, runway);
 
-        if (contextError) throw contextError;
-        ScrollTrigger.refresh();
+          runway.classList.add('is-cinematic-ready');
+          return { context, runway, timeline };
+        };
+
+        syncRibbonHeight();
+
+        if (soloRunway && soloTargets.length === 1) {
+          try {
+            cinematicControllers.push(createSoloController(soloRunway, soloTargets[0]));
+          } catch (error) {
+            soloRunway.classList.remove('is-cinematic-ready');
+            console.warn('Solo cinematic runway unavailable.', error);
+          }
+        }
+
+        if (sequenceRunway && sequenceTargets.length === 4) {
+          try {
+            cinematicControllers.push(createSequenceController(sequenceRunway, sequenceTargets));
+          } catch (error) {
+            sequenceRunway.classList.remove('is-cinematic-ready');
+            console.warn('Sequence cinematic runway unavailable.', error);
+          }
+        }
+
+        if (cinematicControllers.length) {
+          page.classList.add('has-cinematic-scroll');
+          if ('ResizeObserver' in window && ribbon) {
+            ribbonObserver = new ResizeObserver(() => {
+              syncRibbonHeight();
+              ScrollTrigger.refresh();
+            });
+            ribbonObserver.observe(ribbon);
+          }
+          ScrollTrigger.refresh();
+        }
       } catch (error) {
         cleanupCinematicScroll();
         console.warn('Cinematic scroll enhancement unavailable.', error);

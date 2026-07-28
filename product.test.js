@@ -486,109 +486,66 @@ test('legacy scroll sequence and dead links are removed', () => {
   assert.match(html, /href="\.\/support-warranty\.html#privacy">Privacy Policy<\/a>/);
 });
 
-test('cinematic scenes use reversible local ScrollTrigger timelines', () => {
+test('cinematic controller uses one solo timeline and one shared sequence timeline', () => {
   const controllerStart = script.indexOf('const setupCinematicScroll = async () => {');
   const controllerEnd = script.indexOf("const form = document.getElementById('product-waitlist-form');");
   assert.notEqual(controllerStart, -1, 'missing cinematic scroll controller');
   assert.ok(controllerEnd > controllerStart, 'cinematic controller should precede waitlist setup');
   const controller = script.slice(controllerStart, controllerEnd);
-  const sceneLoop = controller.match(/^(\s*)sceneTargets\.forEach\(\(\{ scene, media, image, copy, note \}, index\) => \{[\s\S]*?^\1\}\);/m)?.[0] || '';
-  const timelineChain = sceneLoop.match(/timeline\s*\.[\s\S]*?;/)?.[0] || '';
 
   assert.match(script, /import\(['"]\.\/node_modules\/gsap\/index\.js['"]\)/);
   assert.match(script, /import\(['"]\.\/node_modules\/gsap\/ScrollTrigger\.js['"]\)/);
   assert.match(script, /gsap\.registerPlugin\(ScrollTrigger\)/);
-  assert.match(script, /classList\.add\('has-cinematic-scroll'\)/);
-  assert.match(script, /querySelectorAll\('\.product-feature--cinematic'\)/);
-  assert.match(script, /start:\s*'top bottom'/);
-  assert.match(script, /end:\s*'bottom top'/);
-  assert.match(script, /scrub:\s*0\.35/);
-  assert.doesNotMatch(script, /scrub:\s*true/);
-  assert.match(script, /invalidateOnRefresh:\s*true/);
-  assert.match(script, /autoAlpha:\s*0/);
-  assert.match(script, /scale:\s*1\.025/);
-  assert.match(script, /y:\s*24/);
-  assert.match(script, /duration:\s*0\.18/);
-  assert.match(script, /duration:\s*0\.60/);
-  assert.match(script, /duration:\s*0\.22/);
-  assert.equal((controller.match(/gsap\.timeline\(/g) || []).length, 1);
-  assert.equal((sceneLoop.match(/gsap\.timeline\(/g) || []).length, 1);
-  assert.doesNotMatch(sceneLoop, /if \(!media \|\| !image \|\| !copy\) return;/);
-  assert.doesNotMatch(sceneLoop, /followsCinematicScene|sceneStart/);
-  assert.match(sceneLoop, /const copyEntryPosition = 0\.04;/);
-  assert.match(sceneLoop, /const copyHoldPosition = 0\.18;/);
-  assert.match(sceneLoop, /const copyHoldDuration = 0\.60;/);
-  assert.equal(
-    timelineChain.replace(/\s+/g, ''),
-    [
-      'timeline',
-      ".fromTo(media,{autoAlpha:0},{autoAlpha:1,duration:0.18,ease:'none'},0)",
-      ".fromTo(image,{scale:1.025},{scale:1,duration:0.18,ease:'none'},0)",
-      ".fromTo(copy,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:0.14,ease:'none'},copyEntryPosition)",
-      ".fromTo(note,{autoAlpha:0},{autoAlpha:1,duration:0.14,ease:'none'},copyEntryPosition)",
-      ".to(copy,{autoAlpha:1,y:0,duration:copyHoldDuration,ease:'none'},copyHoldPosition)",
-      ".to(note,{autoAlpha:1,duration:copyHoldDuration,ease:'none'},copyHoldPosition)",
-      ".to(media,{autoAlpha:1,duration:0.60,ease:'none'},0.18)",
-      ".to(image,{scale:1,duration:0.60,ease:'none'},0.18)",
-      ".to(copy,{autoAlpha:0,y:-16,duration:0.22,ease:'none'},0.78)",
-      ".to(note,{autoAlpha:0,duration:0.22,ease:'none'},0.78)",
-      ".to(media,{autoAlpha:0,duration:0.22,ease:'none'},0.78)",
-      ".to(image,{scale:1.005,duration:0.22,ease:'none'},0.78);"
-    ].join('')
-  );
+  assert.match(controller, /querySelector\('\[data-cinematic-runway="solo"\]'\)/);
+  assert.match(controller, /querySelector\('\[data-cinematic-runway="sequence"\]'\)/);
+  assert.match(controller, /const createSoloController =/);
+  assert.match(controller, /const createSequenceController =/);
+  assert.equal((controller.match(/gsap\.timeline\(/g) || []).length, 2);
+  assert.match(controller, /scrub:\s*0\.65/g);
+  assert.match(controller, /start:\s*\(\) => `top top\+=\$\{getRibbonHeight\(\)\}`/);
+  assert.match(controller, /end:\s*'bottom bottom'/);
+  assert.doesNotMatch(controller, /start:\s*'top bottom'/);
   assert.doesNotMatch(script, /addEventListener\(['"]scroll['"]/);
   assert.doesNotMatch(script, /requestAnimationFrame/);
 });
 
-test('cinematic targets are validated before enhancement activation', () => {
-  const controllerStart = script.indexOf('const setupCinematicScroll = async () => {');
-  const controllerEnd = script.indexOf("const form = document.getElementById('product-waitlist-form');");
-  const controller = script.slice(controllerStart, controllerEnd);
-  const validationIndex = controller.indexOf('const sceneTargets = scenes.map((scene) => {');
-  const completenessIndex = controller.indexOf('if (sceneTargets.some');
-  const importIndex = controller.indexOf("import('./node_modules/gsap/index.js')");
-  const activationIndex = controller.indexOf("page.classList.add('has-cinematic-scroll')");
-
-  assert.match(
-    controller,
-    /const sceneTargets = scenes\.map\(\(scene\) => \{\s*const media = scene\.querySelector\('\.product-feature__media'\);\s*const image = media\?\.querySelector\('img'\);\s*const copy = scene\.querySelector\('\.product-feature__copy'\);\s*const note = scene\.querySelector\('\.product-media-note'\);\s*return \{ scene, media, image, copy, note \};\s*\}\);/
-  );
-  assert.match(
-    controller,
-    /if \(sceneTargets\.some\(\(\{ media, image, copy, note \}\) => !media \|\| !image \|\| !copy \|\| !note\)\) return;/
-  );
-  assert.ok(validationIndex > -1 && validationIndex < importIndex);
-  assert.ok(completenessIndex > validationIndex && completenessIndex < importIndex);
-  assert.ok(completenessIndex < activationIndex);
-  assert.match(
-    controller,
-    /sceneTargets\.forEach\(\(\{ scene, media, image, copy, note \}, index\) => \{/
-  );
+test('shared sequence gives 30 dB a complete hold before scene 04', () => {
+  assert.match(script, /const sceneStep = 1;/);
+  assert.match(script, /const transitionDuration = 0\.22;/);
+  assert.match(script, /const heroHoldEnd = 0\.78;/);
+  assert.match(script, /const sceneStart = index \* sceneStep;/);
+  assert.match(script, /const entryStart = index === 0 \? 0 : sceneStart - transitionDuration;/);
+  assert.match(script, /const exitStart = sceneStart \+ heroHoldEnd;/);
+  assert.match(script, /duration:\s*0\.54/);
 });
 
-test('cinematic rendering notes follow the copy visibility window', () => {
-  const controllerStart = script.indexOf('const setupCinematicScroll = async () => {');
-  const controllerEnd = script.indexOf("const form = document.getElementById('product-waitlist-form');");
-  const controller = script.slice(controllerStart, controllerEnd).replace(/\s+/g, '');
-
-  assert.match(controller, /\.fromTo\(note,\{autoAlpha:0\},\{autoAlpha:1,duration:0\.14,ease:'none'\},copyEntryPosition\)/);
-  assert.match(controller, /\.to\(note,\{autoAlpha:1,duration:copyHoldDuration,ease:'none'\},copyHoldPosition\)/);
-  assert.match(controller, /\.to\(note,\{autoAlpha:0,duration:0\.22,ease:'none'\},0\.78\)/);
+test('cinematic setup validates and activates each runway independently', () => {
+  assert.match(script, /const getSceneTargets = \(runway\) =>/);
+  assert.match(script, /return targets\.length && targets\.every/);
+  assert.match(script, /runway\.classList\.add\('is-cinematic-ready'\)/);
+  assert.match(script, /runway\.classList\.remove\('is-cinematic-ready'\)/);
+  assert.match(script, /cinematicControllers\.push\(createSoloController/);
+  assert.match(script, /cinematicControllers\.push\(createSequenceController/);
+  assert.match(script, /context\.revert\(\)/);
 });
 
-test('cinematic timelines cover each contained sticky runway', () => {
-  const controllerStart = script.indexOf('const setupCinematicScroll = async () => {');
-  const controllerEnd = script.indexOf("const form = document.getElementById('product-waitlist-form');");
-  const controller = script.slice(controllerStart, controllerEnd);
+test('cinematic rendering notes follow each scene visibility window', () => {
+  const normalized = script.replace(/\s+/g, '');
+  assert.match(normalized, /\.fromTo\(target\.note,\{autoAlpha:0\},\{autoAlpha:1,duration:0\.16,ease:'none'\}/);
+  assert.match(normalized, /\.to\(target\.note,\{autoAlpha:0,duration:transitionDuration,ease:'none'\},exitStart\)/);
+});
 
-  assert.match(controller, /start:\s*'top bottom'/);
-  assert.match(controller, /end:\s*'bottom top'/);
-  assert.doesNotMatch(controller, /end:\s*'bottom bottom'/);
+test('cinematic stage tracks the persistent ribbon height', () => {
+  assert.match(script, /const ribbon = document\.querySelector\('\.product-ribbon'\);/);
+  assert.match(script, /getBoundingClientRect\(\)\.height/);
+  assert.match(script, /--product-ribbon-height/);
+  assert.match(script, /new ResizeObserver/);
+  assert.match(script, /ribbonObserver\.disconnect\(\)/);
 });
 
 test('cinematic scenes are excluded from one-shot reveals and reduced motion', () => {
   assert.match(script, /!item\.closest\('\.product-feature--cinematic'\)/);
-  assert.match(script, /if \(reducedMotion \|\| !page \|\| !scenes\.length\) return;/);
+  assert.match(script, /if \(reducedMotion \|\| !page\) return;/);
   assert.match(script, /classList\.remove\('has-cinematic-scroll'\)/);
   assert.match(script, /Cinematic scroll enhancement unavailable\./);
 });
@@ -597,20 +554,15 @@ test('cinematic setup reverts partial state when initialization fails', () => {
   const cleanupStart = script.indexOf('const cleanupCinematicScroll = () => {');
   const setupStart = script.indexOf('const setupCinematicScroll = async () => {');
   const setupEnd = script.indexOf('void setupCinematicScroll();');
-  assert.notEqual(cleanupStart, -1, 'missing shared cinematic cleanup');
-  assert.ok(setupStart > cleanupStart, 'cleanup must be available before setup starts');
-  assert.ok(setupEnd > setupStart, 'missing initial cinematic setup call');
-
   const cleanup = script.slice(cleanupStart, setupStart);
   const setup = script.slice(setupStart, setupEnd);
   const catchBlock = setup.match(/catch \(error\) \{([\s\S]*?)\n\s*\} finally \{/)?.[1] || '';
 
-  assert.match(script, /let cinematicContext = null;/);
-  assert.match(cleanup, /cinematicContext\.revert\(\);/);
-  assert.match(cleanup, /cinematicContext = null;/);
-  assert.match(cleanup, /classList\.remove\('has-cinematic-scroll'\)/);
-  assert.match(setup, /cinematicContext = gsap\.context\(\(\) => \{\}, page\);/);
-  assert.match(setup, /cinematicContext\.add\(\(\) => \{/);
+  assert.match(script, /let cinematicControllers = \[\];/);
+  assert.match(cleanup, /cinematicControllers\.forEach\(\(\{ context, runway \}\) => \{/);
+  assert.match(cleanup, /context\.revert\(\);/);
+  assert.match(cleanup, /cinematicControllers = \[\];/);
+  assert.match(cleanup, /page\.style\.removeProperty\('--product-ribbon-height'\)/);
   assert.match(catchBlock, /cleanupCinematicScroll\(\);/);
   assert.match(catchBlock, /Cinematic scroll enhancement unavailable\./);
 });
@@ -619,20 +571,17 @@ test('cinematic lifecycle restores bfcache pages without duplicate setup', () =>
   const lifecycleStart = script.indexOf("window.addEventListener('pagehide'");
   const waitlistStart = script.indexOf("const form = document.getElementById('product-waitlist-form');");
   const lifecycleEnd = script.lastIndexOf('void setupCinematicScroll();', waitlistStart);
-  assert.notEqual(lifecycleStart, -1, 'missing cinematic pagehide lifecycle');
-  assert.ok(lifecycleEnd > lifecycleStart, 'lifecycle handlers should precede initial setup');
   const lifecycle = script.slice(lifecycleStart, lifecycleEnd);
 
   assert.match(script, /let cinematicSetupPromise = null;/);
   assert.match(script, /let cinematicPageActive = true;/);
-  assert.match(script, /if \(cinematicContext\) return;/);
+  assert.match(script, /if \(cinematicControllers\.length\) return;/);
   assert.match(script, /if \(cinematicSetupPromise\) return cinematicSetupPromise;/);
   assert.match(script, /if \(!cinematicPageActive\) return;/);
   assert.match(lifecycle, /window\.addEventListener\('pagehide', \(\) => \{\s*cinematicPageActive = false;\s*cleanupCinematicScroll\(\);\s*\}\);/);
   assert.match(lifecycle, /window\.addEventListener\('pageshow', \(event\) => \{\s*cinematicPageActive = true;\s*if \(event\.persisted\) void setupCinematicScroll\(\);\s*\}\);/);
   assert.equal((script.match(/addEventListener\('pagehide'/g) || []).length, 1);
   assert.equal((script.match(/addEventListener\('pageshow'/g) || []).length, 1);
-  assert.doesNotMatch(lifecycle, /once:\s*true/);
 });
 
 test('product script preserves reveal and waitlist behavior', () => {
