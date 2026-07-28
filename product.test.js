@@ -285,7 +285,7 @@ test('cinematic chapters use a full-bleed viewport poster system', () => {
   assert.match(rightMediaNote, /left:\s*max\(16px,\s*calc\(\(100vw\s*-\s*var\(--product-shell\)\)\s*\/\s*2\)\);/);
 });
 
-test('cinematic chapters use contained sticky stages over progressive runways', () => {
+test('enhanced cinematic stages are sticky and bounded by their runways', () => {
   const ruleBody = (selector) => {
     const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const match = css.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`));
@@ -306,20 +306,24 @@ test('cinematic chapters use contained sticky stages over progressive runways', 
   assert.doesNotMatch(css, /\.product-feature--cinematic::before\s*\{/);
   assert.doesNotMatch(css, /\.product-feature--cinematic::after\s*\{/);
 
-  const enhancedScene = ruleBody('.product-page.has-cinematic-scroll .product-feature--cinematic');
-  assert.match(enhancedScene, /min-height:\s*150dvh;/);
-  assert.match(enhancedScene, /overflow:\s*visible;/);
-  assert.doesNotMatch(enhancedScene, /overflow:\s*clip;/);
+  const solo = ruleBody('.product-cinematic-runway--solo.is-cinematic-ready');
+  const sequence = ruleBody('.product-cinematic-runway--sequence.is-cinematic-ready');
+  const stage = ruleBody('.product-cinematic-runway.is-cinematic-ready .product-cinematic-stage');
+  const scene = ruleBody('.product-cinematic-runway.is-cinematic-ready .product-feature--cinematic');
+  const inner = ruleBody('.product-cinematic-runway.is-cinematic-ready .product-feature--cinematic .product-feature__inner');
 
-  const enhancedStage = ruleBody('.product-page.has-cinematic-scroll .product-feature--cinematic .product-feature__inner');
-  assert.match(enhancedStage, /position:\s*sticky;/);
-  assert.match(enhancedStage, /top:\s*0;/);
-  assert.match(enhancedStage, /width:\s*100%;/);
-  assert.match(enhancedStage, /height:\s*100dvh;/);
-  assert.match(enhancedStage, /min-height:\s*100dvh;/);
-  assert.match(enhancedStage, /pointer-events:\s*none;/);
-  assert.doesNotMatch(enhancedStage, /position:\s*fixed;/);
-  assert.doesNotMatch(enhancedStage, /inset:\s*0;/);
+  assert.match(solo, /min-height:\s*200dvh;/);
+  assert.match(sequence, /min-height:\s*480dvh;/);
+  assert.match(stage, /position:\s*sticky;/);
+  assert.match(stage, /top:\s*var\(--product-ribbon-height,\s*66px\);/);
+  assert.match(stage, /height:\s*calc\(100dvh - var\(--product-ribbon-height,\s*66px\)\);/);
+  assert.match(stage, /overflow:\s*clip;/);
+  assert.doesNotMatch(stage, /position:\s*fixed;/);
+  assert.match(scene, /position:\s*absolute;/);
+  assert.match(scene, /inset:\s*0;/);
+  assert.match(scene, /height:\s*100%;/);
+  assert.match(inner, /height:\s*100%;/);
+  assert.doesNotMatch(css, /has-cinematic-scroll[^{]*\{[^}]*position:\s*fixed;/s);
 });
 
 test('cinematic rendering notes stay above media overlay layers', () => {
@@ -353,32 +357,13 @@ test('cinematic rendering notes stay above media overlay layers', () => {
   assert.match(mediaNote, /z-index:\s*2;/);
 });
 
-test('cinematic sticky stages feather their shared edges', () => {
-  const sharedEdges = css.match(
-    /\.product-page\.has-cinematic-scroll \.product-feature--cinematic \.product-feature__inner::before,\s*\.product-page\.has-cinematic-scroll \.product-feature--cinematic \.product-feature__inner::after\s*\{([^}]*)\}/
-  );
-  const topEdge = css.match(
-    /\.product-page\.has-cinematic-scroll \.product-feature--cinematic \.product-feature__inner::before\s*\{([^}]*)\}/
-  );
-  const bottomEdge = css.match(
-    /(?:^|\})\s*\.product-page\.has-cinematic-scroll \.product-feature--cinematic \.product-feature__inner::after\s*\{([^}]*)\}/
-  );
+test('cinematic runway compositor avoids article-level edge overlays', () => {
   const enhancedMotion = css.match(
-    /\.product-page\.has-cinematic-scroll \.product-feature--cinematic \.product-feature__media,\s*\.product-page\.has-cinematic-scroll \.product-feature--cinematic \.product-feature__media img,\s*\.product-page\.has-cinematic-scroll \.product-feature--cinematic \.product-feature__copy,\s*\.product-page\.has-cinematic-scroll \.product-feature--cinematic \.product-media-note\s*\{([^}]*)\}/
+    /\.product-cinematic-runway\.is-cinematic-ready \.product-feature__media,\s*\.product-cinematic-runway\.is-cinematic-ready \.product-feature__media img,\s*\.product-cinematic-runway\.is-cinematic-ready \.product-feature__copy,\s*\.product-cinematic-runway\.is-cinematic-ready \.product-media-note\s*\{([^}]*)\}/
   );
 
-  assert.ok(sharedEdges, 'missing shared cinematic edge fade layers');
-  assert.match(sharedEdges[1], /position:\s*absolute;/);
-  assert.match(sharedEdges[1], /inset-inline:\s*0;/);
-  assert.match(sharedEdges[1], /height:\s*clamp\(120px,\s*20dvh,\s*220px\);/);
-  assert.match(sharedEdges[1], /z-index:\s*1;/);
-  assert.match(sharedEdges[1], /pointer-events:\s*none;/);
-  assert.ok(topEdge, 'missing top cinematic edge fade');
-  assert.match(topEdge[1], /top:\s*0;/);
-  assert.match(topEdge[1], /linear-gradient\(\s*180deg,\s*var\(--product-bg\)\s*0%/);
-  assert.ok(bottomEdge, 'missing bottom cinematic edge fade');
-  assert.match(bottomEdge[1], /bottom:\s*0;/);
-  assert.match(bottomEdge[1], /linear-gradient\(\s*0deg,\s*var\(--product-bg\)\s*0%/);
+  assert.doesNotMatch(css, /product-feature__inner::before,\s*\n?\s*\.product-page\.has-cinematic-scroll/);
+  assert.doesNotMatch(css, /product-feature__inner::after\s*\{[^}]*linear-gradient/s);
   assert.ok(enhancedMotion, 'missing enhanced cinematic compositor hints');
   assert.match(enhancedMotion[1], /will-change:\s*opacity,\s*transform;/);
 });
@@ -408,21 +393,22 @@ test('cinematic chapters keep mobile viewport and reduced-motion fallbacks', () 
   assert.match(cinematic, /min-height:\s*100svh;/);
   assert.match(cinematic, /padding:\s*0;/);
 
-  const enhancedCinematic = ruleBody(mobileCss, '.product-page.has-cinematic-scroll .product-feature--cinematic');
-  assert.match(enhancedCinematic, /min-height:\s*135svh;/);
+  const soloRunway = ruleBody(mobileCss, '.product-cinematic-runway--solo.is-cinematic-ready');
+  const sequenceRunway = ruleBody(mobileCss, '.product-cinematic-runway--sequence.is-cinematic-ready');
+  assert.match(soloRunway, /min-height:\s*175svh;/);
+  assert.match(sequenceRunway, /min-height:\s*420svh;/);
 
-  const enhancedInner = ruleBody(mobileCss, '.product-page.has-cinematic-scroll .product-feature--cinematic .product-feature__inner');
-  assert.match(enhancedInner, /height:\s*100svh;/);
-  assert.match(enhancedInner, /min-height:\s*100svh;/);
+  const mobileStage = ruleBody(mobileCss, '.product-cinematic-runway.is-cinematic-ready .product-cinematic-stage');
+  assert.match(mobileStage, /top:\s*var\(--product-ribbon-height,\s*58px\);/);
+  assert.match(mobileStage, /height:\s*calc\(100svh - var\(--product-ribbon-height,\s*58px\)\);/);
 
   const supportsStart = mobileCss.indexOf('@supports (height: 100dvh)');
   assert.notEqual(supportsStart, -1, 'missing mobile 100dvh support query');
   const supportsCss = mobileCss.slice(supportsStart);
   const supportedCinematic = ruleBody(supportsCss, '.product-feature--cinematic');
   assert.match(supportedCinematic, /min-height:\s*100dvh;/);
-  const supportedEnhancedInner = ruleBody(supportsCss, '.product-page.has-cinematic-scroll .product-feature--cinematic .product-feature__inner');
-  assert.match(supportedEnhancedInner, /height:\s*100dvh;/);
-  assert.match(supportedEnhancedInner, /min-height:\s*100dvh;/);
+  const supportedStage = ruleBody(supportsCss, '.product-cinematic-runway.is-cinematic-ready .product-cinematic-stage');
+  assert.match(supportedStage, /height:\s*calc\(100dvh - var\(--product-ribbon-height,\s*58px\)\);/);
 
   const inner = ruleBody(mobileCss, '.product-feature--cinematic .product-feature__inner');
   assert.match(inner, /grid-template-columns:\s*var\(--product-shell\);/);
@@ -450,15 +436,14 @@ test('cinematic chapters keep mobile viewport and reduced-motion fallbacks', () 
   const mobileMiteImage = ruleBody(mobileCss, '.product-feature--mite .product-feature__media img');
   assert.match(mobileMiteImage, /object-position:\s*62% center;/);
 
-  const reducedCinematic = ruleBody(reducedCss, '.product-page.has-cinematic-scroll .product-feature--cinematic');
-  assert.match(reducedCinematic, /min-height:\s*100dvh;/);
-
-  const reducedInner = ruleBody(reducedCss, '.product-page.has-cinematic-scroll .product-feature--cinematic .product-feature__inner');
-  assert.match(reducedInner, /position:\s*relative;/);
-  assert.match(reducedInner, /inset:\s*auto;/);
-  assert.match(reducedInner, /height:\s*auto;/);
-  assert.match(reducedInner, /min-height:\s*inherit;/);
-  assert.match(reducedInner, /pointer-events:\s*auto;/);
+  const reducedRunway = ruleBody(reducedCss, '.product-cinematic-runway.is-cinematic-ready');
+  const reducedStage = ruleBody(reducedCss, '.product-cinematic-runway.is-cinematic-ready .product-cinematic-stage');
+  const reducedScene = ruleBody(reducedCss, '.product-cinematic-runway.is-cinematic-ready .product-feature--cinematic');
+  assert.match(reducedRunway, /min-height:\s*auto;/);
+  assert.match(reducedStage, /position:\s*relative;/);
+  assert.match(reducedStage, /height:\s*auto;/);
+  assert.match(reducedScene, /position:\s*relative;/);
+  assert.match(reducedScene, /opacity:\s*1\s*!important;/);
 
   const reducedImage = ruleBody(reducedCss, '.product-feature--cinematic .product-feature__media img');
   assert.match(reducedImage, /transform:\s*none\s*!important;/);
