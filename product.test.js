@@ -72,6 +72,32 @@ test('all six product feature chapters remain', () => {
   assert.match(html, /97% mite removal · Scheduled heat cycle/);
 });
 
+test('cinematic runways release around normal-flow product sections', () => {
+  const soloStart = html.indexOf('data-cinematic-runway="solo"');
+  const soloEnd = html.indexOf('<!-- /solo-cinematic-runway -->');
+  const localProcessing = html.indexOf('id="local-processing"');
+  const sequenceStart = html.indexOf('data-cinematic-runway="sequence"');
+  const sequenceEnd = html.indexOf('<!-- /sequence-cinematic-runway -->');
+  const productDetails = html.indexOf('<section class="product-details"');
+
+  assert.ok(soloStart > -1 && soloEnd > soloStart, 'missing bounded solo runway');
+  assert.ok(localProcessing > soloEnd, 'feature 02 must follow the solo runway');
+  assert.ok(sequenceStart > localProcessing, 'feature 02 must precede the sequence runway');
+  assert.ok(sequenceEnd > sequenceStart, 'missing bounded sequence runway');
+  assert.ok(productDetails > sequenceEnd, 'product details must follow the released sequence runway');
+
+  const solo = html.slice(soloStart, soloEnd);
+  const sequence = html.slice(sequenceStart, sequenceEnd);
+  assert.match(solo, /01 \/ 06/);
+  assert.doesNotMatch(solo, /02 \/ 06|03 \/ 06/);
+  assert.deepEqual(
+    [...sequence.matchAll(/0([3-6]) \/ 06/g)].map((match) => match[1]),
+    ['3', '4', '5', '6']
+  );
+  assert.doesNotMatch(sequence, /02 \/ 06|class="product-details"/);
+  assert.equal((html.match(/data-cinematic-stage/g) || []).length, 2);
+});
+
 test('interactive system explorer uses the supplied local product renders', () => {
   assert.equal(packageJson.dependencies?.three, undefined);
   assert.match(html, /data-product-explorer/);
