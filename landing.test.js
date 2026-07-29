@@ -23,6 +23,14 @@ function getEvidenceSection(document) {
   return section[0];
 }
 
+function getSectionWithClass(document, className) {
+  const section = [...document.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/gi)]
+    .find((match) => hasClass(match[0].match(/^<section\b[^>]*>/i)[0], className));
+
+  assert.ok(section, `Expected index.html to include a <section> with the ${className} class.`);
+  return section[0];
+}
+
 function elementsWithClass(fragment, className) {
   const openTagPattern = /<([a-z][\w:-]*)\b[^>]*\bclass\s*=\s*(["'])([^"']*)\2[^>]*>/gi;
   const elements = [];
@@ -54,6 +62,58 @@ test('landing page opens with an image-led cinematic hero', () => {
   assert.match(html, /href="\.\/landing\.css"/);
 });
 
+test('landing page consolidates product proof into one interactive console', () => {
+  const consoleHtml = getSectionWithClass(html, 'product-console');
+  const nightStoryHtml = getSectionWithClass(html, 'night-story');
+  const tabs = elementsWithClass(consoleHtml, 'product-console__tab');
+  const panels = elementsWithClass(consoleHtml, 'product-console__panel');
+  const proofItems = elementsWithClass(consoleHtml, 'product-console__proof-item');
+
+  assert.equal(tabs.length, 5);
+  assert.equal(panels.length, 5);
+  assert.equal(proofItems.length, 4);
+  const consoleOpeningTag = consoleHtml.match(/^<section\b[^>]*>/i)[0];
+  assert.match(consoleOpeningTag, /\bid="product"/);
+  assert.doesNotMatch(consoleOpeningTag, /\breveal-on-scroll\b/);
+  assert.doesNotMatch(nightStoryHtml.match(/^<section\b[^>]*>/i)[0], /\bid="product"/);
+  assert.doesNotMatch(html, /class="landing-proof(?:\s|\")/);
+  assert.doesNotMatch(html, /class="engineering(?:\s|\")/);
+  assert.match(html, /<script src="\.\/landing-product-console\.js" defer><\/script>/);
+});
+
+test('product console uses approved copy, imagery, and tab relationships', () => {
+  const consoleHtml = getSectionWithClass(html, 'product-console');
+  const controls = [...consoleHtml.matchAll(/<button\b[^>]*class="[^"]*product-console__tab[^"]*"[^>]*>/g)];
+
+  assert.match(consoleHtml, /Quiet intelligence, built in\./);
+  assert.match(consoleHtml, /Engineered for the whole night\./);
+  assert.match(consoleHtml, /Each side adjusts independently as the night changes\./);
+  assert.match(consoleHtml, /Sound plays through the cover, bedside controls keep your phone away, and core processing stays in the room\./);
+  assert.match(consoleHtml, /Your side\. Their side\./);
+  assert.match(consoleHtml, /No midnight corrections\./);
+  assert.match(consoleHtml, /Sound, minus the earbuds\./);
+  assert.match(consoleHtml, /Less phone by the bed\./);
+  assert.match(consoleHtml, /Your sleep stays in the room\./);
+  assert.match(consoleHtml, /Dual-zone climate/);
+  assert.match(consoleHtml, /Overnight adjustment/);
+  assert.match(consoleHtml, /Sound through the cover/);
+  assert.match(consoleHtml, /Bedside controls/);
+  assert.match(consoleHtml, /Local processing/);
+
+  for (const image of ['feature-temp.jpg', 'product-front.jpg', 'feature-sound.jpg', 'feature-companion.jpg', 'feature-privacy.jpg']) {
+    assert.match(consoleHtml, new RegExp(`src="\\.\\/images\\/${image.replace('.', '\\.')}`));
+  }
+
+  assert.equal(controls.length, 5);
+  controls.forEach((control) => {
+    assert.match(control[0], /role="tab"/);
+    assert.match(control[0], /aria-controls="product-console-panel-[1-5]"/);
+    assert.match(control[0], /aria-selected="(?:true|false)"/);
+    assert.doesNotMatch(control[0], /<span>0[1-5]<\/span>/);
+  });
+  assert.doesNotMatch(consoleHtml, /product-console__media-note"[^>]*><span>0[1-5]<\/span>/);
+});
+
 test('overnight story has exactly three unboxed narrative moments', () => {
   const moments = html.match(/class="night-story__moment"/g) || [];
   assert.equal(moments.length, 3);
@@ -79,8 +139,9 @@ test('landing proof section layers human, editorial, and inspectable evidence', 
 
   assert.equal(storyPanels.length, 2);
   assert.equal(ledgerItems.length, 3);
-  assert.match(evidenceHtml, /<ol class="evidence-ledger" aria-label="HoneySleep evidence paths">/);
+  assert.match(evidenceHtml, /<ul class="evidence-ledger" aria-label="HoneySleep evidence paths">/);
   assert.equal((evidenceHtml.match(/<li class="evidence-ledger__item">/g) || []).length, 3);
+  assert.doesNotMatch(evidenceHtml, /evidence-ledger__number|>0[1-3]</);
   assert.match(evidenceHtml, /Proof, from the bedroom to the lab\./);
   assert.match(evidenceHtml, /Beta stories · Sleep journal · Testing in progress/);
   assert.match(evidenceHtml, /Follow HoneySleep's testing progress, read our field notes on sleep and temperature, and see verified stories and reports as they are published\./);
@@ -196,8 +257,10 @@ test('top ribbon spans the viewport at desktop and mobile widths', () => {
   assert.match(css, /@media \(max-width: 480px\)[\s\S]*?--landing-shell:\s*calc\(100% - 32px\)/);
 });
 
-test('engineering image and copy columns share the same vertical edges', () => {
-  assert.match(css, /\.engineering__layout\s*{[^}]*align-items:\s*stretch;/s);
-  assert.match(css, /\.engineering__visuals\s*{[^}]*height:\s*100%;/s);
-  assert.match(css, /\.engineering__copy\s*{[^}]*position:\s*relative;/s);
+test('product console stylesheet covers desktop, responsive, focus, and reduced motion states', () => {
+  assert.match(css, /\.product-console__stage\s*{[^}]*grid-template-columns:\s*minmax\(0,\s*1\.7fr\) minmax\(280px,\s*0\.72fr\);/s);
+  assert.match(css, /\.product-console__tab:focus-visible/);
+  assert.match(css, /@media \(max-width: 1040px\)[\s\S]*?\.product-console__stage\s*{[^}]*grid-template-columns:\s*1fr;/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.product-console__proof\s*{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/s);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.product-console__image/s);
 });

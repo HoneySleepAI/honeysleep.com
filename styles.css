@@ -2414,8 +2414,7 @@ a.support-contact-card:hover {
   white-space: nowrap;
 }
 
-.support-chat__header small,
-.support-chat__index {
+.support-chat__header small {
   color: var(--chat-muted);
   font-family: var(--font-mono);
   font-size: 0.6rem;
@@ -2533,14 +2532,6 @@ a.support-contact-card:hover {
   align-items: center;
   gap: 8px;
   min-width: 0;
-}
-
-.support-chat__quick-action small {
-  flex: 0 0 auto;
-  color: var(--chat-accent);
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.06em;
 }
 
 .support-chat__quick-action > span:last-child {
@@ -3141,7 +3132,7 @@ a.support-contact-card:hover {
   min-height: 112px;
   padding: 22px 4px;
   display: grid;
-  grid-template-columns: 58px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 20px;
   align-items: center;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
@@ -3154,13 +3145,6 @@ a.support-contact-card:hover {
   padding-left: 14px;
   padding-right: 14px;
   background: rgba(106, 207, 208, 0.055);
-}
-
-.support-directory__num {
-  color: var(--support-accent);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
 }
 
 .support-directory__copy strong,
@@ -3560,7 +3544,7 @@ a.support-contact-card:hover {
 
   .support-directory > a {
     min-height: 96px;
-    grid-template-columns: 38px minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 12px;
   }
 

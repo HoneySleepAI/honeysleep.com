@@ -488,19 +488,8 @@
   visibility: hidden;
 }
 
-.product-explorer__overlay > p:first-child {
-  margin: 0;
-  color: rgba(235, 244, 242, 0.62);
-  font: 400 0.58rem/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.08em;
-}
-
-.product-explorer__overlay > p:first-child span {
-  color: var(--product-accent);
-}
-
 .product-explorer__overlay h4 {
-  margin: 8px 0 0;
+  margin: 0;
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.15;
@@ -782,14 +771,6 @@
   background: var(--product-accent);
 }
 
-.product-feature__index {
-  margin: 0 0 28px;
-  color: var(--product-faint);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.66rem;
-  letter-spacing: 0.09em;
-}
-
 .product-feature__copy h3 {
   max-width: 11ch;
   margin: 0;
@@ -800,7 +781,7 @@
   text-wrap: balance;
 }
 
-.product-feature__copy > p:not(.product-feature__index, .product-feature__proof) {
+.product-feature__copy > p:not(.product-feature__proof) {
   margin: 25px 0 0;
   color: var(--product-muted);
   font-size: 0.98rem;
@@ -944,14 +925,9 @@
   color: var(--product-paper);
 }
 
-.product-feature--cinematic .product-feature__index,
 .product-feature--cinematic .product-feature__proof {
   font-size: 0.7rem;
   line-height: 1.5;
-}
-
-.product-feature--cinematic .product-feature__index {
-  margin-bottom: 24px;
 }
 
 .product-feature--cinematic .product-feature__proof {
@@ -1019,7 +995,7 @@
   line-height: 0.98;
 }
 
-.product-feature--cinematic .product-feature__copy > p:not(.product-feature__index, .product-feature__proof) {
+.product-feature--cinematic .product-feature__copy > p:not(.product-feature__proof) {
   max-width: 48ch;
   margin-top: 24px;
   color: rgba(244, 245, 241, 0.76);
@@ -1105,16 +1081,8 @@
   border-bottom: 1px solid var(--product-line-strong);
 }
 
-.product-detail-rail__heading span,
-.product-detail-rail__item > span {
-  color: var(--product-accent);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.61rem;
-  letter-spacing: 0.07em;
-}
-
 .product-detail-rail__heading h3 {
-  margin: 14px 0 0;
+  margin: 0;
   font-size: 1.1rem;
   font-weight: 600;
 }
@@ -1430,13 +1398,6 @@
 }
 
 .product-assurance a:last-child { border-right: 1px solid var(--product-line); }
-
-.product-assurance span {
-  margin-bottom: auto;
-  color: var(--product-accent);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.62rem;
-}
 
 .product-assurance strong {
   font-size: 1.15rem;
@@ -1911,7 +1872,7 @@
     font-size: clamp(2.3rem, 10.5vw, 3.15rem);
   }
 
-  .product-feature--cinematic .product-feature__copy > p:not(.product-feature__index, .product-feature__proof) {
+  .product-feature--cinematic .product-feature__copy > p:not(.product-feature__proof) {
     max-width: 46ch;
     font-size: 0.96rem;
     line-height: 1.58;
@@ -2095,7 +2056,7 @@
   }
 
   .product-explorer__overlay h4 {
-    margin-top: 5px;
+    margin-top: 0;
     font-size: 0.78rem;
   }
 

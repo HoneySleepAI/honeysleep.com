@@ -1,34 +1,4 @@
 (() => {
-  const menuToggle = document.querySelector('.blog-nav-toggle');
-  const navigation = document.getElementById('blog-navigation');
-
-  const setMenuOpen = (open) => {
-    if (!menuToggle || !navigation) return;
-    menuToggle.setAttribute('aria-expanded', String(open));
-    navigation.classList.toggle('is-open', open);
-    document.body.classList.toggle('blog-menu-open', open);
-  };
-
-  if (menuToggle && navigation) {
-    menuToggle.addEventListener('click', () => {
-      setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
-    });
-
-    navigation.addEventListener('click', (event) => {
-      if (event.target.closest('a')) setMenuOpen(false);
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
-      setMenuOpen(false);
-      menuToggle.focus();
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 760) setMenuOpen(false);
-    });
-  }
-
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   document.querySelectorAll('[data-waitlist]').forEach((form) => {

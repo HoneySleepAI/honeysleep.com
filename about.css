@@ -250,7 +250,7 @@ body.about-page {
 
 .about-eyebrow,
 .about-kicker,
-.about-principle__number,
+.about-principle__label,
 .about-company__label,
 .about-meta {
   font-family: "JetBrains Mono", monospace;
@@ -441,7 +441,7 @@ body.about-page {
   max-width: 520px;
 }
 
-.about-principle__number {
+.about-principle__label {
   margin: 0 0 44px;
   color: var(--about-faint);
   font-size: 11px;
@@ -821,7 +821,7 @@ body.about-page {
     order: 0;
   }
 
-  .about-principle__number {
+  .about-principle__label {
     margin-bottom: 24px;
   }
 

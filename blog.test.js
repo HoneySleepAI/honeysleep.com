@@ -36,6 +36,7 @@ test('blog copy and links use the final taxonomy and real destinations', () => {
   assert.match(htmlByPage['blogs.html'], /href="\.\/blogs-science\.html"/);
   assert.match(htmlByPage['blogs.html'], /href="\.\/blogs-health\.html"/);
   assert.match(htmlByPage['blogs.html'], /href="\.\/blog-article\.html"/);
+  assert.doesNotMatch(allHtml, /blog-story__index|blog-topic-link__number|Journal\s*\/\s*01|Field Note 0[1-9]|(?:Sleep Science|Women(?:&rsquo;|â€™|'|&#39;)s Health)\s*\/\s*0[1-9]/);
 });
 
 test('unfinished stories are visible but never interactive', () => {
@@ -66,16 +67,34 @@ test('article template keeps readable editorial semantics', () => {
   assert.match(html, /images\/blog\/thermoregulation\.webp/);
 });
 
-test('mobile navigation is contained and keyboard-addressable', () => {
+test('blog pages use one shared global ribbon and one mobile menu', () => {
   for (const [file, html] of Object.entries(htmlByPage)) {
-    assert.match(html, /class="blog-nav-toggle"/ , `${file} needs a menu control`);
-    assert.match(html, /aria-controls="blog-navigation"/);
-    assert.match(html, /id="blog-navigation"/);
+    assert.match(html, /class="top-ribbon"/ , `${file} needs the shared site ribbon`);
+    assert.match(html, /class="nav-link nav-link--active" href="\.\/blogs\.html"/);
+    assert.match(html, /data-ribbon-nav-toggle/ , `${file} needs one global menu control`);
+    assert.match(html, /aria-controls="blogGlobalNav"/);
+    assert.match(html, /id="blogGlobalNav"/);
     assert.match(html, /aria-expanded="false"/);
+    assert.match(html, /src="\.\/top-ribbon\.js" defer/);
+    assert.match(html, /src="\.\/ribbon-nav\.js" defer/);
+    assert.doesNotMatch(html, /class="blog-header"/);
+    assert.doesNotMatch(html, /class="blog-nav-toggle"/);
   }
-  assert.match(js, /Escape/);
-  assert.match(js, /aria-expanded/);
-  assert.match(js, /focus\(\)/);
+});
+
+test('the Blogs dropdown is the only journal category navigation', () => {
+  for (const [file, html] of Object.entries(htmlByPage)) {
+    assert.doesNotMatch(html, /class="blog-masthead"/ , `${file} must not render a second ribbon`);
+    assert.doesNotMatch(html, /aria-label="Journal sections"/);
+    assert.match(html, /nav-dropdown[\s\S]*href="\.\/blogs\.html"[^>]*>Latest</);
+    assert.match(html, /nav-dropdown[\s\S]*href="\.\/blogs-science\.html"[^>]*>Sleep Science</);
+    assert.match(html, /nav-dropdown[\s\S]*href="\.\/blogs-health\.html"[^>]*>Women(?:&rsquo;|â€™|'|&#39;)s Health</);
+  }
+
+  assert.match(htmlByPage['blogs.html'], /nav-dropdown[\s\S]*href="\.\/blogs\.html" aria-current="page">Latest/);
+  assert.match(htmlByPage['blogs-science.html'], /nav-dropdown[\s\S]*href="\.\/blogs-science\.html" aria-current="page">Sleep Science/);
+  assert.match(htmlByPage['blogs-health.html'], /nav-dropdown[\s\S]*href="\.\/blogs-health\.html" aria-current="page">Women/);
+  assert.match(htmlByPage['blog-article.html'], /nav-dropdown[\s\S]*href="\.\/blogs-science\.html" aria-current="page">Sleep Science/);
 });
 
 test('one shared waitlist controller preserves the existing API contract', () => {
@@ -97,7 +116,9 @@ test('blog styling has stable desktop, mobile, and reduced-motion contracts', ()
   assert.match(css, /\.blog-lead\s*\{[\s\S]*?grid-template-columns:/);
   assert.match(css, /\.blog-story\s*\{[\s\S]*?grid-template-columns:/);
   assert.match(css, /@media \(max-width: 760px\)/);
-  assert.match(css, /\.blog-navigation\.is-open/);
+  assert.match(css, /\.blog-page \.top-ribbon\.top-ribbon--scrolled/);
+  assert.match(css, /\.blog-page \.nav-links\.is-open/);
+  assert.doesNotMatch(css, /\.blog-masthead/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /overflow-wrap:\s*anywhere/);
   assert.match(css, /\.blog-page\s+\[data-waitlist\]\[hidden\]\s*\{\s*display:\s*none;/);

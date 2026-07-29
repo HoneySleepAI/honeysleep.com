@@ -5,7 +5,6 @@ if (root) {
   const image = root.querySelector('.product-explorer__image--current');
   const status = root.querySelector('.product-explorer__status');
   const overlay = root.querySelector('[data-explorer-overlay]');
-  const overlayCount = root.querySelector('[data-explorer-overlay-count]');
   const overlayTitle = root.querySelector('[data-explorer-overlay-title]');
   const overlayDescription = root.querySelector('[data-explorer-overlay-description]');
   const overlayFacts = root.querySelector('[data-explorer-overlay-facts]');
@@ -13,7 +12,6 @@ if (root) {
 
   const FEATURES = {
     companion: {
-      index: '01',
       component: 'companion',
       title: 'Personalized sleep companion',
       description: 'See how you slept and keep the night within reach. Review personalized insights, adjust temperature, set alarms, play music, or switch on a soft night light.',
@@ -21,7 +19,6 @@ if (root) {
       scale: 2.8
     },
     climate: {
-      index: '02',
       component: 'cover',
       title: 'Adaptive dual-zone climate',
       description: 'The system learns nightly patterns and adjusts the sleep surface automatically, while each side keeps its own temperature.',
@@ -29,7 +26,6 @@ if (root) {
       scale: 1.55
     },
     wake: {
-      index: '03',
       component: 'cover',
       title: 'Gentle wake and sleep audio',
       description: 'Wake with a quiet vibration through the cover, then wind down or wake up with audio built into the sleep system.',
@@ -37,7 +33,6 @@ if (root) {
       scale: 2
     },
     textile: {
-      index: '04',
       component: 'cover',
       title: 'Washable, skin-soft cover',
       description: 'A detachable sleep surface designed for nightly skin contact and easier everyday care.',
@@ -45,7 +40,6 @@ if (root) {
       scale: 2.05
     },
     hygiene: {
-      index: '05',
       component: 'cover',
       title: 'Hygiene and water care',
       description: 'A scheduled high-temperature cycle supports cover hygiene, while water-care features help keep the circulation path clean and maintainable.',
@@ -53,7 +47,6 @@ if (root) {
       scale: 1.85
     },
     hub: {
-      index: '06',
       component: 'hub',
       title: 'Quiet, accessory-ready hub',
       description: 'Local processing and climate hardware sit beside the bed, engineered for quiet operation and future system expansion.',
@@ -144,7 +137,6 @@ if (root) {
     const feature = FEATURES[part];
     currentPart = part;
     isFocused = focus;
-    overlayCount.textContent = feature.index;
     overlayTitle.textContent = feature.title;
     overlayDescription.textContent = feature.description;
     overlayFacts.replaceChildren(...feature.facts.map((fact) => {

@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./landing.css" />
     <script src="./top-ribbon.js" defer></script>
+    <script src="./landing-product-console.js" defer></script>
   </head>
   <body class="landing-page">
     <a href="#main-content" class="skip-link">Skip to content</a>
@@ -70,38 +71,69 @@
         </div>
       </section>
 
-      <section class="landing-proof reveal-on-scroll" aria-labelledby="proof-heading">
-        <div class="landing-shell landing-proof__layout">
-          <div class="landing-proof__visual">
-            <img class="landing-proof__cover" src="./images/product-front.jpg" alt="Close view of the HoneySleep cover and bedside system" loading="lazy" decoding="async" />
-            <img class="landing-proof__hub" src="./images/hub-rendering.png" alt="HoneySleep local processing hub beside a temperature-controlled bed" loading="lazy" decoding="async" />
+      <section class="product-console" id="product" aria-labelledby="product-console-heading" data-product-console>
+        <div class="landing-shell">
+          <header class="product-console__header">
+            <div>
+              <p class="product-console__eyebrow">Quiet intelligence, built in.</p>
+              <h2 id="product-console-heading">Engineered for the whole night.</h2>
+            </div>
+            <p class="product-console__intro">Each side adjusts independently as the night changes. Sound plays through the cover, bedside controls keep your phone away, and core processing stays in the room.</p>
+          </header>
+
+          <div class="product-console__stage">
+            <div class="product-console__media" aria-live="off">
+              <figure class="product-console__image is-active" data-product-console-image="0" aria-hidden="false">
+                <img src="./images/feature-temp.jpg" alt="Two sleepers resting with independent cool and warm temperature zones" decoding="async" />
+                <figcaption class="product-console__media-note" aria-hidden="true">Dual-zone climate</figcaption>
+              </figure>
+              <figure class="product-console__image" data-product-console-image="1" aria-hidden="true">
+                <img src="./images/product-front.jpg" alt="HoneySleep cover adjusting both sides of a bed through the night" loading="lazy" decoding="async" />
+                <figcaption class="product-console__media-note" aria-hidden="true">Overnight adjustment</figcaption>
+              </figure>
+              <figure class="product-console__image" data-product-console-image="2" aria-hidden="true">
+                <img src="./images/feature-sound.jpg" alt="Sleeper resting while audio plays through the HoneySleep cover" loading="lazy" decoding="async" />
+                <figcaption class="product-console__media-note" aria-hidden="true">Sound through the cover</figcaption>
+              </figure>
+              <figure class="product-console__image" data-product-console-image="3" aria-hidden="true">
+                <img src="./images/feature-companion.jpg" alt="Sleeper using the HoneySleep bedside companion" loading="lazy" decoding="async" />
+                <figcaption class="product-console__media-note" aria-hidden="true">Bedside controls</figcaption>
+              </figure>
+              <figure class="product-console__image" data-product-console-image="4" aria-hidden="true">
+                <img src="./images/feature-privacy.jpg" alt="HoneySleep local processing hub shown with its internal processor" loading="lazy" decoding="async" />
+                <figcaption class="product-console__media-note" aria-hidden="true">Local processing</figcaption>
+              </figure>
+            </div>
+
+            <div class="product-console__controls">
+              <div class="product-console__tablist" role="tablist" aria-label="Explore HoneySleep features">
+                <button class="product-console__tab is-active" type="button" role="tab" id="product-console-tab-1" aria-controls="product-console-panel-1" aria-selected="true" tabindex="0" data-product-console-tab="0">Your side. Their side.</button>
+                <button class="product-console__tab" type="button" role="tab" id="product-console-tab-2" aria-controls="product-console-panel-2" aria-selected="false" tabindex="-1" data-product-console-tab="1">No midnight corrections.</button>
+                <button class="product-console__tab" type="button" role="tab" id="product-console-tab-3" aria-controls="product-console-panel-3" aria-selected="false" tabindex="-1" data-product-console-tab="2">Sound, minus the earbuds.</button>
+                <button class="product-console__tab" type="button" role="tab" id="product-console-tab-4" aria-controls="product-console-panel-4" aria-selected="false" tabindex="-1" data-product-console-tab="3">Less phone by the bed.</button>
+                <button class="product-console__tab" type="button" role="tab" id="product-console-tab-5" aria-controls="product-console-panel-5" aria-selected="false" tabindex="-1" data-product-console-tab="4">Your sleep stays in the room.</button>
+              </div>
+
+              <div class="product-console__panels">
+                <article class="product-console__panel is-active" id="product-console-panel-1" role="tabpanel" aria-labelledby="product-console-tab-1" data-product-console-panel="0"><h3>Your side. Their side.</h3><p>Cool on the left. Warm on the right. Each side adjusts on its own as the night changes.</p></article>
+                <article class="product-console__panel" id="product-console-panel-2" role="tabpanel" aria-labelledby="product-console-tab-2" data-product-console-panel="1"><h3>No midnight corrections.</h3><p>Body temperature shifts while you sleep. HoneySleep makes small changes before you need to.</p></article>
+                <article class="product-console__panel" id="product-console-panel-3" role="tabpanel" aria-labelledby="product-console-tab-3" data-product-console-panel="2"><h3>Sound, minus the earbuds.</h3><p>Play white noise or calming audio through the cover. Nothing in your ears. Nothing else to charge.</p></article>
+                <article class="product-console__panel" id="product-console-panel-4" role="tabpanel" aria-labelledby="product-console-tab-4" data-product-console-panel="3"><h3>Less phone by the bed.</h3><p>Set the night, dim the light, and see your morning summary on the bedside companion.</p></article>
+                <article class="product-console__panel" id="product-console-panel-5" role="tabpanel" aria-labelledby="product-console-tab-5" data-product-console-panel="4"><h3>Your sleep stays in the room.</h3><p>Core processing runs on the local hub, not on a remote server.</p></article>
+              </div>
+            </div>
           </div>
-          <div class="landing-proof__copy">
-            <h2 id="proof-heading">Engineered for the whole night.</h2>
-            <p class="landing-proof__intro">Comfort should adapt in the background, without asking you to manage another device.</p>
-            <dl class="landing-proof__list">
-              <div>
-                <dt>Dual-zone climate</dt>
-                <dd>Independent comfort for each side.</dd>
-              </div>
-              <div>
-                <dt>On-device intelligence</dt>
-                <dd>Core processing stays in your room.</dd>
-              </div>
-              <div>
-                <dt>No subscription</dt>
-                <dd>The essential system remains useful without a monthly plan.</dd>
-              </div>
-              <div>
-                <dt>Fits your mattress</dt>
-                <dd>A smart cover, not a replacement bed.</dd>
-              </div>
-            </dl>
-          </div>
+
+          <dl class="product-console__proof" aria-label="HoneySleep product details">
+            <div class="product-console__proof-item"><dt>Quiet by design</dt><dd>Built for bedroom use.</dd></div>
+            <div class="product-console__proof-item"><dt>No monthly plan</dt><dd>Core features stay useful.</dd></div>
+            <div class="product-console__proof-item"><dt>Your mattress stays</dt><dd>A smart cover, not a replacement bed.</dd></div>
+            <div class="product-console__proof-item"><dt>Easy-care cover</dt><dd>Detachable, washable, with a heat-assisted refresh cycle.</dd></div>
+          </dl>
         </div>
       </section>
 
-      <section class="night-story" id="product" aria-labelledby="night-story-heading">
+      <section class="night-story" aria-labelledby="night-story-heading">
         <img class="night-story__media" src="./images/feature-temp.jpg" alt="Two sleepers resting under independent temperature zones" loading="lazy" decoding="async" />
         <div class="night-story__shade" aria-hidden="true"></div>
         <div class="landing-shell night-story__content reveal-on-scroll">
@@ -119,53 +151,6 @@
               <h3>Wake restored</h3>
               <p>Gentle warmth meets the morning without a jarring alarm from the bed.</p>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="engineering reveal-on-scroll" aria-labelledby="engineering-heading">
-        <div class="landing-shell engineering__layout">
-          <div class="engineering__visuals" aria-label="HoneySleep product details">
-            <figure class="engineering__visual engineering__visual--companion">
-              <img src="./images/feature-companion.jpg" alt="HoneySleep bedside companion and night light" loading="lazy" decoding="async" />
-            </figure>
-            <div class="engineering__visual-strip">
-              <figure class="engineering__visual engineering__visual--privacy">
-                <img src="./images/feature-privacy.jpg" alt="HoneySleep hub processing sleep intelligence locally" loading="lazy" decoding="async" />
-              </figure>
-              <figure class="engineering__visual engineering__visual--temperature">
-                <img src="./images/feature-temp.jpg" alt="Independent temperature zones on each side of the HoneySleep cover" loading="lazy" decoding="async" />
-              </figure>
-              <figure class="engineering__visual engineering__visual--sound">
-                <img src="./images/feature-sound.jpg" alt="Sound distributed through the HoneySleep cover" loading="lazy" decoding="async" />
-              </figure>
-            </div>
-          </div>
-          <div class="engineering__copy">
-            <h2 id="engineering-heading">Quiet intelligence, built in.</h2>
-            <p>HoneySleep manages the details that interrupt rest, then keeps them out of the way.</p>
-            <div class="engineering__features">
-              <article>
-                <h3>Temperature that knows</h3>
-                <p>Each side follows its own overnight rhythm with no midnight thermostat checks.</p>
-              </article>
-              <article>
-                <h3>A bedside companion</h3>
-                <p>Soft night light, simple controls, and a clear morning summary when you want it.</p>
-              </article>
-              <article>
-                <h3>Sound in the cover</h3>
-                <p>White noise and calming audio without earbuds, loose wires, or something else to charge.</p>
-              </article>
-              <article>
-                <h3>Private local processing</h3>
-                <p>Core sleep intelligence runs inside the hub instead of sending bedroom data away.</p>
-              </article>
-              <article>
-                <h3>Heat-assisted refresh</h3>
-                <p>A maintenance cycle designed to help keep the cover feeling fresh between washes.</p>
-              </article>
-            </div>
           </div>
         </div>
       </section>
@@ -249,26 +234,23 @@
             </a>
           </div>
 
-          <ol class="evidence-ledger" aria-label="HoneySleep evidence paths">
+          <ul class="evidence-ledger" aria-label="HoneySleep evidence paths">
             <li class="evidence-ledger__item">
-              <span class="evidence-ledger__number">01</span>
               <h3>Prototype testing</h3>
               <p>Methods, sample details, results, and limitations will appear together in one readable report.</p>
               <span class="evidence-ledger__status">Testing report in preparation</span>
             </li>
             <li class="evidence-ledger__item">
-              <span class="evidence-ledger__number">02</span>
               <h3>Private by architecture</h3>
               <p>Core sleep processing stays on the bedside system instead of sending bedroom data away.</p>
               <a href="./product.html#local-processing">Read about local processing <span aria-hidden="true">&#8594;</span></a>
             </li>
             <li class="evidence-ledger__item">
-              <span class="evidence-ledger__number">03</span>
               <h3>Evidence library in progress</h3>
               <p>Research citations and verified testing will be added as each report is completed.</p>
               <span class="evidence-ledger__status">Source index in preparation</span>
             </li>
-          </ol>
+          </ul>
 
           <footer class="evidence__footer">
             <p>Methods, limitations, and sources will be added as each claim is verified.</p>

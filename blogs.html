@@ -16,29 +16,28 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./blog.css" />
+    <script src="./top-ribbon.js" defer></script>
+    <script src="./ribbon-nav.js" defer></script>
     <script src="./blog.js" defer></script>
   </head>
   <body class="blog-page blog-page--hub">
     <a class="blog-skip-link" href="#blog-content">Skip to content</a>
 
-    <header class="blog-header" aria-label="Primary navigation">
-      <div class="blog-header__inner">
-        <a class="blog-brand" href="./index.html" aria-label="HoneySleep home">
-          <span class="blog-brand__name">HoneySleep</span>
-          <span class="blog-brand__edition">Journal / 01</span>
-        </a>
-        <button class="blog-nav-toggle" id="blog-nav-toggle" type="button" aria-controls="blog-navigation" aria-expanded="false">
-          <span class="blog-nav-toggle__label">Menu</span>
-          <span class="blog-nav-toggle__icon" aria-hidden="true"></span>
-        </button>
-        <nav class="blog-navigation" id="blog-navigation" aria-label="Journal navigation">
-          <a href="./blogs.html" aria-current="page">Latest</a>
-          <a href="./blogs-science.html">Sleep Science</a>
-          <a href="./blogs-health.html">Women’s Health</a>
-          <a href="./product.html">Product</a>
-          <a href="./support.html">Support</a>
-        </nav>
-      </div>
+    <header class="top-ribbon" aria-label="Primary navigation">
+      <a class="brand" href="./index.html#hero" aria-label="HoneySleep home"><span class="brand__text">HoneySleep</span></a>
+      <button class="support-nav-toggle" type="button" aria-expanded="false" aria-controls="blogGlobalNav" aria-label="Open navigation" data-ribbon-nav-toggle><span></span><span></span></button>
+      <nav class="nav-links" id="blogGlobalNav" aria-label="Site pages">
+        <a class="nav-link" href="./product.html">Product</a>
+        <div class="nav-item nav-item--has-submenu">
+          <a class="nav-link" href="./support.html">Support</a>
+          <div class="nav-dropdown"><a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a><a class="nav-dropdown__link" href="./support-returns.html">Returns</a><a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a></div>
+        </div>
+        <div class="nav-item nav-item--has-submenu">
+          <a class="nav-link nav-link--active" href="./blogs.html">Blogs</a>
+          <div class="nav-dropdown"><a class="nav-dropdown__link" href="./blogs.html" aria-current="page">Latest</a><a class="nav-dropdown__link" href="./blogs-science.html">Sleep Science</a><a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a></div>
+        </div>
+        <a class="nav-link" href="./about.html">About</a>
+      </nav>
     </header>
 
     <main id="blog-content">
@@ -86,13 +85,13 @@
           </div>
           <div class="blog-topic-index">
             <a class="blog-topic-link" href="./blogs-science.html">
-              <span class="blog-topic-link__number">01 / Science</span>
+              <span class="blog-topic-link__label">Science</span>
               <span class="blog-topic-link__arrow" aria-hidden="true">→</span>
               <h3>Sleep Science</h3>
               <p>Thermoregulation, sleep architecture, circadian rhythms, and the research behind deeper rest.</p>
             </a>
             <a class="blog-topic-link" href="./blogs-health.html">
-              <span class="blog-topic-link__number">02 / Health</span>
+              <span class="blog-topic-link__label">Health</span>
               <span class="blog-topic-link__arrow" aria-hidden="true">→</span>
               <h3>Women’s Health</h3>
               <p>Hormones, pregnancy, menopause, and how sleep changes across every stage of life.</p>
@@ -112,7 +111,6 @@
           </div>
           <div class="blog-story-list">
             <article class="blog-story blog-story--coming" data-status="coming-soon">
-              <span class="blog-story__index">02</span>
               <figure class="blog-story__media"><img src="./images/blog/deep-sleep.webp" alt="A quiet bedroom prepared for sleep" width="1200" height="800" /></figure>
               <div class="blog-story__copy">
                 <span class="blog-status">Coming soon</span>
@@ -123,7 +121,6 @@
             </article>
 
             <article class="blog-story blog-story--coming" data-status="coming-soon">
-              <span class="blog-story__index">03</span>
               <figure class="blog-story__media"><img src="./images/blog/phone-sleep.webp" alt="Hands using a screen late in the day" width="1200" height="800" /></figure>
               <div class="blog-story__copy">
                 <span class="blog-status">Coming soon</span>
@@ -134,7 +131,6 @@
             </article>
 
             <article class="blog-story blog-story--coming" data-status="coming-soon">
-              <span class="blog-story__index">04</span>
               <figure class="blog-story__media"><img src="./images/blog/menopause-sleep.webp" alt="A woman photographed in natural daylight" width="1200" height="800" /></figure>
               <div class="blog-story__copy">
                 <span class="blog-status">Coming soon</span>
@@ -146,7 +142,6 @@
             </article>
 
             <article class="blog-story blog-story--coming" data-status="coming-soon">
-              <span class="blog-story__index">05</span>
               <figure class="blog-story__media"><img src="./images/blog/pregnancy-sleep.webp" alt="Hands resting gently over a pregnant abdomen" width="1200" height="800" /></figure>
               <div class="blog-story__copy">
                 <span class="blog-status">Coming soon</span>
@@ -157,7 +152,6 @@
             </article>
 
             <article class="blog-story blog-story--coming" data-status="coming-soon">
-              <span class="blog-story__index">06</span>
               <figure class="blog-story__media"><img src="./images/blog/women-sleep.webp" alt="A close study of personal evening care" width="1200" height="800" /></figure>
               <div class="blog-story__copy">
                 <span class="blog-status">Coming soon</span>

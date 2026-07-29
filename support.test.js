@@ -14,11 +14,12 @@ test("support hub uses an image-led hero with service facts", () => {
   assert.doesNotMatch(html, /heroCanvas|PARTICLES|requestAnimationFrame\(draw\)/);
 });
 
-test("support routes use distinct primary actions and an indexed directory", () => {
+test("support routes use distinct primary actions and a clean topic directory", () => {
   assert.match(html, /class="support-primary-actions"/);
   assert.match(html, /class="support-secondary-actions"/);
   assert.match(html, /class="support-directory"/);
   assert.doesNotMatch(html, /class="support-topics"/);
+  assert.doesNotMatch(html, /support-directory__num|support-chat__index|<small>0[1-4]<\/small>/);
 });
 
 test("contact actions have real destinations", () => {

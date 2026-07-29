@@ -57,11 +57,9 @@ test('system section explains exactly three physical parts', () => {
   assert.match(explorerScript, /Personalized sleep companion/);
 });
 
-test('all six product feature chapters remain', () => {
+test('all six product feature chapters remain without decorative counters', () => {
   assert.equal((html.match(/class="product-feature(?:\s|\")/g) || []).length, 6);
-  for (const chapter of ['01 / 06', '02 / 06', '03 / 06', '04 / 06', '05 / 06', '06 / 06']) {
-    assert.match(html, new RegExp(chapter.replace('/', '\\/')));
-  }
+  assert.doesNotMatch(html, /product-feature__index|0[1-6]\s*\/\s*06/);
   assert.match(html, /Two sides\. Two climates\./);
   assert.match(html, /Processing stays in the room\./);
   assert.match(html, /30 dB at 1 metre/);
@@ -88,13 +86,18 @@ test('cinematic runways release around normal-flow product sections', () => {
 
   const solo = html.slice(soloStart, soloEnd);
   const sequence = html.slice(sequenceStart, sequenceEnd);
-  assert.match(solo, /01 \/ 06/);
-  assert.doesNotMatch(solo, /02 \/ 06|03 \/ 06/);
+  assert.match(solo, /Two sides\. Two climates\./);
+  assert.doesNotMatch(solo, /Processing stays in the room\.|30 dB\. Designed for the bedroom\./);
   assert.deepEqual(
-    [...sequence.matchAll(/0([3-6]) \/ 06/g)].map((match) => match[1]),
-    ['3', '4', '5', '6']
+    [...sequence.matchAll(/<h3>([^<]+)<\/h3>/g)].map((match) => match[1]),
+    [
+      '30 dB. Designed for the bedroom.',
+      'Sound lives in the cover.',
+      'Your personalized sleep companion.',
+      '97% mite removal · Scheduled heat cycle'
+    ]
   );
-  assert.doesNotMatch(sequence, /02 \/ 06|class="product-details"/);
+  assert.doesNotMatch(sequence, /Processing stays in the room\.|class="product-details"/);
   assert.equal((html.match(/data-cinematic-stage/g) || []).length, 2);
 });
 
@@ -116,6 +119,8 @@ test('interactive system explorer uses the supplied local product renders', () =
   assert.match(explorerScript, /Gentle wake and sleep audio/);
   assert.match(explorerScript, /Washable, skin-soft cover/);
   assert.match(explorerScript, /Hygiene and water care/);
+  assert.doesNotMatch(html, /data-explorer-overlay-count/);
+  assert.doesNotMatch(explorerScript, /\bindex:\s*'0[1-6]'/);
 });
 
 test('secondary benefits use two open feature rails before setup', () => {
@@ -129,6 +134,7 @@ test('secondary benefits use two open feature rails before setup', () => {
   assert.ok(html.indexOf('class="product-details"') < html.indexOf('class="product-setup"'));
   assert.equal((section.match(/class="product-detail-rail"/g) || []).length, 2);
   assert.equal((section.match(/class="product-detail-rail__item"/g) || []).length, 8);
+  assert.doesNotMatch(section, />0[1-8]<\/span>/);
   assert.match(section, /Comfort &amp; wake/);
   assert.match(section, /Care &amp; system/);
   for (const benefit of [
@@ -164,27 +170,25 @@ test('product showcase uses five cinematic feature chapters', () => {
 
   assert.equal(features.length, 6);
 
-  const byIndex = new Map(features.map((feature) => {
-    const index = feature.content.match(/\b(0[1-6] \/ 06)\b/)?.[1];
-    assert.ok(index, 'each product feature should include an index from 01 / 06 to 06 / 06');
-    return [index, feature];
+  const byHeading = new Map(features.map((feature) => {
+    const heading = feature.content.match(/<h3>([\s\S]*?)<\/h3>/)?.[1];
+    assert.ok(heading, 'each product feature should include a heading');
+    return [heading, feature];
   }));
   const modifiers = (feature) => feature.classes.filter((className) => className.startsWith('product-feature--'));
+  const miteFeature = features.find(({ classes }) => classes.includes('product-feature--mite'));
 
-  assert.equal(byIndex.size, 6);
-  assert.deepEqual(modifiers(byIndex.get('01 / 06')), ['product-feature--cinematic']);
-  assert.deepEqual(modifiers(byIndex.get('02 / 06')), ['product-feature--reverse']);
-  assert.deepEqual(modifiers(byIndex.get('03 / 06')), ['product-feature--cinematic', 'product-feature--cinematic-right']);
-  assert.deepEqual(modifiers(byIndex.get('04 / 06')), ['product-feature--cinematic']);
-  assert.deepEqual(modifiers(byIndex.get('05 / 06')), ['product-feature--cinematic', 'product-feature--cinematic-right', 'product-feature--companion']);
-  assert.deepEqual(modifiers(byIndex.get('06 / 06')), ['product-feature--cinematic', 'product-feature--mite']);
-  assert.match(byIndex.get('01 / 06').content, /Two sides\. Two climates\./);
-  assert.match(byIndex.get('03 / 06').content, /30 dB at 1 metre/);
-  assert.match(byIndex.get('04 / 06').content, /Sound lives in the cover\./);
-  assert.match(byIndex.get('05 / 06').content, /Your personalized sleep companion\./);
-  assert.match(byIndex.get('06 / 06').content, /97% mite removal · Scheduled heat cycle/);
-  assert.match(byIndex.get('06 / 06').content, /A scheduled heat cycle removes bed mites from the cover automatically\./);
-  assert.doesNotMatch(byIndex.get('06 / 06').content, /product-feature__proof/);
+  assert.equal(byHeading.size, 6);
+  assert.ok(miteFeature, 'missing mite-removal feature');
+  assert.deepEqual(modifiers(byHeading.get('Two sides. Two climates.')), ['product-feature--cinematic']);
+  assert.deepEqual(modifiers(byHeading.get('Processing stays in the room.')), ['product-feature--reverse']);
+  assert.deepEqual(modifiers(byHeading.get('30 dB. Designed for the bedroom.')), ['product-feature--cinematic', 'product-feature--cinematic-right']);
+  assert.deepEqual(modifiers(byHeading.get('Sound lives in the cover.')), ['product-feature--cinematic']);
+  assert.deepEqual(modifiers(byHeading.get('Your personalized sleep companion.')), ['product-feature--cinematic', 'product-feature--cinematic-right', 'product-feature--companion']);
+  assert.match(byHeading.get('30 dB. Designed for the bedroom.').content, /30 dB at 1 metre/);
+  assert.match(miteFeature.content, /97% mite removal · Scheduled heat cycle/);
+  assert.match(miteFeature.content, /A scheduled heat cycle removes bed mites from the cover automatically\./);
+  assert.doesNotMatch(miteFeature.content, /product-feature__proof/);
 });
 
 test('sleep companion uses the supplied local reference asset', () => {
@@ -256,12 +260,11 @@ test('cinematic chapters use a full-bleed viewport poster system', () => {
   assert.match(heading, /max-width:\s*14ch;/);
   assert.match(heading, /font-size:\s*clamp\(2\.8rem,\s*4\.4vw,\s*4\.7rem\);/);
 
-  const body = ruleBody('.product-feature--cinematic .product-feature__copy > p:not(.product-feature__index, .product-feature__proof)');
+  const body = ruleBody('.product-feature--cinematic .product-feature__copy > p:not(.product-feature__proof)');
   assert.match(body, /max-width:\s*48ch;/);
   assert.match(body, /font-size:\s*clamp\(0\.98rem,\s*1vw,\s*1\.08rem\);/);
 
-  const labels = ruleBody(`.product-feature--cinematic .product-feature__index,
-.product-feature--cinematic .product-feature__proof`);
+  const labels = ruleBody('.product-feature--cinematic .product-feature__proof');
   assert.match(labels, /font-size:\s*0\.7rem;/);
 
   const miteImage = ruleBody('.product-feature--mite .product-feature__media img');

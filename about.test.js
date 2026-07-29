@@ -39,6 +39,7 @@ test('three principles explicitly explain what decides company decisions', () =>
   assert.match(html, /Privacy is the architecture/);
   assert.match(html, /Intelligence shouldn(?:'|’|&rsquo;)t rent-seek/);
   assert.match(html, /If you notice it, we failed/);
+  assert.doesNotMatch(html, /about-principle__number|0[1-3]\s*\/\s*(?:Privacy|Ownership|Restraint)/);
 });
 
 test('phone-free bedroom mission remains a central story', () => {

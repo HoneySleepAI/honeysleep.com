@@ -16,21 +16,26 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./blog.css" />
+    <script src="./top-ribbon.js" defer></script>
+    <script src="./ribbon-nav.js" defer></script>
     <script src="./blog.js" defer></script>
   </head>
   <body class="blog-page blog-page--category">
     <a class="blog-skip-link" href="#blog-content">Skip to content</a>
-    <header class="blog-header" aria-label="Primary navigation">
-      <div class="blog-header__inner">
-        <a class="blog-brand" href="./index.html" aria-label="HoneySleep home"><span class="blog-brand__name">HoneySleep</span><span class="blog-brand__edition">Journal / Health</span></a>
-        <button class="blog-nav-toggle" id="blog-nav-toggle" type="button" aria-controls="blog-navigation" aria-expanded="false"><span class="blog-nav-toggle__label">Menu</span><span class="blog-nav-toggle__icon" aria-hidden="true"></span></button>
-        <nav class="blog-navigation" id="blog-navigation" aria-label="Journal navigation"><a href="./blogs.html">Latest</a><a href="./blogs-science.html">Sleep Science</a><a href="./blogs-health.html" aria-current="page">Women’s Health</a><a href="./product.html">Product</a><a href="./support.html">Support</a></nav>
-      </div>
+    <header class="top-ribbon" aria-label="Primary navigation">
+      <a class="brand" href="./index.html#hero" aria-label="HoneySleep home"><span class="brand__text">HoneySleep</span></a>
+      <button class="support-nav-toggle" type="button" aria-expanded="false" aria-controls="blogGlobalNav" aria-label="Open navigation" data-ribbon-nav-toggle><span></span><span></span></button>
+      <nav class="nav-links" id="blogGlobalNav" aria-label="Site pages">
+        <a class="nav-link" href="./product.html">Product</a>
+        <div class="nav-item nav-item--has-submenu"><a class="nav-link" href="./support.html">Support</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a><a class="nav-dropdown__link" href="./support-returns.html">Returns</a><a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a></div></div>
+        <div class="nav-item nav-item--has-submenu"><a class="nav-link nav-link--active" href="./blogs.html">Blogs</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./blogs.html">Latest</a><a class="nav-dropdown__link" href="./blogs-science.html">Sleep Science</a><a class="nav-dropdown__link" href="./blogs-health.html" aria-current="page">Women&rsquo;s Health</a></div></div>
+        <a class="nav-link" href="./about.html">About</a>
+      </nav>
     </header>
 
     <main id="blog-content" data-topic="health">
       <section class="blog-hero blog-hero--category blog-shell" aria-labelledby="health-title">
-        <div><p class="blog-eyebrow">Women’s Health / 02</p><h1 id="health-title">Sleep changes across every stage.</h1></div>
+        <div><p class="blog-eyebrow">Women’s Health</p><h1 id="health-title">Sleep changes across every stage.</h1></div>
         <p class="blog-hero__intro">A practical journal about hormones, temperature, pregnancy, menopause, and the realities most sleep advice leaves out.</p>
       </section>
 
@@ -51,11 +56,11 @@
           <div class="blog-section__header"><div><p class="blog-eyebrow">Health index</p><h2 id="health-index">Rest through every life stage</h2></div><p class="blog-section__aside">Reporting in progress remains visible here without pretending the finished articles already exist.</p></div>
           <div class="blog-story-list">
             <article class="blog-story blog-story--coming" data-status="coming-soon">
-              <span class="blog-story__index">02</span><figure class="blog-story__media"><img src="./images/blog/pregnancy-sleep.webp" alt="Hands resting over a pregnant abdomen" width="1200" height="800" /></figure>
+              <figure class="blog-story__media"><img src="./images/blog/pregnancy-sleep.webp" alt="Hands resting over a pregnant abdomen" width="1200" height="800" /></figure>
               <div class="blog-story__copy"><span class="blog-status">Coming soon</span><h3>Pregnancy Sleep: What Changes and How to Adapt</h3><p>First-trimester fatigue, third-trimester discomfort, and the postpartum debt each ask for a different response.</p><p class="blog-meta"><strong>Sarah Chen, MD</strong><span>•</span><span>6 min read</span></p></div>
             </article>
             <article class="blog-story blog-story--coming" data-status="coming-soon">
-              <span class="blog-story__index">03</span><figure class="blog-story__media"><img src="./images/blog/women-sleep.webp" alt="A close study of personal evening care" width="1200" height="800" /></figure>
+              <figure class="blog-story__media"><img src="./images/blog/women-sleep.webp" alt="A close study of personal evening care" width="1200" height="800" /></figure>
               <div class="blog-story__copy"><span class="blog-status">Coming soon</span><h3>Why Women Sleep Differently Than Men</h3><p>Women report more insomnia. Men experience more sleep apnea. The reasons start in biology and widen with each life stage.</p><p class="blog-meta"><strong>Sarah Chen, MD</strong><span>•</span><span>5 min read</span></p></div>
             </article>
           </div>
