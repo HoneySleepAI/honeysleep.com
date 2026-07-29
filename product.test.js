@@ -507,14 +507,14 @@ test('cinematic controller enhances only the shared sequence timeline', () => {
   assert.doesNotMatch(script, /requestAnimationFrame/);
 });
 
-test('shared sequence gives 30 dB a complete hold before scene 04', () => {
+test('shared sequence keeps scene changes visibly cinematic in the shorter runway', () => {
   assert.match(script, /const sceneStep = 1;/);
-  assert.match(script, /const transitionDuration = 0\.22;/);
-  assert.match(script, /const heroHoldEnd = 0\.78;/);
+  assert.match(script, /const transitionDuration = 0\.4;/);
+  assert.match(script, /const heroHoldEnd = 0\.6;/);
   assert.match(script, /const sceneStart = index \* sceneStep;/);
   assert.match(script, /const entryStart = index === 0 \? 0 : sceneStart - transitionDuration;/);
   assert.match(script, /const exitStart = sceneStart \+ heroHoldEnd;/);
-  assert.match(script, /duration:\s*0\.54/);
+  assert.match(script, /duration:\s*0\.36/);
 });
 
 test('cinematic setup validates and activates only the sequence runway', () => {

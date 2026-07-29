@@ -140,8 +140,8 @@
         const createSequenceController = (runway, targets) => {
           let timeline;
           const sceneStep = 1;
-          const transitionDuration = 0.22;
-          const heroHoldEnd = 0.78;
+          const transitionDuration = 0.4;
+          const heroHoldEnd = 0.6;
 
           const context = gsap.context(() => {
             createRunwayVisibilityTrigger(runway);
@@ -168,8 +168,8 @@
                 .fromTo(target.image, { scale: 1.025 }, { scale: 1, duration: transitionDuration, ease: 'none' }, entryStart)
                 .fromTo(target.copy, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.16, ease: 'none' }, copyStart)
                 .fromTo(target.note, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16, ease: 'none' }, copyStart)
-                .to(target.copy, { autoAlpha: 1, y: 0, duration: 0.54, ease: 'none' }, sceneStart + 0.24)
-                .to(target.note, { autoAlpha: 1, duration: 0.54, ease: 'none' }, sceneStart + 0.24)
+                .to(target.copy, { autoAlpha: 1, y: 0, duration: 0.36, ease: 'none' }, sceneStart + 0.24)
+                .to(target.note, { autoAlpha: 1, duration: 0.36, ease: 'none' }, sceneStart + 0.24)
                 .to(target.copy, { autoAlpha: 0, y: -16, duration: transitionDuration, ease: 'none' }, exitStart)
                 .to(target.note, { autoAlpha: 0, duration: transitionDuration, ease: 'none' }, exitStart)
                 .to(target.scene, { autoAlpha: 0, duration: transitionDuration, ease: 'none' }, exitStart)
