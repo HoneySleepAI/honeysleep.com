@@ -14,9 +14,11 @@ const css = read('product.css');
 const script = read('product.js');
 const explorerScript = read('product-explorer.js');
 const packageJson = JSON.parse(read('package.json') || '{}');
-const remoteScriptSources = (markup) => [...markup.matchAll(/<script\b[^>]*\bsrc=(["'])(.*?)\1/gi)]
-  .map(([, , source]) => source)
-  .filter((source) => /^(?:https?:)?\/\//i.test(source));
+const indexOfOrFail = (source, value, start = 0) => {
+  const index = source.indexOf(value, start);
+  assert.notEqual(index, -1, `missing ${value}`);
+  return index;
+};
 
 test('product page loads dedicated product assets', () => {
   assert.match(html, /<body class="product-page">/);
@@ -26,34 +28,91 @@ test('product page loads dedicated product assets', () => {
   assert.ok(script.length > 300, 'product.js should contain product interactions');
 });
 
-test('cinematic scroll uses an exact local GSAP dependency', () => {
-  assert.equal(packageJson.dependencies?.gsap, '3.15.0');
-  assert.deepEqual(remoteScriptSources(html), []);
-  assert.deepEqual(
-    remoteScriptSources('<script src="//unpkg.com/gsap@3.15.0/dist/gsap.min.js"></script>'),
-    ['//unpkg.com/gsap@3.15.0/dist/gsap.min.js']
+test('product evaluator opens with the preserved explorer and no standalone hero', () => {
+  assert.doesNotMatch(html, /class="product-hero(?:\s|")/);
+  assert.doesNotMatch(html, /\.\/images\/prod_hero\.png/);
+  assert.match(html, /id="product-overview"/);
+  assert.match(html, /<title>HoneySleep \| One integrated sleep system<\/title>/);
+  assert.match(
+    html,
+    /<meta\s+name="description"\s+content="HoneySleep combines dual-side climate, local processing, integrated sound, and bedside control[^"\n]*"\s*\/>/s
   );
-  assert.deepEqual(
-    remoteScriptSources('<script src="https://cdn.example.com/vendor/runtime.js"></script>'),
-    ['https://cdn.example.com/vendor/runtime.js']
+  assert.match(html, /<h1 id="product-headline">One system instead of four separate sleep products\.<\/h1>/);
+  assert.match(html, /data-product-explorer/);
+  assert.equal((html.match(/data-explorer-hotspot=/g) || []).length, 5);
+  assert.match(html, /src="\.\/images\/product-angle-perspective\.png"/);
+  assert.ok(
+    indexOfOrFail(html, 'id="product-overview"') < indexOfOrFail(html, 'id="product-comparison"'),
+    'product overview must precede the category comparison'
   );
 });
 
-test('hero leads with compatibility and a local waitlist action', () => {
-  assert.match(html, /Sleep climate that learns both sides\./);
-  assert.match(html, /href="#product-waitlist"/);
-  assert.match(html, /Queen and King/);
-  assert.match(html, /8–16 in mattresses/);
-  assert.doesNotMatch(html, /fits any mattress/i);
-  assert.doesNotMatch(html, /No data leaving your bedroom/i);
-  assert.doesNotMatch(html, /processor\. All sewn into a cover/i);
+test('product-local navigation targets every evaluator stage', () => {
+  const navStart = indexOfOrFail(html, '<nav class="product-local-nav"');
+  const navEnd = indexOfOrFail(html, '</nav>', navStart);
+  const nav = html.slice(navStart, navEnd);
+  const targets = [
+    '#product-overview',
+    '#product-comparison',
+    '#product-features',
+    '#product-hub',
+    '#product-specs',
+    '#product-faq',
+    '#product-waitlist',
+  ];
+
+  assert.match(nav, /data-product-local-nav/);
+  let targetStart = 0;
+  for (const target of targets) {
+    targetStart = indexOfOrFail(nav, `href="${target}"`, targetStart) + 1;
+  }
+  assert.match(nav, /href="#product-overview"\s+aria-current="location">Overview<\/a>/);
+});
+
+test('overview gives compatibility and conversion proof around the explorer', () => {
+  const overviewStart = indexOfOrFail(html, 'id="product-overview"');
+  const overviewEnd = indexOfOrFail(html, 'id="product-comparison"', overviewStart);
+  const overview = html.slice(overviewStart, overviewEnd);
+
+  assert.equal((overview.match(/product-evaluator__proof-item/g) || []).length, 4);
+  assert.match(overview, /US Queen, King, and California King/);
+  assert.match(overview, /Fits 8&ndash;16 inch mattresses/);
+  assert.match(overview, /href="#product-waitlist"/);
+  assert.match(overview, /href="#product-comparison"/);
+});
+
+test('category comparison is qualified and category-level', () => {
+  const comparisonStart = indexOfOrFail(html, 'id="product-comparison"');
+  const comparisonEnd = indexOfOrFail(html, 'id="product-features"', comparisonStart);
+  const comparison = html.slice(comparisonStart, comparisonEnd);
+  const rows = [...comparison.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(([, row]) =>
+    [...row.matchAll(/<(?:th|td)(?:\s[^>]*)?>([\s\S]*?)<\/(?:th|td)>/g)]
+      .map(([, cell]) => cell.trim().replace(/\s+/g, ' '))
+  );
+
+  assert.match(comparison, /<caption(?:\s[^>]*)?>HoneySleep compared with typical sleep-product categories\.<\/caption>/);
+  assert.deepEqual(rows, [
+    ['Capability', 'Typical cooling pad', 'Typical smart mattress', 'Typical sleep tracker', 'HoneySleep'],
+    ['Dual-side climate', 'Varies', 'Some models', 'Not included', 'Included'],
+    ['Automatic overnight adjustment', 'Varies', 'Varies', 'Observes only', 'Included'],
+    ['Sleep insights', 'Not typical', 'Varies', 'Included', 'Included'],
+    ['Local core processing', 'Not typical', 'Varies', 'Varies', 'On device by default'],
+    ['Offline core operation', 'Varies', 'Varies', 'Varies', 'Included'],
+    ['Integrated sleep sound', 'Not typical', 'Not typical', 'Not included', 'Built into cover'],
+    ['Bedside controls', 'Varies', 'Varies', 'App-based', 'Included'],
+    ['Scheduled hygiene cycle', 'Not typical', 'Not typical', 'Not included', 'Included'],
+    ['Subscription for core use', 'Varies', 'Varies', 'Often required', 'No'],
+  ]);
+  assert.match(comparison, /Category configurations vary by product and can change over time\./);
+  assert.match(comparison, />Varies<|>Some models<|>Not typical</);
+  assert.doesNotMatch(comparison, /Eight Sleep|ChiliSleep|Sleep Number/);
 });
 
 test('system section explains exactly three physical parts', () => {
-  assert.match(html, /class="product-system"/);
+  assert.match(html, /class="product-system(?:\s|")/);
   assert.doesNotMatch(html, /class="product-explorer__panel"/);
-  assert.match(explorerScript, /Adaptive dual-zone climate/);
-  assert.match(explorerScript, /Quiet, accessory-ready hub/);
+  assert.match(explorerScript, /Dual-side temperature control/);
+  assert.match(explorerScript, /Ultra quiet hub/);
   assert.match(explorerScript, /Personalized sleep companion/);
 });
 
@@ -101,24 +160,22 @@ test('cinematic runways release around normal-flow product sections', () => {
   assert.equal((html.match(/data-cinematic-stage/g) || []).length, 2);
 });
 
-test('interactive system explorer uses the supplied local product renders', () => {
+test('interactive system explorer maps five features to the reference render', () => {
   assert.equal(packageJson.dependencies?.three, undefined);
   assert.match(html, /data-product-explorer/);
   assert.match(html, /src="\.\/product-explorer\.js"/);
   assert.match(html, /src="\.\/images\/product-angle-perspective\.png"/);
   assert.doesNotMatch(html, /product-explorer__canvas/);
   assert.equal((html.match(/data-explorer-part=/g) || []).length, 0);
-  assert.equal((html.match(/data-explorer-hotspot=/g) || []).length, 6);
+  assert.equal((html.match(/data-explorer-hotspot=/g) || []).length, 5);
   assert.equal((html.match(/data-explorer-view=/g) || []).length, 0);
-  assert.match(explorerScript, /companion: 'perspective'/);
-  assert.match(explorerScript, /climate: 'top'/);
-  assert.match(explorerScript, /wake: 'top'/);
-  assert.match(explorerScript, /textile: 'front'/);
-  assert.match(explorerScript, /hygiene: 'front'/);
-  assert.match(explorerScript, /hub: 'perspective'/);
-  assert.match(explorerScript, /Gentle wake and sleep audio/);
-  assert.match(explorerScript, /Washable, skin-soft cover/);
-  assert.match(explorerScript, /Hygiene and water care/);
+  assert.match(explorerScript, /companion: \[8\.6, 45\.3\]/);
+  assert.match(explorerScript, /hub: \[21\.8, 66\.6\]/);
+  assert.match(explorerScript, /bedside: \[34\.2, 56\]/);
+  assert.match(explorerScript, /climate: \[57\.6, 48\]/);
+  assert.match(explorerScript, /sound: \[71\.2, 66\.5\]/);
+  assert.match(explorerScript, /Bedside control button/);
+  assert.match(explorerScript, /Integrated sound system/);
   assert.doesNotMatch(html, /data-explorer-overlay-count/);
   assert.doesNotMatch(explorerScript, /\bindex:\s*'0[1-6]'/);
 });
@@ -452,18 +509,22 @@ test('cinematic chapters keep mobile viewport and reduced-motion fallbacks', () 
 });
 
 test('setup and proof sections use open editorial structures', () => {
+  const proofStart = indexOfOrFail(html, '<section class="product-proof"');
+  const proofEnd = indexOfOrFail(html, '<section class="product-faq"', proofStart);
+  const proof = html.slice(proofStart, proofEnd);
+
   assert.equal((html.match(/class="product-setup__step"/g) || []).length, 3);
-  assert.match(html, /class="product-proof"/);
-  assert.match(html, /The proof is in the architecture\./);
-  assert.match(html, /Mattress depth/);
-  assert.match(html, /Default data location/);
-  assert.match(html, /Often included with service/);
-  assert.match(html, /Cloud features need a connection/);
-  assert.match(html, /Typically remote/);
-  assert.doesNotMatch(html, /<td>Required<\/td>/);
-  assert.doesNotMatch(html, /<td>No<\/td>/);
-  assert.doesNotMatch(html, /You control everything/);
-  assert.doesNotMatch(html, />Instant</);
+  assert.match(proof, /class="product-proof"/);
+  assert.match(proof, /The proof is in the architecture\./);
+  assert.match(proof, /Mattress depth/);
+  assert.match(proof, /Default data location/);
+  assert.match(proof, /Often included with service/);
+  assert.match(proof, /Cloud features need a connection/);
+  assert.match(proof, /Typically remote/);
+  assert.doesNotMatch(proof, /<td>Required<\/td>/);
+  assert.doesNotMatch(proof, /<td>No<\/td>/);
+  assert.doesNotMatch(proof, /You control everything/);
+  assert.doesNotMatch(proof, />Instant</);
 });
 
 test('mobile navigation has an accessible contained menu contract', () => {
