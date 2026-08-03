@@ -350,6 +350,53 @@ test('interactive system explorer maps five features to the reference render', (
   assert.doesNotMatch(explorerScript, /\bindex:\s*'0[1-6]'/);
 });
 
+test('product evaluator uses stable grids and sticky local navigation', () => {
+  assert.match(css, /\.product-local-nav\s*\{[^}]*position:\s*sticky;/s);
+  assert.match(css, /\.product-local-nav\s*\{[^}]*top:\s*var\(--product-ribbon-height,\s*66px\);/s);
+  assert.match(css, /\.product-evaluator__heading\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1\.15fr\) minmax\(18rem,\s*0\.85fr\);/s);
+  assert.match(css, /\.product-evaluator__proof\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\);/s);
+});
+
+test('feature index is sticky but releases before the hub section', () => {
+  assert.match(css, /\.product-feature-index\s*\{[^}]*position:\s*sticky;/s);
+  assert.doesNotMatch(css, /\.product-feature-index\s*\{[^}]*position:\s*fixed;/s);
+  assert.match(css, /\.product-feature-evaluator__layout\s*\{[^}]*grid-template-columns:\s*minmax\(11rem,\s*0\.26fr\) minmax\(0,\s*0\.74fr\);/s);
+});
+
+test('hub media and form controls have stable responsive dimensions', () => {
+  assert.match(css, /\.product-hub-compare__images\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/s);
+  assert.match(css, /\.product-hub-compare__slot > div\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*10;/s);
+  assert.match(css, /\.product-waitlist fieldset\s*\{[^}]*min-width:\s*0;/s);
+  assert.match(css, /@media \(max-width:\s*720px\)[\s\S]*\.product-mobile-cta\s*\{[^}]*display:\s*flex;/s);
+});
+
+test('mobile comparison does not require page-level horizontal scrolling', () => {
+  assert.match(css, /@media \(max-width:\s*720px\)[\s\S]*\.product-category-table[\s\S]*display:\s*block;/s);
+  assert.match(css, /@media \(max-width:\s*720px\)[\s\S]*\.product-category-table tr[\s\S]*grid-template-columns:\s*minmax\(0,\s*1fr\);/s);
+
+  const comparisonStart = indexOfOrFail(html, 'id="product-comparison"');
+  const comparisonEnd = indexOfOrFail(html, 'id="product-features"', comparisonStart);
+  const comparison = html.slice(comparisonStart, comparisonEnd);
+  const categoryLabels = [...comparison.matchAll(/<td\s+data-category="([^"]+)">/g)]
+    .map(([, category]) => category);
+
+  assert.equal(categoryLabels.length, 36);
+  assert.deepEqual([...new Set(categoryLabels)], [
+    'Typical cooling pad',
+    'Typical smart mattress',
+    'Typical sleep tracker',
+    'HoneySleep',
+  ]);
+});
+
+test('cinematic styling and decorative radial orbs are removed', () => {
+  assert.doesNotMatch(css, /product-cinematic|has-cinematic-scroll/);
+  assert.doesNotMatch(css, /\.product-page::before\s*\{[^}]*radial-gradient/s);
+  assert.doesNotMatch(css, /\.product-explorer__panel > h3\s*\{[^}]*font-size:\s*clamp/s);
+  assert.match(css, /\.product-explorer__panel > h3\s*\{[^}]*font-size:\s*2\.35rem;/s);
+  assert.match(css, /@media \(max-width:\s*720px\)[\s\S]*\.product-explorer__panel > h3\s*\{[^}]*font-size:\s*1\.55rem;/s);
+});
+
 test('compatibility and setup remove fit objections before the form', () => {
   const compatibilityStart = indexOfOrFail(html, 'id="product-compatibility"');
   const compatibilityEnd = indexOfOrFail(html, 'id="product-specs"', compatibilityStart);
