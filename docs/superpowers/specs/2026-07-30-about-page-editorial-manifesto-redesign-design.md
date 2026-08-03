@@ -1,223 +1,168 @@
-# HoneySleep About Page Editorial Manifesto Redesign
+# HoneySleep About Page Editorial Redesign
 
 ## Summary
 
-Redesign `about.html` as a restrained editorial manifesto that explains why HoneySleep exists without turning the page into a product landing page. Typography, spacing, copy, and section rhythm carry the narrative. The page uses two atmospheric images in total: one in the hero and one in the mission section.
+Rebuild `about.html` as a restrained company and culture page. The narrative has three parts:
 
-The approved hero statement is:
+1. HoneySleep's company overview and long-term mission.
+2. Tony Zhao's founder story, pain point, and reason for starting the company.
+3. The present-day team and HoneySleep's single core value.
 
-> Sleep should ask less of you.
+The page is not a product explainer. It removes the current product-principle sequence, product-status copy, image-heavy feature rows, United States positioning, section labels, and main-content sales CTA.
 
-Affordability belongs in the founder story, where it has context. The page must not emphasize HoneySleep as an American company or suggest that the product is only for American bedrooms.
+The final core value is:
+
+> 好眠可及，科技无扰
+>
+> Good sleep within reach. Technology without intrusion.
 
 ## Goals
 
-- Establish a high-end, editorial About-page identity.
-- Explain Tony Zhao's motivation: everyone should be able to afford genuinely good sleep.
-- Reduce the page from six renderings to two meaningful images.
-- Keep the founder story entirely image-free.
-- Replace abstract startup language with specific, human copy.
-- Preserve the current navigation, waitlist behavior, footer, accessibility, and responsive support.
+- Present HoneySleep as a company with a clear mission, founder motivation, and culture.
+- Explain the long-term goal of a complete sleep system that gives the phone no reason to remain in the bedroom.
+- Keep the founder story specific, readable, and human.
+- Express company culture through one memorable bilingual value rather than a list of corporate principles.
+- Reduce the main page to one atmospheric hero image and no other renderings.
+- Preserve the existing navigation, footer, localization script, accessibility, and responsive support.
 
 ## Non-Goals
 
+- Do not present product features, specifications, preview status, testing progress, or availability.
+- Do not emphasize HoneySleep as an American company or suggest it only serves American bedrooms.
+- Do not add founder, employee, office, lifestyle, or product renderings below the hero.
+- Do not add invented employee names, biographies, quotations, headcount, or performance claims.
 - Do not redesign the global navigation or footer.
-- Do not add a new JavaScript framework or animation library.
-- Do not turn the page into a product specification or sales page.
-- Do not add team portraits, founder portraits, decorative renders, feature cards, or fake proof.
-- Do not claim that HoneySleep serves only the United States.
+- Do not add a frontend framework or animation library.
 
-## Approved Direction
+## Visual Direction
 
-### Visual Character
+### Character
 
-- Dark editorial canvas using the existing near-black, warm ivory, muted cyan, and warm neutral palette.
-- Strong sans-serif display typography supported by compact monospaced labels.
-- Hairline rules, numbered sections, asymmetric grids, and generous negative space.
-- No decorative cards, glass panels, gradients used as decoration, or nested containers.
+- High-end editorial composition on the existing near-black, warm ivory, muted cyan, and warm neutral palette.
+- Strong sans-serif display typography with readable body copy and generous negative space.
+- Hairline rules and asymmetric text grids create structure without cards.
+- Section hierarchy comes from scale, spacing, and contrast. The main page uses no eyebrows, kickers, numbered labels, category tags, or decorative captions.
 - Restrained motion only: subtle opacity and vertical reveals, with full reduced-motion support.
 
 ### Image Policy
 
-The page uses exactly two images:
+The main About page uses exactly one meaningful image: the atmospheric hero bedroom image.
 
-1. **Hero image:** an atmospheric HoneySleep bedroom or product scene. It establishes the brand world and leaves a quiet area for the headline.
-2. **Mission image:** a calm, phone-free bedroom. Nobody should be looking at or operating a screen.
+- The hero image establishes the HoneySleep world and leaves a calm, dark area for the headline.
+- The founder story is text-only.
+- The team and culture section is text-only.
+- The current founder sleeper image, three principle images, and mission dashboard image are removed from the HTML structure rather than hidden with CSS.
+- The global footer is outside this image count and remains unchanged.
 
-The founder story, affordability statement, and three principles use no images. Existing images for the founder and principles are removed from the page structure rather than hidden with CSS.
+## Content Structure And Final Copy
 
-Until a new phone-free mission image is available, an existing sleeping-bedroom asset may be reused if it does not contradict the copy. `feature-companion.jpg` must not be used because it shows a person operating a dashboard.
+### 1. Company Overview And Mission
 
-## Page Structure And Copy
-
-### 1. Hero
-
-**Label:** `Why we exist`
+This is the hero and opening statement. It has no visible label above the headline.
 
 **Headline:**
 
 > Sleep should ask less of you.
 
-**Supporting copy:**
+**Body:**
 
-> HoneySleep began with a simple frustration: the bedroom was filling up with technology, but rest was not becoming any simpler.
+> HoneySleep exists because the bedroom has become crowded with things that ask for attention. We want to move in the other direction.
 
-The hero uses the first of the two images. Content sits in the lower portion of the frame with enough tonal contrast for white text. The headline is philosophical rather than transactional; pricing and subscription language do not appear above the fold.
+> Our mission is to make genuinely good sleep easier to afford, then build toward a complete sleep system that lets the phone stay outside the bedroom.
+
+> No settings to change in the middle of the night. No dashboard waiting first thing in the morning. The room should know enough to help and be quiet enough to leave you alone.
+
+The hero image sits behind the content with enough tonal control for readable text. The composition remains philosophical and company-led. It contains no product feature list, button, or waitlist form.
 
 ### 2. Founder Story
 
-**Label:** `01 / The founder story / 2025`
+This section has no label, date kicker, portrait, or rendering.
 
 **Headline:**
 
-> It started with a hot bed and another bad morning.
+> Tony kept waking up tired.
 
 **Body:**
 
-> Tony Zhao didn't start with a grand theory about sleep. He was hot, tired, and annoyed by what it cost to fix.
+> Tony Zhao started HoneySleep after too many mornings that felt the same. He had spent enough time in bed, but he did not feel rested.
 
-> The systems that did the most cost too much and often came with a monthly fee. The cheaper gadgets were easier to buy, but they didn't do enough. HoneySleep began in that gap.
+> He tried the usual gadgets, apps, and routines. The systems that seemed capable were expensive and often came with monthly fees. The affordable ones mostly produced more data and another screen to check.
 
-**Founder statement:**
+> Tony wanted something different: sleep technology people could afford, which handled more of the night without turning sleep into a project. That became the reason for HoneySleep.
 
-> Everyone should be able to afford a truly good night's sleep.
+The copy uses a wide editorial headline and a narrower reading column. Desktop may use two body columns if the reading order remains obvious. Mobile uses one column.
 
-The founder statement is an approved paraphrase of the motivation supplied by the founder. It must not be presented as a verbatim historical quotation unless Tony confirms the wording.
+### 3. Team And Culture
 
-This section is image-free. On desktop, the label occupies a narrow rail and the story occupies the main column. The body splits into two readable text columns, followed by the founder statement across the main column. On mobile, everything becomes one column.
+This section contains the only provisional team description. It must be verified by the founder before a public production launch.
 
-### 3. Why A Cover
+**Team introduction:**
 
-This replaces the current United States company strip.
+> HoneySleep is still a small, founder-led company. The team works across research, design, engineering, and the day-to-day work of building the company.
 
-**Label:** `Why a cover`
+**Core value in Chinese:**
 
-**Headline:**
+> 好眠可及，科技无扰
 
-> Make the bed better. Keep the price honest.
+**English expression:**
 
-**Body:**
+> Good sleep within reach. Technology without intrusion.
 
-> HoneySleep works with the bed you already own. You shouldn't have to replace a good mattress just to sleep at a better temperature.
+**Supporting copy:**
 
-The section uses the existing warm ivory color field and contains no image. Its role is to connect the founder's affordability goal to a concrete product decision.
+> It is the standard behind how we work and make decisions: bring good sleep within reach, while keeping technology from taking more attention than it gives back.
 
-### 4. Early Decisions
+The bilingual value is the dominant typographic moment after the hero. Do not add a culture-value grid, icons, labels, invented team quotes, or additional principles.
 
-**Label:** `02 / Early decisions`
+## Closing Behavior
 
-**Headline:**
+- Remove the main-content `We're starting with the cover` early-access section because it changes the page back into a product pitch.
+- End the main narrative with the team and culture statement.
+- Retain the existing global footer and its waitlist form unchanged.
+- Preserve `about.js` support for the footer form and mobile navigation. Remove selectors or branches that only serve deleted main-content elements if they are no longer needed.
 
-> Three things we decided at the beginning.
+## Metadata
 
-**Introduction:**
-
-> These choices shape what we build and what we leave out.
-
-The principles appear as three numbered editorial rows, not cards and not image-and-copy alternations.
-
-#### 01 — Privacy
-
-**Headline:**
-
-> Your night stays in your room.
-
-**Body:**
-
-> Sleep data is personal. Core processing happens on the local hub, so the system can learn without sending every night to a remote server.
-
-#### 02 — Ownership
-
-**Headline:**
-
-> Pay for the product, not permission to use it.
-
-**Body:**
-
-> The features you bought should keep working. No monthly payment to unlock the comfort system sitting beside your bed.
-
-#### 03 — Restraint
-
-**Headline:**
-
-> You should be asleep, not managing sleep.
-
-**Body:**
-
-> HoneySleep should make small changes while you rest, then get out of the way. No need to check a score at two in the morning. No celebration when it does its job.
-
-### 5. Mission
-
-**Label:** `03 / Where this goes`
-
-**Headline:**
-
-> Less sleep tech to think about.
-
-**Body:**
-
-> The goal isn't a bedroom full of devices. It is a bed that handles more on its own, so the phone can stay somewhere else. Set things up once. Then sleep.
-
-The mission section uses the second and final image. On desktop, the copy occupies the left side and the phone-free bedroom occupies the larger right side. On mobile, copy precedes the image. The image must not show an active phone or someone interacting with a dashboard.
-
-### 6. Early Access
-
-**Label:** `The first product`
-
-**Headline:**
-
-> We're starting with the cover.
-
-**Body:**
-
-> The first HoneySleep product adds dual-zone temperature control, sound, and local processing to the bed you already own. We're still building it. Join early access if you want to follow along.
-
-**Primary action:** `Get early access`
-
-Retain the current email form behavior, validation, success state, and error state. The form stays visually secondary to the page story until this closing section.
-
-## SEO And Metadata
-
-- Change the page description so it no longer leads with `US sleep technology company`.
-- Suggested description: `Why HoneySleep is building quieter, more affordable sleep technology that works with the bed you already own.`
-- Keep the page title `About HoneySleep`.
-- Continue using a relevant HoneySleep bedroom image for Open Graph sharing.
+- Keep the title `About HoneySleep`.
+- Replace the current United States-led description.
+- Final description: `Meet HoneySleep, read Tony Zhao's founder story, and learn the mission and culture behind a quieter, more accessible way to sleep.`
+- Use the atmospheric HoneySleep bedroom image for Open Graph sharing.
 
 ## Responsive Behavior
 
-- Desktop content width remains close to the existing 1160px shell.
-- The hero remains large but must reveal the beginning of the next section on common laptop and desktop viewports.
-- Founder copy moves from label rail plus two text columns to a single column below 760px.
-- Principle rows collapse from number, headline, and body columns into a stacked layout while retaining their numbering and dividers.
-- Mission copy precedes its image on mobile.
-- Display type uses breakpoint-specific sizes, not viewport-width font scaling.
-- Long headings use balanced wrapping and must not overlap adjacent content.
+- Keep the desktop content width close to the existing 1160px shell.
+- The hero should reveal a hint of the founder section on common laptop and desktop viewports.
+- The founder story may use an asymmetric desktop grid but collapses to one readable column below 760px.
+- The bilingual culture statement uses stable breakpoint sizes and balanced wrapping. Do not size type directly from viewport width.
+- Chinese and English lines must remain legible without overlap at 320px width.
+- The footer keeps its existing responsive behavior.
 
 ## Accessibility
 
 - Preserve the skip link, semantic landmarks, heading order, keyboard navigation, and visible focus styles.
-- Use descriptive alt text for both images.
-- The mission image alt text must describe the phone-free bedroom without making unsupported product claims.
-- Decorative labels and section numbers remain visible text; they do not replace semantic headings.
-- Respect `prefers-reduced-motion` and do not require animation to reveal content.
-- Maintain WCAG AA contrast for body text, labels, inputs, and focus indicators.
+- Give the hero image descriptive alt text without unsupported claims.
+- Mark the Chinese value with `lang="zh-Hans"` and retain English as the document language.
+- Do not rely on animation, color, or the removed labels to communicate section hierarchy.
+- Respect `prefers-reduced-motion`.
+- Maintain WCAG AA contrast for body text, navigation, forms, and focus indicators.
 
 ## Technical Approach
 
 - Continue using vanilla HTML, CSS, and the existing `about.js` behavior.
-- Rewrite the main content structure in `about.html` to remove four image figures and introduce editorial rows.
-- Replace the image-heavy rules in `about.css` with the approved rail, row, and text-column layouts.
-- Keep existing waitlist selectors and data attributes so form behavior remains unchanged.
-- Do not modify unrelated global page styles unless a shared rule directly prevents the approved layout.
-- Remove obsolete About-page CSS after the new structure is in place.
+- Preserve the user-added `localization.js` include in `about.html`.
+- Rewrite the main content structure in `about.html` around the three approved sections.
+- Replace image-heavy rules in `about.css` with hero, founder-copy, and culture-statement layouts.
+- Remove obsolete About-page CSS for founder media, company strip, principle media rows, mission media, and main CTA.
+- Keep the global footer markup and shared waitlist data attributes intact.
+- Do not modify unrelated global styles or other pages.
 
 ## Verification
 
-- Run the existing `about.test.js` suite and update assertions only where the approved copy or structure changed.
-- Verify the page at desktop and mobile widths with Playwright screenshots.
-- Check that only two meaningful images appear in the main About-page content.
-- Check that no American-only positioning remains in visible copy or metadata.
-- Check the founder story and principles at narrow widths for readable line length and no overflow.
-- Test both About-page and footer waitlist forms, including invalid email, success, and error states.
-- Verify keyboard focus order, mobile navigation, and reduced-motion behavior.
+- Update and run `about.test.js` for the new copy, structure, one-image count, removed labels, and preserved footer form.
+- Run the relevant localization tests because `about.html` includes `localization.js`.
+- Verify desktop and mobile layouts with Playwright screenshots.
+- Confirm only one meaningful image appears in the main About-page content.
+- Confirm the page contains no founder rendering, team rendering, product showcase, product-status copy, American-only positioning, section labels, or main-content waitlist.
+- Verify readable wrapping at 320px, 760px, 1024px, and wide desktop widths.
+- Test mobile navigation, footer email validation, success and error states, keyboard focus order, and reduced-motion behavior.
 - Confirm the browser console contains no errors.
