@@ -1,39 +1,60 @@
-# Google Sheets Waitlist Setup
+# Feishu Waitlist Setup
 
-## Step 1 — Create the Sheet
-1. Go to **sheets.new**
-2. In A1 type `Email`, in B1 type `Timestamp`
+HoneySleep stores waitlist submissions in a Feishu Bitable table through the server-side `/api/waitlist` endpoint.
 
-## Step 2 — Deploy the Script
-1. In the Sheet: **Extensions → Apps Script**  ← MUST create from the Sheet!
-2. Delete any default code, paste the script below
-3. Click **Deploy → New deployment**
-4. ⚙️ gear icon → **Web app**
-5. Execute as: **Me** / Who has access: **Anyone**
-6. Click **Deploy** → authorize → copy the URL ending in `/exec`
-7. Paste the URL into `index.html` line 57
+## Create the Feishu fields
 
-**⚠️ After any code change, you MUST "Deploy → New deployment" again.**
+Create these columns in the configured Bitable table. Field names and capitalization must match exactly.
 
-## Step 3 — Test it
-Open this URL in your browser (replace with your actual URL):
-`https://script.google.com/macros/s/YOUR_ID/exec?email=test@example.com`
+| Column | Type | Used by |
+| --- | --- | --- |
+| Email | Text | Every waitlist |
+| Timestamp | Text | Every waitlist |
+| Source | Text | Every waitlist |
+| Mattress Size | Text | Product page |
+| Sleep Problem | Text | Product page |
+| Purchase Timing | Text | Product page |
 
-Then refresh your Sheet — you should see `test@example.com` in row 2.
+The Product page sends all three qualification fields. Waitlists on other pages remain email-only and leave the Product-specific columns empty.
 
-## The Script (paste into Apps Script)
-```js
-function doGet(e) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  const email = e.parameter.email;
-  if (email) {
-    sheet.appendRow([email, new Date().toISOString()]);
-  }
-  return ContentService.createTextOutput("ok");
+## Configure Feishu access
+
+1. Create a Feishu app with permission to add records to the target Bitable table.
+2. Add the app as a collaborator on the Bitable base.
+3. Confirm that `FEISHU_BASE_ID` and `FEISHU_TABLE_ID` in `server.js` identify the intended base and table.
+4. Set `FEISHU_APP_SECRET` in the server environment. The waitlist endpoint cannot authenticate without it.
+5. Set `FEISHU_APP_ID` when using an app other than the default configured in `server.js`.
+6. Restart or redeploy the server after changing environment variables.
+
+Never expose `FEISHU_APP_SECRET` in browser code or commit it to the repository.
+
+## Verify submissions
+
+With the server running, submit both request types and confirm that each creates a Bitable record.
+
+Email-only request:
+
+```json
+{
+  "email": "reader@example.com",
+  "source": "Blogs"
 }
 ```
 
-## Troubleshooting
-- **"Script not found" when opening the test URL**: You didn't deploy as Web App. Redo Step 2.
-- **Test URL works but site doesn't**: Check the URL in index.html matches exactly.
-- **Nothing in Sheet after test URL works**: The script might not be bound. Make sure you created it via Extensions → Apps Script inside the Sheet, not from script.google.com.
+The new record should populate only Email, Timestamp, and Source.
+
+Qualified Product request:
+
+```json
+{
+  "email": "shopper@example.com",
+  "source": "Product",
+  "mattressSize": "california-king",
+  "sleepProblem": "temperature",
+  "purchaseTiming": "3-6-months"
+}
+```
+
+The new record should also populate Mattress Size, Sleep Problem, and Purchase Timing. Verify both the email-only request and the qualified Product request before treating the integration as ready.
+
+If authentication fails, confirm that `FEISHU_APP_SECRET` is set and the app has access to the base. If writing fails, confirm the table IDs, column names, and Bitable permissions.
