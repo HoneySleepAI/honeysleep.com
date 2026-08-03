@@ -17,6 +17,8 @@ const PRODUCT_VALUES = Object.freeze({
 const cleanString = (value) => typeof value === 'string' ? value.trim() : '';
 
 function normalizeWaitlistRequest(payload = {}) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) payload = {};
+
   const email = cleanString(payload.email).toLowerCase();
   if (!EMAIL_PATTERN.test(email)) {
     throw new WaitlistRequestError('Invalid email', 'email');

@@ -264,7 +264,7 @@
       const response = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, source: 'Product' })
+        body: JSON.stringify({ email, source: 'Product Preview' })
       });
 
       const result = await response.json();

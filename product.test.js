@@ -620,7 +620,16 @@ test('product script preserves reveal and waitlist behavior', () => {
   assert.match(script, /IntersectionObserver/);
   assert.match(script, /prefers-reduced-motion/);
   assert.match(script, /\/api\/waitlist/);
-  assert.match(script, /source:\s*['"]Product['"]/);
   assert.match(script, /Please enter a valid email address\./);
   assert.match(script, /We couldn't add you right now\. Please try again\./);
+});
+
+test('legacy Product email-only waitlists use distinct non-Product sources', () => {
+  const footerWaitlist = html.slice(html.indexOf('<!-- Footer waitlist -->'));
+  const unqualifiedProductPayload = /JSON\.stringify\(\{\s*email,\s*source:\s*(['"])Product\1\s*,?\s*\}\)/;
+
+  assert.match(script, /JSON\.stringify\(\{\s*email,\s*source:\s*['"]Product Preview['"]\s*\}\)/);
+  assert.match(footerWaitlist, /JSON\.stringify\(\{\s*email,\s*source:\s*['"]Product Footer['"]\s*\}\)/);
+  assert.doesNotMatch(script, unqualifiedProductPayload);
+  assert.doesNotMatch(footerWaitlist, unqualifiedProductPayload);
 });

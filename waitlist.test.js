@@ -14,6 +14,17 @@ test('email-only waitlists normalize email and preserve their source', () => {
   );
 });
 
+test('malformed non-object payloads produce a typed email error', () => {
+  for (const payload of [null, [], 'person@example.com', 42, true]) {
+    assert.throws(
+      () => normalizeWaitlistRequest(payload),
+      (error) => error instanceof WaitlistRequestError
+        && error.message === 'Invalid email'
+        && error.field === 'email',
+    );
+  }
+});
+
 test('Product waitlists require a mattress size', () => {
   assert.throws(
     () => normalizeWaitlistRequest({ email: 'person@example.com', source: 'Product' }),
