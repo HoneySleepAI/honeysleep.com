@@ -350,23 +350,67 @@ test('interactive system explorer maps five features to the reference render', (
   assert.doesNotMatch(explorerScript, /\bindex:\s*'0[1-6]'/);
 });
 
-test('setup and proof sections use open editorial structures', () => {
-  const proofStart = indexOfOrFail(html, '<section class="product-proof"');
-  const proofEnd = indexOfOrFail(html, '<section class="product-faq"', proofStart);
-  const proof = html.slice(proofStart, proofEnd);
+test('compatibility and setup remove fit objections before the form', () => {
+  const compatibilityStart = indexOfOrFail(html, 'id="product-compatibility"');
+  const compatibilityEnd = indexOfOrFail(html, 'id="product-specs"', compatibilityStart);
+  const compatibility = html.slice(compatibilityStart, compatibilityEnd);
 
-  assert.equal((html.match(/class="product-setup__step"/g) || []).length, 3);
-  assert.match(proof, /class="product-proof"/);
-  assert.match(proof, /The proof is in the architecture\./);
-  assert.match(proof, /Mattress depth/);
-  assert.match(proof, /Default data location/);
-  assert.match(proof, /Often included with service/);
-  assert.match(proof, /Cloud features need a connection/);
-  assert.match(proof, /Typically remote/);
-  assert.doesNotMatch(proof, /<td>Required<\/td>/);
-  assert.doesNotMatch(proof, /<td>No<\/td>/);
-  assert.doesNotMatch(proof, /You control everything/);
-  assert.doesNotMatch(proof, />Instant</);
+  assert.match(compatibility, /Queen, King, and California King/);
+  assert.match(compatibility, /8&ndash;16 inches/);
+  assert.match(compatibility, /most adjustable bases/);
+  assert.equal((compatibility.match(/class="product-setup__step"/g) || []).length, 3);
+  assert.deepEqual(
+    [...compatibility.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, heading]) => heading),
+    ['Fit the cover', 'Connect the hub', 'Place the companion']
+  );
+});
+
+test('specifications and assurances stay visible before the FAQ', () => {
+  const specsStart = indexOfOrFail(html, 'id="product-specs"');
+  const specsEnd = indexOfOrFail(html, 'id="product-faq"', specsStart);
+  const specs = html.slice(specsStart, specsEnd);
+
+  assert.match(specs, /59&deg;F&ndash;110&deg;F system range/);
+  assert.match(specs, /mmWave movement and sleep patterns/);
+  assert.match(specs, /30 dB design target at 1 metre/);
+  assert.match(specs, /On device by default/);
+  assert.match(specs, /Core adjustments continue offline/);
+  assert.match(specs, /href="\.\/support-returns\.html"/);
+  assert.match(specs, /href="\.\/support-warranty\.html"/);
+  assert.match(specs, /href="\.\/support-shipping\.html"/);
+});
+
+test('FAQ contains purchase-stage questions without compatibility contradictions', () => {
+  const faqStart = indexOfOrFail(html, 'id="product-faq"');
+  const faqEnd = indexOfOrFail(html, 'id="product-waitlist"', faqStart);
+  const faq = html.slice(faqStart, faqEnd);
+
+  assert.match(faq, /Why is there no subscription\?/);
+  assert.match(faq, /What happens to my sleep data\?/);
+  assert.match(faq, /What happens during an internet or power outage\?/);
+  assert.match(faq, /When will pricing and ordering be available\?/);
+  assert.match(faq, /Queen, King, and California King/);
+});
+
+test('qualified waitlist has two accessible steps and four data fields', () => {
+  const formStart = indexOfOrFail(html, '<form class="product-waitlist" id="product-waitlist-form" novalidate>');
+  const formEnd = indexOfOrFail(html, '</form>', formStart);
+  const form = html.slice(formStart, formEnd);
+  const successEnd = indexOfOrFail(html, '</div>', formEnd) + '</div>'.length;
+  const success = html.slice(formEnd, successEnd);
+
+  assert.equal((form.match(/data-waitlist-step=/g) || []).length, 2);
+  assert.deepEqual(
+    [...new Set([...form.matchAll(/\bname="([^"]+)"/g)].map(([, name]) => name))],
+    ['mattressSize', 'sleepProblem', 'purchaseTiming', 'email']
+  );
+  assert.match(form, /value="california-king"/);
+  assert.match(form, /data-waitlist-next/);
+  assert.match(form, /data-waitlist-back/);
+  assert.match(form, /No payment required\. Pricing is shared before ordering\./);
+  assert.equal((form.match(/data-field-error=/g) || []).length, 4);
+  assert.match(form, /<fieldset\s+data-waitlist-step="1"(?![^>]*\bhidden\b)[^>]*>/);
+  assert.match(success, /data-product-waitlist-success\s+hidden\s+tabindex="-1"/);
 });
 
 test('mobile navigation has an accessible contained menu contract', () => {
