@@ -4,6 +4,7 @@ const test = require("node:test");
 
 const html = fs.readFileSync("support.html", "utf8");
 const css = fs.readFileSync("styles.css", "utf8");
+const shippingHtml = fs.readFileSync("support-shipping.html", "utf8");
 
 test("support hub uses an image-led hero with service facts", () => {
   assert.match(html, /class="support-hero__media"/);
@@ -60,4 +61,8 @@ test("embedded concierge is centered and wider on the support hero", () => {
   assert.match(css, /\.support-hero__copy\s*\{[^}]*width:\s*100%/s);
   assert.match(css, /\.support-page \.support-hero__search\s*\{[^}]*width:\s*min\(760px, 100%\)[^}]*margin-inline:\s*auto/s);
   assert.match(css, /\.support-chat--embedded\s*\{[^}]*width:\s*100%/s);
+});
+
+test("support compatibility guidance includes California King", () => {
+  assert.match(shippingHtml, /California King/i);
 });
