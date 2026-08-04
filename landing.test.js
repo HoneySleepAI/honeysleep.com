@@ -101,6 +101,7 @@ test('product section uses clear system copy and supporting feature language', (
   assert.match(consoleHtml, /Sound in the cover/);
   assert.match(consoleHtml, /Local AI processing/);
   assert.match(consoleHtml, /Gentle wake vibration/);
+  assert.ok(consoleHtml.indexOf('<dt>Local AI processing</dt>') < consoleHtml.indexOf('<dt>Sound in the cover</dt>'));
   assert.doesNotMatch(consoleHtml, /product-console__feature-icon/);
   assert.doesNotMatch(consoleHtml, /<svg\b/);
 
