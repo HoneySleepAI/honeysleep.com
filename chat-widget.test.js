@@ -14,6 +14,7 @@ const activePages = [
   'index.html',
   'product.html',
   'support.html',
+  'support-setup.html',
   'support-returns.html',
   'support-shipping.html',
   'support-warranty.html',
@@ -291,8 +292,8 @@ test('shared controller preserves the chat API and accessible panel contract', (
   assert.ok(/fetch\('\/api\/chat'/.test(widgetScript), 'chat-widget.js must call /api/chat');
   assert.ok(/const\s+history\s*=\s*\[\]/.test(widgetScript), 'each chat instance must keep in-memory conversation history');
   assert.ok(
-    /JSON\.stringify\(\{\s*message:\s*text,\s*history:\s*history\.slice\(-8\),?\s*\}\)/.test(widgetScript),
-    'chat-widget.js must send the user message with bounded conversation history',
+    /JSON\.stringify\(\{\s*message:\s*text,\s*history:\s*history\.slice\(-8\),\s*locale:\s*document\.documentElement\.lang,?\s*\}\)/.test(widgetScript),
+    'chat-widget.js must send bounded conversation history and the active document locale',
   );
   assert.ok(
     /history\.push\(\s*\{\s*role:\s*['"]user['"],\s*content:\s*text\s*\},\s*\{\s*role:\s*['"]assistant['"],\s*content:\s*assistantReply\s*\},?\s*\)/.test(widgetScript),

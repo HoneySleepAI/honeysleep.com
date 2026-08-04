@@ -42,6 +42,13 @@ test('knowledge includes safe customer-facing controls from the source audit', (
   assert.match(byId.get('gentle-vibration-wake')?.answer || '', /vibration/i);
 });
 
+test('customer-facing size answers include California King support', () => {
+  const byId = new Map(knowledge.map((entry) => [entry.id, entry]));
+  ['product-overview', 'setup-steps', 'mattress-compatibility', 'sizes'].forEach((id) => {
+    assert.match(byId.get(id)?.answer || '', /California King/i, `${id} should name California King support`);
+  });
+});
+
 test('chatbot refuses requests for confidential product implementation details', () => {
   assert.match(server, /Treat implementation details as confidential/i);
   assert.match(server, /not public/i);

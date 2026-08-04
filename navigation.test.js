@@ -6,16 +6,43 @@ const ribbonPages = [
   'index.html',
   'product.html',
   'support.html',
+  'support-setup.html',
   'support-shipping.html',
   'support-returns.html',
   'support-warranty.html',
 ];
+
+const allRibbonPages = [
+  ...ribbonPages,
+  'blogs.html',
+  'blogs-science.html',
+  'blogs-health.html',
+  'blog-article.html',
+];
+
+test('top ribbon orders Blogs before Support on every public page', () => {
+  allRibbonPages.forEach((file) => {
+    const html = fs.readFileSync(file, 'utf8');
+    const nav = html.match(/<nav class="[^"]*\bnav-links\b[^"]*"[\s\S]*?<\/nav>/)?.[0];
+
+    assert.ok(nav, `${file} needs a top-ribbon navigation`);
+    const product = nav.indexOf('href="./product.html"');
+    const blogs = nav.indexOf('href="./blogs.html"');
+    const support = nav.indexOf('href="./support.html"');
+    const about = nav.indexOf('href="./about.html"');
+
+    assert.ok(product >= 0 && product < blogs, `${file} must place Product before Blogs`);
+    assert.ok(blogs < support, `${file} must place Blogs before Support`);
+    assert.ok(support < about, `${file} must place Support before About`);
+  });
+});
 
 test('primary ribbons expose real Support and Blog child pages', () => {
   ribbonPages.forEach((file) => {
     const html = fs.readFileSync(file, 'utf8');
 
     assert.equal((html.match(/class="nav-dropdown"/g) || []).length, 2, `${file} needs two dropdowns`);
+    assert.match(html, /href="\.\/support-setup\.html"/);
     assert.match(html, /href="\.\/support-shipping\.html"/);
     assert.match(html, /href="\.\/support-returns\.html"/);
     assert.match(html, /href="\.\/support-warranty\.html"/);
@@ -76,6 +103,6 @@ test('primary ribbons share compact dimensions and a visible blurred edge', () =
   assert.match(landingCss, /\.landing-page \.top-ribbon\s*\{[^}]*min-height:\s*66px;[^}]*padding:\s*7px max\(24px,\s*calc\(\(100% - 1120px\) \/ 2\)\);/s);
   assert.match(landingCss, /@media \(max-width:\s*760px\)[\s\S]*?\.landing-page \.top-ribbon\s*\{[^}]*min-height:\s*58px;[^}]*padding:\s*6px 16px;/s);
 
-  assert.match(productCss, /\.product-page \.product-ribbon\s*\{[^}]*padding-inline:\s*max\(24px,\s*calc\(\(100% - 1120px\) \/ 2\)\);/s);
-  assert.match(productCss, /@media \(max-width:\s*720px\)[\s\S]*?\.product-page \.product-ribbon\s*\{[^}]*min-height:\s*58px;[^}]*padding:\s*6px 16px;/s);
+  assert.match(productCss, /\.product-page \.product-ribbon\s*\{[^}]*padding-inline:\s*max\(24px,\s*calc\(\(100% - 1240px\) \/ 2\)\);/s);
+  assert.match(productCss, /@media \(max-width:\s*720px\)[\s\S]*?\.product-page \.product-ribbon\s*\{[^}]*padding-inline:\s*16px;/s);
 });

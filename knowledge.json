@@ -4,7 +4,7 @@
     "topic": "product",
     "keywords": ["what", "is", "honeysleep", "product", "smart", "mattress", "cover", "does", "do", "how", "work", "overview"],
     "question": "What is HoneySleep?",
-    "answer": "HoneySleep is a smart mattress cover that cools and warms each side of the bed independently. It fits over your existing Queen or King mattress, processes sleep data locally on a hub (no cloud required), and includes a bedside companion for control. No subscription, no phone required, no mattress replacement."
+    "answer": "HoneySleep is a smart mattress cover that cools and warms each side of the bed independently. It fits over your existing Queen, King, or California King mattress, processes sleep data locally on a hub (no cloud required), and includes a bedside companion for control. No subscription, no phone required, no mattress replacement."
   },
   {
     "id": "system-parts",
@@ -81,14 +81,14 @@
     "topic": "setup",
     "keywords": ["setup", "set", "up", "install", "how", "box", "unbox", "steps", "easy", "simple", "time", "tools", "app"],
     "question": "How do I set up HoneySleep?",
-    "answer": "Setup takes about 5 minutes with three steps: (1) Fit the cover — pull it over your Queen or King mattress like a fitted sheet. (2) Connect the hub — attach the cover cable and plug the hub into a standard wall outlet. (3) Place the companion — set it on your nightstand; it connects automatically. No tools, no app, no frame modifications needed."
+    "answer": "Setup takes about 5 minutes with three steps: (1) Fit the cover — pull it over your Queen, King, or California King mattress like a fitted sheet. (2) Connect the hub — attach the cover cable and plug the hub into a standard wall outlet. (3) Place the companion — set it on your nightstand; it connects automatically. No tools, no app, no frame modifications needed."
   },
   {
     "id": "mattress-compatibility",
     "topic": "compatibility",
     "keywords": ["mattress", "fit", "size", "queen", "king", "depth", "inch", "compatible", "adjustable", "base", "split", "frame"],
     "question": "What mattresses does HoneySleep fit?",
-    "answer": "HoneySleep fits standard US Queen (60×80 in) and US King (76×80 in) mattresses between 8 and 16 inches deep. It works with most adjustable bases and flexes as the base articulates. For split-king setups, contact us and we will help with the right configuration."
+    "answer": "HoneySleep fits standard US Queen (60×80 in), US King (76×80 in), and California King mattresses between 8 and 16 inches deep. It works with most adjustable bases and flexes as the base articulates. For split-king setups, contact us and we will help with the right configuration."
   },
   {
     "id": "cleaning-care",
@@ -228,7 +228,7 @@
     "topic": "product",
     "keywords": ["size", "queen", "king", "dimensions", "measurements", "what", "available", "twin", "full", "california"],
     "question": "What sizes does HoneySleep come in?",
-    "answer": "HoneySleep is currently available in US Queen (60×80 inches) and US King (76×80 inches). Both fit mattresses from 8 to 16 inches deep. Additional sizes may be offered in the future. Join the waitlist for updates."
+    "answer": "HoneySleep is currently available in US Queen (60×80 inches), US King (76×80 inches), and California King. All fit mattresses from 8 to 16 inches deep. Additional sizes may be offered in the future. Join the waitlist for updates."
   },
   {
     "id": "temperature-range",

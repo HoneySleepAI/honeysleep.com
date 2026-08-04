@@ -30,9 +30,9 @@ function element(media = null) {
 }
 
 function fixture() {
-  const tabs = Array.from({ length: 5 }, element);
-  const panels = Array.from({ length: 5 }, element);
-  const media = Array.from({ length: 5 }, element);
+  const tabs = Array.from({ length: 3 }, element);
+  const panels = Array.from({ length: 3 }, element);
+  const media = Array.from({ length: 3 }, element);
   const images = media.map((item) => element(item));
   const root = element();
   root.querySelectorAll = (selector) => ({
@@ -44,11 +44,11 @@ function fixture() {
 }
 
 test('getNextTabIndex supports arrows, Home, and End', () => {
-  assert.equal(getNextTabIndex('ArrowRight', 4, 5), 0);
-  assert.equal(getNextTabIndex('ArrowLeft', 0, 5), 4);
-  assert.equal(getNextTabIndex('Home', 3, 5), 0);
-  assert.equal(getNextTabIndex('End', 1, 5), 4);
-  assert.equal(getNextTabIndex('Enter', 2, 5), 2);
+  assert.equal(getNextTabIndex('ArrowRight', 2, 3), 0);
+  assert.equal(getNextTabIndex('ArrowLeft', 0, 3), 2);
+  assert.equal(getNextTabIndex('Home', 2, 3), 0);
+  assert.equal(getNextTabIndex('End', 0, 3), 2);
+  assert.equal(getNextTabIndex('Enter', 1, 3), 1);
 });
 
 test('clicking a tab updates tabs, panels, and images', () => {
@@ -77,14 +77,25 @@ test('a failed active image keeps its copy and falls back to the default visual'
   const { root, tabs, panels, images, media } = fixture();
   createProductConsole(root);
 
-  tabs[3].dispatch('click');
-  media[3].dispatch('error');
+  tabs[2].dispatch('click');
+  media[2].dispatch('error');
 
-  assert.equal(tabs[3].getAttribute('aria-selected'), 'true');
-  assert.equal(panels[3].hidden, false);
+  assert.equal(tabs[2].getAttribute('aria-selected'), 'true');
+  assert.equal(panels[2].hidden, false);
   assert.equal(images[0].getAttribute('aria-hidden'), 'false');
-  assert.equal(images[3].getAttribute('aria-hidden'), 'true');
-  assert.equal(images[3].classList.contains('is-image-failed'), true);
+  assert.equal(images[2].getAttribute('aria-hidden'), 'true');
+  assert.equal(images[2].classList.contains('is-image-failed'), true);
+});
+
+test('mismatched tab, panel, and image counts fail safely', () => {
+  const { root } = fixture();
+  root.querySelectorAll = (selector) => ({
+    '[data-product-console-tab]': [element()],
+    '[data-product-console-panel]': [],
+    '[data-product-console-image]': [element()],
+  })[selector] ?? [];
+
+  assert.equal(createProductConsole(root), null);
 });
 
 test('missing roots fail safely', () => {
