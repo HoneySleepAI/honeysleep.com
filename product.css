@@ -1518,6 +1518,7 @@
 
   .product-explorer__panel > h3 {
     max-width: 18ch;
+    font-size: 1.55rem;
   }
 
   .product-specifications__layout,
@@ -1625,57 +1626,6 @@
 
   .product-explorer__viewport {
     aspect-ratio: 16 / 9;
-  }
-
-  .product-explorer__panel > h3 {
-    font-size: 1.55rem;
-  }
-
-  .product-explorer__hint {
-    display: none;
-    line-height: 1.45;
-  }
-
-  .product-explorer__hotspots button {
-    width: 30px;
-    height: 30px;
-  }
-
-  .product-explorer__overlay {
-    top: 10px;
-    width: min(230px, calc(100% - 20px));
-    padding: 10px 11px;
-  }
-
-  .product-explorer__overlay.is-right {
-    right: 10px;
-    left: auto;
-  }
-
-  .product-explorer__overlay.is-left {
-    right: auto;
-    left: 10px;
-  }
-
-  .product-explorer__overlay h4 {
-    margin-top: 0;
-    font-size: 0.78rem;
-  }
-
-  .product-explorer__overlay > p:last-child,
-  .product-explorer__overlay ul,
-  .product-explorer__status {
-    display: none;
-  }
-
-  .product-explorer__views {
-    right: 10px;
-    bottom: 10px;
-  }
-
-  .product-explorer__views button {
-    min-height: 38px;
-    padding: 0 10px;
   }
 
   .product-category-comparison,
@@ -1835,6 +1785,55 @@
 
   .product-page .footer__inner {
     width: var(--product-shell);
+  }
+}
+
+@media (max-width: 480px) {
+  .product-explorer__hint {
+    display: none;
+    line-height: 1.45;
+  }
+
+  .product-explorer__hotspots button {
+    width: 30px;
+    height: 30px;
+  }
+
+  .product-explorer__overlay {
+    top: 10px;
+    width: min(230px, calc(100% - 20px));
+    padding: 10px 11px;
+  }
+
+  .product-explorer__overlay.is-right {
+    right: 10px;
+    left: auto;
+  }
+
+  .product-explorer__overlay.is-left {
+    right: auto;
+    left: 10px;
+  }
+
+  .product-explorer__overlay h4 {
+    margin-top: 0;
+    font-size: 0.78rem;
+  }
+
+  .product-explorer__overlay > p:last-child,
+  .product-explorer__overlay ul,
+  .product-explorer__status {
+    display: none;
+  }
+
+  .product-explorer__views {
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .product-explorer__views button {
+    min-height: 38px;
+    padding: 0 10px;
   }
 }
 

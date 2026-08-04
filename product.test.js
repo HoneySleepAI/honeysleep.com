@@ -394,7 +394,28 @@ test('cinematic styling and decorative radial orbs are removed', () => {
   assert.doesNotMatch(css, /\.product-page::before\s*\{[^}]*radial-gradient/s);
   assert.doesNotMatch(css, /\.product-explorer__panel > h3\s*\{[^}]*font-size:\s*clamp/s);
   assert.match(css, /\.product-explorer__panel > h3\s*\{[^}]*font-size:\s*2\.35rem;/s);
-  assert.match(css, /@media \(max-width:\s*720px\)[\s\S]*\.product-explorer__panel > h3\s*\{[^}]*font-size:\s*1\.55rem;/s);
+  assert.match(css, /@media \(max-width:\s*960px\)[\s\S]*\.product-explorer__panel > h3\s*\{[^}]*font-size:\s*1\.55rem;/s);
+});
+
+test('explorer keeps compact controls at phone breakpoint and fixed heading sizing', () => {
+  const media960Start = indexOfOrFail(css, '@media (max-width: 960px)');
+  const media720Start = indexOfOrFail(css, '@media (max-width: 720px)', media960Start);
+  const media480Start = indexOfOrFail(css, '@media (max-width: 480px)', media720Start);
+  const media420Start = indexOfOrFail(css, '@media (max-width: 420px)', media480Start);
+  const media960 = css.slice(media960Start, media720Start);
+  const media720 = css.slice(media720Start, media480Start);
+  const media480 = css.slice(media480Start, media420Start);
+
+  assert.match(media480, /\.product-explorer__hint\s*\{/);
+  assert.match(media480, /\.product-explorer__hotspots button\s*\{/);
+  assert.match(media480, /\.product-explorer__overlay\s*\{/);
+  assert.match(media480, /\.product-explorer__status/);
+  assert.match(media480, /\.product-explorer__views button\s*\{/);
+  assert.doesNotMatch(
+    media720,
+    /\.product-explorer__(?:hint|hotspots button|overlay|status|views)/
+  );
+  assert.match(media960, /\.product-explorer__panel > h3\s*\{[^}]*font-size:\s*1\.55rem;/s);
 });
 
 test('compatibility and setup remove fit objections before the form', () => {
