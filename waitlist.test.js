@@ -51,6 +51,32 @@ test('Product waitlists normalize email and preserve approved qualification valu
   );
 });
 
+test('Product waitlists accept up to three sleep concerns and store them together', () => {
+  const request = normalizeWaitlistRequest({
+    email: 'person@example.com',
+    source: 'Product',
+    mattressSize: 'king',
+    sleepProblem: ['temperature', 'partner-temperature', 'sleep-tracking'],
+    purchaseTiming: 'within-3-months',
+  });
+
+  assert.deepEqual(request.sleepProblem, ['temperature', 'partner-temperature', 'sleep-tracking']);
+  assert.equal(buildWaitlistFields(request, '2026/8/3 12:00:00')['Sleep Problem'], 'temperature, partner-temperature, sleep-tracking');
+});
+
+test('Product waitlists reject more than three sleep concerns', () => {
+  assert.throws(
+    () => normalizeWaitlistRequest({
+      email: 'person@example.com',
+      source: 'Product',
+      mattressSize: 'queen',
+      sleepProblem: ['temperature', 'partner-temperature', 'sleep-tracking', 'bedroom-devices'],
+      purchaseTiming: 'researching',
+    }),
+    (error) => error instanceof WaitlistRequestError && error.field === 'sleepProblem',
+  );
+});
+
 test('Product waitlists reject unsupported qualification values by field', () => {
   const invalidRequests = [
     ['mattressSize', 'twin'],

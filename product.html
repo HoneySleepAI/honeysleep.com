@@ -25,6 +25,7 @@
     />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./product.css" />
+    <script src="./localization.js" defer></script>
     <script src="./top-ribbon.js" defer></script>
     <script src="./product.js" defer></script>
     <script src="./product-explorer.js" defer></script>
@@ -51,19 +52,20 @@
       <nav class="nav-links product-navigation" id="product-navigation" aria-label="Site pages">
         <a class="nav-link nav-link--active" href="./product.html" aria-current="page">Product</a>
         <div class="nav-item nav-item--has-submenu">
-          <a class="nav-link" href="./support.html">Support</a>
-          <div class="nav-dropdown">
-            <a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a>
-            <a class="nav-dropdown__link" href="./support-returns.html">Returns</a>
-            <a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a>
-          </div>
-        </div>
-        <div class="nav-item nav-item--has-submenu">
           <a class="nav-link" href="./blogs.html">Blogs</a>
           <div class="nav-dropdown">
             <a class="nav-dropdown__link" href="./blogs.html">Latest</a>
             <a class="nav-dropdown__link" href="./blogs-science.html">Sleep Science</a>
             <a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a>
+          </div>
+        </div>
+        <div class="nav-item nav-item--has-submenu">
+          <a class="nav-link" href="./support.html">Support</a>
+          <div class="nav-dropdown">
+            <a class="nav-dropdown__link" href="./support-setup.html">Setup &amp; care</a>
+            <a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a>
+            <a class="nav-dropdown__link" href="./support-returns.html">Returns</a>
+            <a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a>
           </div>
         </div>
         <a class="nav-link" href="./about.html">About</a>
@@ -78,7 +80,7 @@
         <a href="#product-hub">Hub</a>
         <a href="#product-specs">Specs</a>
         <a href="#product-faq">FAQ</a>
-        <a class="product-local-nav__cta" href="#product-waitlist">Join waitlist</a>
+        <a class="product-local-nav__cta" href="#product-waitlist">See if it&rsquo;s right for you</a>
       </div>
     </nav>
 
@@ -88,7 +90,7 @@
           <header class="product-evaluator__heading" data-reveal>
             <div>
               <p class="product-kicker">The complete sleep system</p>
-              <h1 id="product-headline">One system instead of four separate sleep products.</h1>
+              <h1 id="product-headline">Your whole night, in one system.</h1>
             </div>
             <p>HoneySleep combines adaptive dual-side climate, local sleep processing, integrated sound, and bedside control in the bed you already own.</p>
           </header>
@@ -130,9 +132,8 @@
             <div class="product-evaluator__proof-item"><dt>Quiet operation target</dt><dd>Designed for 30 dB at 1 metre.</dd></div>
           </dl>
           <div class="product-evaluator__actions" data-reveal>
-            <p>Private preview &middot; US Queen, King, and California King &middot; Fits 8&ndash;16 inch mattresses</p>
             <div>
-              <a class="product-button product-button--primary" href="#product-waitlist">Check compatibility and join</a>
+              <a class="product-button product-button--primary" href="#product-waitlist">See if it&rsquo;s right for you</a>
               <a class="product-text-link" href="#product-comparison">See the comparison <span aria-hidden="true">&darr;</span></a>
             </div>
           </div>
@@ -143,36 +144,31 @@
         <div class="product-shell">
           <header class="product-section-heading product-category-comparison__heading" data-reveal>
             <p class="product-kicker">Category comparison</p>
-            <h2 id="product-comparison-heading">One integrated system, fewer compromises.</h2>
-            <p>Compare the capabilities typically found across separate sleep products.</p>
+            <h2 id="product-comparison-heading">One system, fewer trade-offs.</h2>
           </header>
           <div class="product-category-comparison__table-wrap" data-reveal>
             <table class="product-category-table">
-              <caption class="sr-only">HoneySleep compared with typical sleep-product categories.</caption>
-              <thead><tr><th scope="col">Capability</th><th scope="col">Typical cooling pad</th><th scope="col">Typical smart mattress</th><th scope="col">Typical sleep tracker</th><th scope="col">HoneySleep</th></tr></thead>
+              <caption class="sr-only">HoneySleep compared with a typical single-purpose sleep product.</caption>
+              <thead><tr><th scope="col">Capability</th><th scope="col">Typical single-purpose product</th><th scope="col">HoneySleep</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Dual-side climate</th><td data-category="Typical cooling pad">Varies</td><td data-category="Typical smart mattress">Some models</td><td data-category="Typical sleep tracker">Not included</td><td data-category="HoneySleep">Included</td></tr>
-                <tr><th scope="row">Automatic overnight adjustment</th><td data-category="Typical cooling pad">Varies</td><td data-category="Typical smart mattress">Varies</td><td data-category="Typical sleep tracker">Observes only</td><td data-category="HoneySleep">Included</td></tr>
-                <tr><th scope="row">Sleep insights</th><td data-category="Typical cooling pad">Not typical</td><td data-category="Typical smart mattress">Varies</td><td data-category="Typical sleep tracker">Included</td><td data-category="HoneySleep">Included</td></tr>
-                <tr><th scope="row">Local core processing</th><td data-category="Typical cooling pad">Not typical</td><td data-category="Typical smart mattress">Varies</td><td data-category="Typical sleep tracker">Varies</td><td data-category="HoneySleep">On device by default</td></tr>
-                <tr><th scope="row">Offline core operation</th><td data-category="Typical cooling pad">Varies</td><td data-category="Typical smart mattress">Varies</td><td data-category="Typical sleep tracker">Varies</td><td data-category="HoneySleep">Included</td></tr>
-                <tr><th scope="row">Integrated sleep sound</th><td data-category="Typical cooling pad">Not typical</td><td data-category="Typical smart mattress">Not typical</td><td data-category="Typical sleep tracker">Not included</td><td data-category="HoneySleep">Built into cover</td></tr>
-                <tr><th scope="row">Bedside controls</th><td data-category="Typical cooling pad">Varies</td><td data-category="Typical smart mattress">Varies</td><td data-category="Typical sleep tracker">App-based</td><td data-category="HoneySleep">Included</td></tr>
-                <tr><th scope="row">Scheduled hygiene cycle</th><td data-category="Typical cooling pad">Not typical</td><td data-category="Typical smart mattress">Not typical</td><td data-category="Typical sleep tracker">Not included</td><td data-category="HoneySleep">Included</td></tr>
-                <tr><th scope="row">Subscription for core use</th><td data-category="Typical cooling pad">Varies</td><td data-category="Typical smart mattress">Varies</td><td data-category="Typical sleep tracker">Often required</td><td data-category="HoneySleep">No</td></tr>
+                <tr><th scope="row">Dual-side climate</th><td data-category="Typical single-purpose product">Rarely</td><td data-category="HoneySleep">Included</td></tr>
+                <tr><th scope="row">Automatic overnight adjustment</th><td data-category="Typical single-purpose product">Varies</td><td data-category="HoneySleep">Included</td></tr>
+                <tr><th scope="row">Local core processing</th><td data-category="Typical single-purpose product">Not typical</td><td data-category="HoneySleep">On device by default</td></tr>
+                <tr><th scope="row">Integrated sleep sound</th><td data-category="Typical single-purpose product">Separate device</td><td data-category="HoneySleep">Built into cover</td></tr>
+                <tr><th scope="row">Bedside controls</th><td data-category="Typical single-purpose product">Often app-based</td><td data-category="HoneySleep">Included</td></tr>
+                <tr><th scope="row">Subscription for core use</th><td data-category="Typical single-purpose product">Varies</td><td data-category="HoneySleep">No</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="product-category-comparison__note">Category configurations vary by product and can change over time.</p>
+          <p class="product-category-comparison__note">Typical products vary; this table summarizes common category patterns.</p>
         </div>
       </section>
 
       <section class="product-feature-evaluator" id="product-features" aria-labelledby="product-features-heading">
         <div class="product-shell">
           <header class="product-section-heading product-feature-evaluator__heading" data-reveal>
-            <p class="product-kicker">Complete feature index</p>
-            <h2 id="product-features-heading">Every function, explained the same way.</h2>
-            <p>See what each function does, how it works, and what makes it different from a single-purpose sleep product.</p>
+            <h2 id="product-features-heading">The features that matter at night.</h2>
+            <p>Start with the parts of HoneySleep that change how the night feels, then scan the details before you decide.</p>
           </header>
 
           <div class="product-feature-evaluator__layout">
@@ -195,11 +191,7 @@
                   <p class="product-feature-evaluator__marker">01 / Climate</p>
                   <h3>Dual-side climate</h3>
                   <p class="product-feature-evaluator__intro">Each sleeper can use a different temperature profile while HoneySleep adjusts both sides independently through the night.</p>
-                  <dl class="product-feature-evaluator__evidence">
-                    <div><dt>What it does</dt><dd>Keeps each side at its own temperature.</dd></div>
-                    <div><dt>How it works</dt><dd>The cover and hub manage two independent circulation zones.</dd></div>
-                    <div><dt>Why it differs</dt><dd>It can respond beyond one fixed bedtime setting without replacing the mattress.</dd></div>
-                  </dl>
+                  <p class="product-feature-evaluator__benefit"><strong>Why it matters</strong> No one has to compromise or wake up to reset the bed.</p>
                   <ul class="product-feature-evaluator__specs">
                     <li>59&deg;F&ndash;110&deg;F system range</li>
                     <li>Independent overnight profiles</li>
@@ -216,11 +208,7 @@
                   <p class="product-feature-evaluator__marker">02 / Local processing</p>
                   <h3>Local intelligence and privacy</h3>
                   <p class="product-feature-evaluator__intro">Core sleep processing runs on the bedside hub instead of depending on a remote service.</p>
-                  <dl class="product-feature-evaluator__evidence">
-                    <div><dt>What it does</dt><dd>Keeps core sleep history and adjustments on device by default.</dd></div>
-                    <div><dt>How it works</dt><dd>The hub processes movement and sleep-pattern inputs locally.</dd></div>
-                    <div><dt>Why it differs</dt><dd>Core adjustments continue offline and do not require a monthly plan.</dd></div>
-                  </dl>
+                  <p class="product-feature-evaluator__benefit"><strong>Why it matters</strong> Core adjustments keep working without a monthly cloud plan.</p>
                   <ul class="product-feature-evaluator__specs">
                     <li>On device by default</li>
                     <li>Core adjustments work offline</li>
@@ -237,11 +225,7 @@
                   <p class="product-feature-evaluator__marker">03 / Quiet operation</p>
                   <h3>Quiet hub operation</h3>
                   <p class="product-feature-evaluator__intro">The hub combines processing and climate hardware beside the bed while targeting quiet bedroom operation.</p>
-                  <dl class="product-feature-evaluator__evidence">
-                    <div><dt>What it does</dt><dd>Runs the climate and processing system through the night.</dd></div>
-                    <div><dt>How it works</dt><dd>Four fans manage airflow around the processor and climate hardware.</dd></div>
-                    <div><dt>Why it differs</dt><dd>The system is designed for continuous bedroom use rather than daytime computing.</dd></div>
-                  </dl>
+                  <p class="product-feature-evaluator__benefit"><strong>Why it matters</strong> It runs beside the bed without becoming another source of bedroom noise.</p>
                   <ul class="product-feature-evaluator__specs">
                     <li>30 dB design target at 1 metre</li>
                     <li>Four-fan airflow</li>
@@ -258,11 +242,7 @@
                   <p class="product-feature-evaluator__marker">04 / Sound</p>
                   <h3>Integrated sound</h3>
                   <p class="product-feature-evaluator__intro">White noise, rain, music, and sleep audio play through the cover.</p>
-                  <dl class="product-feature-evaluator__evidence">
-                    <div><dt>What it does</dt><dd>Brings sleep sound across the bed without earbuds.</dd></div>
-                    <div><dt>How it works</dt><dd>Audio hardware is integrated into the cover and controlled from the companion.</dd></div>
-                    <div><dt>Why it differs</dt><dd>It removes a separate wearable, loose speaker, and charging routine.</dd></div>
-                  </dl>
+                  <p class="product-feature-evaluator__benefit"><strong>Why it matters</strong> No earbuds or extra speaker to put on, charge, or find.</p>
                   <ul class="product-feature-evaluator__specs">
                     <li>White noise and soundscapes</li>
                     <li>Music playback</li>
@@ -279,11 +259,7 @@
                   <p class="product-feature-evaluator__marker">05 / Companion</p>
                   <h3>Sleep companion and bedside controls</h3>
                   <p class="product-feature-evaluator__intro">Review sleep insights and control the night without reaching for a phone.</p>
-                  <dl class="product-feature-evaluator__evidence">
-                    <div><dt>What it does</dt><dd>Controls temperature, alarms, music, and the night light from the bedside.</dd></div>
-                    <div><dt>How it works</dt><dd>The companion connects to the local hub and presents nightly trends and controls.</dd></div>
-                    <div><dt>Why it differs</dt><dd>It keeps core nighttime actions in one dedicated bedside interface.</dd></div>
-                  </dl>
+                  <p class="product-feature-evaluator__benefit"><strong>Why it matters</strong> The controls you use at night stay beside the bed, not in your phone.</p>
                   <ul class="product-feature-evaluator__specs">
                     <li>Sleep insights</li>
                     <li>Dual-zone control</li>
@@ -300,11 +276,7 @@
                   <p class="product-feature-evaluator__marker">06 / Hygiene</p>
                   <h3>Scheduled hygiene cycle</h3>
                   <p class="product-feature-evaluator__intro">A scheduled heat cycle supports cover hygiene without chemical sprays or a separate treatment before bed.</p>
-                  <dl class="product-feature-evaluator__evidence">
-                    <div><dt>What it does</dt><dd>Runs a controlled mite-removal cycle on a schedule.</dd></div>
-                    <div><dt>How it works</dt><dd>The system applies a managed heat cycle through the cover.</dd></div>
-                    <div><dt>Why it differs</dt><dd>Hygiene support is built into the product rather than added as a manual chemical treatment.</dd></div>
-                  </dl>
+                  <p class="product-feature-evaluator__benefit"><strong>Why it matters</strong> Care runs on a schedule, so it does not become another bedtime task.</p>
                   <ul class="product-feature-evaluator__specs">
                     <li>97% mite-removal claim</li>
                     <li>Scheduled heat cycle</li>
@@ -319,8 +291,8 @@
                 </figure>
                 <div class="product-feature-evaluator__content" data-reveal>
                   <p class="product-feature-evaluator__marker">07 / Daily use</p>
-                  <h3>Comfort, wake, care, and system details</h3>
-                  <p class="product-feature-evaluator__intro">The smaller functions that determine how HoneySleep feels to own every night.</p>
+                  <h3>Built for nightly use</h3>
+                  <p class="product-feature-evaluator__intro">The small details that make the system easier to live with every night.</p>
                   <dl class="product-detail-index">
                     <div><dt>Gentle vibration wake</dt><dd>A quiet bedside cue for the start of the morning.</dd></div>
                     <div><dt>Bedside controls</dt><dd>Make warmer or cooler adjustments without reaching for a phone.</dd></div>
@@ -342,7 +314,7 @@
         <div class="product-shell">
           <header class="product-section-heading product-hub-compare__heading" data-reveal>
             <p class="product-kicker">Hardware comparison</p>
-            <h2 id="product-hub-heading">See the difference inside the hub.</h2>
+            <h2 id="product-hub-heading">Inside the hub.</h2>
             <p>The two chip-panel references will use the same scale and crop so the hardware can be compared directly.</p>
           </header>
           <div class="product-hub-compare__images" data-reveal>
@@ -367,9 +339,9 @@
       <section class="product-compatibility" id="product-compatibility" aria-labelledby="product-setup-heading">
         <div class="product-shell">
           <header class="product-section-heading product-compatibility__heading" data-reveal>
-            <p class="product-kicker">Compatibility and setup</p>
-            <h2 id="product-setup-heading">Fits the bed you already own.</h2>
-            <p>Confirm the fit, then set up the complete system in three steps.</p>
+            <p class="product-kicker">Setup</p>
+            <h2 id="product-setup-heading">Works with your bed.</h2>
+            <p>Choose your size, then set up the complete system in three steps.</p>
           </header>
 
           <dl class="product-compatibility__facts" data-reveal>
@@ -424,8 +396,8 @@
         <div class="product-shell">
           <header class="product-section-heading product-specifications__heading" data-reveal>
             <p class="product-kicker">Specifications and ownership</p>
-            <h2 id="product-specs-heading">The details that shape daily use.</h2>
-            <p>Review fit, operating targets, local processing, care, and purchase assurances in one place.</p>
+            <h2 id="product-specs-heading">The details before you buy.</h2>
+            <p>Review the numbers, care requirements, privacy model, and purchase assurances in one place.</p>
           </header>
 
           <div class="product-specifications__layout">
@@ -456,8 +428,8 @@
         <div class="product-shell product-faq__inner">
           <header class="product-section-heading product-faq__heading" data-reveal>
             <p class="product-kicker">Questions</p>
-            <h2 id="product-faq-heading">What people ask before joining.</h2>
-            <p>Compatibility, privacy, care, and what local processing changes.</p>
+            <h2 id="product-faq-heading">Before you decide.</h2>
+            <p>Clear answers on ownership, privacy, care, and what happens next.</p>
           </header>
 
           <div class="product-faq__list" data-reveal>
@@ -496,9 +468,8 @@
       <section class="product-waitlist-section" id="product-waitlist" aria-labelledby="product-waitlist-heading">
         <div class="product-shell product-waitlist-section__inner">
           <header class="product-section-heading product-waitlist-section__heading" data-reveal>
-            <p class="product-kicker">Private preview</p>
-            <h2 id="product-waitlist-heading">Check compatibility and join.</h2>
-            <p>Tell us about your sleep setup and timing so launch updates arrive with the details that matter.</p>
+            <h2 id="product-waitlist-heading">Is HoneySleep right for you?</h2>
+            <p>Tell us how you sleep and when you are considering a system. We will send the updates that fit your situation.</p>
           </header>
 
           <form class="product-waitlist" id="product-waitlist-form" novalidate>
@@ -519,13 +490,14 @@
                 <p id="product-waitlist-size-error" data-field-error="mattressSize" role="alert"></p>
               </div>
 
-              <div class="product-waitlist__field" role="group" aria-labelledby="product-waitlist-problem-label" aria-describedby="product-waitlist-problem-error">
-                <p id="product-waitlist-problem-label">Primary sleep problem</p>
-                <label><input type="radio" name="sleepProblem" value="temperature" required /> Sleep temperature</label>
-                <label><input type="radio" name="sleepProblem" value="partner-temperature" /> Different partner preferences</label>
-                <label><input type="radio" name="sleepProblem" value="sleep-tracking" /> Sleep tracking</label>
-                <label><input type="radio" name="sleepProblem" value="bedroom-devices" /> Too many bedroom devices</label>
-                <label><input type="radio" name="sleepProblem" value="other" /> Other</label>
+              <div class="product-waitlist__field" role="group" aria-labelledby="product-waitlist-problem-label" aria-describedby="product-waitlist-problem-hint product-waitlist-problem-error" data-max-selections="3">
+                <p id="product-waitlist-problem-label">What would you like to improve?</p>
+                <p class="product-waitlist__hint" id="product-waitlist-problem-hint">Choose up to 3.</p>
+                <label><input type="checkbox" name="sleepProblem" value="temperature" /> Sleep temperature</label>
+                <label><input type="checkbox" name="sleepProblem" value="partner-temperature" /> Different partner preferences</label>
+                <label><input type="checkbox" name="sleepProblem" value="sleep-tracking" /> Sleep tracking</label>
+                <label><input type="checkbox" name="sleepProblem" value="bedroom-devices" /> Too many bedroom devices</label>
+                <label><input type="checkbox" name="sleepProblem" value="other" /> Other</label>
                 <p id="product-waitlist-problem-error" data-field-error="sleepProblem" role="alert"></p>
               </div>
 
@@ -562,7 +534,6 @@
           </form>
 
           <div class="product-waitlist-success" data-product-waitlist-success hidden tabindex="-1">
-            <p class="product-kicker">Private preview</p>
             <h3>You are on the list.</h3>
             <p>We will email product availability, pricing, and early launch access.</p>
           </div>
@@ -570,7 +541,7 @@
       </section>
     </main>
 
-    <a class="product-mobile-cta" href="#product-waitlist">Check compatibility and join</a>
+    <a class="product-mobile-cta" href="#product-waitlist">See if it&rsquo;s right for you</a>
 
       <footer class="footer" role="contentinfo">
         <div class="footer__inner">

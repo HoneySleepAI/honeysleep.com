@@ -134,19 +134,22 @@
     const errors = new Map([...form.querySelectorAll('[data-field-error]')].map((node) => [node.dataset.fieldError, node]));
     const fieldNames = [
       ['mattressSize', 'Choose a mattress size.'],
-      ['sleepProblem', 'Choose your primary sleep problem.'],
+      ['sleepProblem', 'Choose at least one thing you would like to improve.'],
       ['purchaseTiming', 'Choose a purchase timeframe.'],
       ['email', 'Please enter a valid email address.'],
     ];
     let currentStep = 0;
 
     const controlsFor = (name) => [...form.elements].filter((control) => control.name === name);
+    const valuesFor = (name) => controlsFor(name)
+      .filter((control) => control.checked || (control.type !== 'checkbox' && control.type !== 'radio' && control.value))
+      .map((control) => control.value.trim())
+      .filter(Boolean);
     const valueFor = (name) => {
       const controls = controlsFor(name);
-      const radio = controls.find((control) => control.type === 'radio' && control.checked);
-      if (radio) return radio.value;
-      if (controls.some((control) => control.type === 'radio')) return '';
-      return controls[0]?.value.trim() || '';
+      const values = valuesFor(name);
+      if (controls.some((control) => control.type === 'checkbox')) return values;
+      return values[0] || '';
     };
     const setError = (name, message = '') => {
       const error = errors.get(name);
@@ -154,10 +157,16 @@
     };
     const validateField = (name, message) => {
       const controls = controlsFor(name);
+      const value = valueFor(name);
       const valid = name === 'email'
-        ? Boolean(controls[0]?.validity.valid && valueFor(name))
-        : Boolean(valueFor(name));
-      setError(name, valid ? '' : message);
+        ? Boolean(controls[0]?.validity.valid && value)
+        : name === 'sleepProblem'
+          ? value.length >= 1 && value.length <= 3
+          : Boolean(value);
+      const errorMessage = name === 'sleepProblem' && value.length > 3
+        ? 'Choose up to three.'
+        : message;
+      setError(name, valid ? '' : errorMessage);
       return valid;
     };
     const validateNames = (names) => {
@@ -182,6 +191,18 @@
 
     form.classList.add('is-enhanced');
     showStep(0, { focus: false });
+
+    controlsFor('sleepProblem').forEach((control) => {
+      control.addEventListener('change', () => {
+        const selected = valuesFor('sleepProblem');
+        if (selected.length > 3) {
+          control.checked = false;
+          setError('sleepProblem', 'Choose up to three.');
+        } else if (selected.length) {
+          setError('sleepProblem');
+        }
+      });
+    });
 
     form.querySelector('[data-waitlist-next]')?.addEventListener('click', () => {
       if (!validateNames(['mattressSize', 'sleepProblem'])) return;

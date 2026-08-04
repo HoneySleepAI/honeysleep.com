@@ -29,6 +29,16 @@ function normalizeWaitlistRequest(payload = {}) {
   if (source !== 'Product') return normalized;
 
   for (const [field, allowed] of Object.entries(PRODUCT_VALUES)) {
+    if (field === 'sleepProblem' && Array.isArray(payload[field])) {
+      const values = payload[field].map(cleanString).filter(Boolean);
+      const uniqueValues = [...new Set(values)];
+      if (values.length < 1 || values.length > 3 || uniqueValues.length !== values.length || values.some((value) => !allowed.has(value))) {
+        throw new WaitlistRequestError(`Invalid ${field}`, field);
+      }
+      normalized[field] = uniqueValues;
+      continue;
+    }
+
     const value = cleanString(payload[field]);
     if (!allowed.has(value)) {
       throw new WaitlistRequestError(`Invalid ${field}`, field);
@@ -48,7 +58,9 @@ function buildWaitlistFields(request, timestamp) {
 
   if (request.source === 'Product') {
     fields['Mattress Size'] = request.mattressSize;
-    fields['Sleep Problem'] = request.sleepProblem;
+    fields['Sleep Problem'] = Array.isArray(request.sleepProblem)
+      ? request.sleepProblem.join(', ')
+      : request.sleepProblem;
     fields['Purchase Timing'] = request.purchaseTiming;
   }
 
