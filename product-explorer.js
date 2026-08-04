@@ -102,6 +102,10 @@ if (root) {
       const part = button.dataset.explorerHotspot;
       const shouldFocus = part !== currentPart || !isFocused;
       updateFeature(part, shouldFocus);
+      root.dispatchEvent(new CustomEvent('product:explorer-select', {
+        bubbles: true,
+        detail: { part, focused: shouldFocus },
+      }));
       if (!shouldFocus) status.textContent = 'Perspective overview restored.';
     });
   });

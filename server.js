@@ -1,5 +1,6 @@
 const express = require("express");
 const basicAuth = require("express-basic-auth");
+require("dotenv").config();
 const path = require("path");
 const fs = require("fs");
 const {
@@ -9,6 +10,11 @@ const {
   buildConversationMessages,
   rankKnowledgeEntries,
 } = require("./chat-core");
+const {
+  WaitlistRequestError,
+  normalizeWaitlistRequest,
+  buildWaitlistFields,
+} = require("./waitlist-core");
 
 const app = express();
 
@@ -78,20 +84,27 @@ async function getFeishuToken() {
 app.use(express.json());
 
 app.post("/api/waitlist", async (req, res) => {
-  const { email, source } = req.body;
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return res.status(400).json({ ok: false, error: "Invalid email" });
+  let request;
+  try {
+    request = normalizeWaitlistRequest(req.body);
+  } catch (error) {
+    if (error instanceof WaitlistRequestError) {
+      return res.status(400).json({ ok: false, error: error.message, field: error.field });
+    }
+    throw error;
   }
 
   const token = await getFeishuToken();
   if (!token) return res.status(500).json({ ok: false, error: "Auth failed" });
+
+  const timestamp = new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" });
 
   const resp = await fetch(
     `https://open.feishu.cn/open-apis/bitable/v1/apps/${FEISHU_BASE_ID}/tables/${FEISHU_TABLE_ID}/records`,
     {
       method: "POST",
       headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ fields: { "Email": email, "Timestamp": new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" }), "Source": source || "Unknown" } })
+      body: JSON.stringify({ fields: buildWaitlistFields(request, timestamp) })
     }
   );
 
@@ -101,104 +114,40 @@ app.post("/api/waitlist", async (req, res) => {
     return res.status(500).json({ ok: false, error: "Write failed" });
   }
 
-  console.log(`Waitlist: ${email} (${source || "Unknown"})`);
-  res.json({ ok: true });
+  console.log(`Waitlist: ${request.email} (${request.source})`);
+  return res.json({ ok: true });
 });
 
 // ── Chat API ──────────────────────────────────────────────────
 
-/* LLM provider config — switch by setting these env vars:
-   LLM_PROVIDER  → "kimi" (default) | "groq" | "anthropic" | "openai"
-   LLM_MODEL     → override the default model below
-   KIMI_API_KEY  → required when LLM_PROVIDER=kimi (or leave LLM_PROVIDER unset)
-   KIMI_BASE_URL → optional full Kimi chat-completions endpoint override
-   GROQ_API_KEY  → required when LLM_PROVIDER=groq
-   ANTHROPIC_API_KEY → required when LLM_PROVIDER=anthropic
-   OPENAI_API_KEY    → required when LLM_PROVIDER=openai
-   ─────────────────────────────────────────────────────────────── */
-const LLM_PROVIDER = process.env.LLM_PROVIDER || "kimi";
-
-const LLM_CONFIG = {
-  kimi: {
-    url: process.env.KIMI_BASE_URL || "https://api.moonshot.cn/v1/chat/completions",
-    key: process.env.KIMI_API_KEY,
-    model: process.env.LLM_MODEL || "kimi-k2.6",
-    headers(key) { return { "Content-Type": "application/json", "Authorization": `Bearer ${key}` }; },
-    body(model, messages) {
-      return {
-        model,
-        max_tokens: 300,
-        messages
-      };
-    },
-    parse(json) { return json.choices?.[0]?.message?.content; }
-  },
-  groq: {
-    url: "https://api.groq.com/openai/v1/chat/completions",
-    key: process.env.GROQ_API_KEY,
-    model: process.env.LLM_MODEL || "llama-3.3-70b-versatile",
-    headers(key) { return { "Content-Type": "application/json", "Authorization": `Bearer ${key}` }; },
-    body(model, messages) {
-      return {
-        model,
-        max_tokens: 300,
-        temperature: 0.4,
-        messages
-      };
-    },
-    parse(json) { return json.choices?.[0]?.message?.content; }
-  },
-  anthropic: {
-    url: "https://api.anthropic.com/v1/messages",
-    key: process.env.ANTHROPIC_API_KEY,
-    model: process.env.LLM_MODEL || "claude-3-5-haiku-20241022",
-    headers(key) { return { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" }; },
-    body(model, messages) {
-      const [systemMessage, ...conversation] = messages;
-      return {
-        model,
-        max_tokens: 300,
-        system: systemMessage?.content || "",
-        messages: conversation
-      };
-    },
-    parse(json) { return json.content?.[0]?.text; }
-  },
-  openai: {
-    url: "https://api.openai.com/v1/chat/completions",
-    key: process.env.OPENAI_API_KEY,
-    model: process.env.LLM_MODEL || "gpt-4o-mini",
-    headers(key) { return { "Content-Type": "application/json", "Authorization": `Bearer ${key}` }; },
-    body(model, messages) {
-      return {
-        model,
-        max_tokens: 300,
-        temperature: 0.4,
-        messages
-      };
-    },
-    parse(json) { return json.choices?.[0]?.message?.content; }
-  }
-};
+const DEEPSEEK_API_URL = process.env.DEEPSEEK_API_URL || "https://api.deepseek.com/chat/completions";
+const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
+const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL || "deepseek-chat";
 
 async function callLLM(messages) {
-  const provider = LLM_CONFIG[LLM_PROVIDER];
-  if (!provider) throw new Error(`Unknown LLM_PROVIDER: ${LLM_PROVIDER}`);
-  if (!provider.key) throw new Error(`Missing API key for ${LLM_PROVIDER}`);
+  if (!DEEPSEEK_API_KEY) throw new Error("Missing API key for DeepSeek");
 
-  const resp = await fetch(provider.url, {
+  const resp = await fetch(DEEPSEEK_API_URL, {
     method: "POST",
-    headers: provider.headers(provider.key),
-    body: JSON.stringify(provider.body(provider.model, messages))
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${DEEPSEEK_API_KEY}`
+    },
+    body: JSON.stringify({
+      model: DEEPSEEK_MODEL,
+      max_tokens: 300,
+      temperature: 0.4,
+      messages
+    })
   });
 
   if (!resp.ok) {
     const errText = await resp.text().catch(() => "");
-    throw new Error(`${LLM_PROVIDER} API ${resp.status}: ${errText.slice(0, 200)}`);
+    throw new Error(`DeepSeek API ${resp.status}: ${errText.slice(0, 200)}`);
   }
 
-  const text = provider.parse(await resp.json());
-  if (!text) throw new Error(`${LLM_PROVIDER} returned an empty response`);
+  const text = (await resp.json()).choices?.[0]?.message?.content;
+  if (!text) throw new Error("DeepSeek returned an empty response");
   return text;
 }
 
@@ -286,7 +235,11 @@ app.use((err, _req, res, _next) => {
 });
 
 // ── Start ─────────────────────────────────────────────────────
-const port = process.env.PORT || 3000;
-app.listen(port, "0.0.0.0", () => {
-  console.log(`HoneySleep running on port ${port}`);
-});
+module.exports = app;
+
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+  app.listen(port, "0.0.0.0", () => {
+    console.log(`HoneySleep running on port ${port}`);
+  });
+}

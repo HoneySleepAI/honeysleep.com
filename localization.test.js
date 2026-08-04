@@ -172,6 +172,7 @@ test('Chinese locale covers product benefits and statistic context', () => {
   const { translateValue } = require('./localization');
 
   assert.equal(translateValue('A steadier night, from sleep onset to morning.', 'zh-CN'), '从入睡到清晨，让整夜睡眠更稳定。');
+  assert.equal(translateValue('HoneySleep is designed to support the parts of sleep you notice: settling in, waking in the night, and how you feel in the morning.', 'zh-CN'), 'HoneySleep 关注那些真正能被感受到的睡眠变化：是否容易入睡、夜里是否醒来，以及清晨状态如何。');
   assert.equal(translateValue('Settle into sleep more easily.', 'zh-CN'), '更轻松地进入睡眠。');
   assert.equal(translateValue('Support more continuous deep sleep.', 'zh-CN'), '支持更连贯的深度睡眠。');
   assert.equal(translateValue('Wake less from temperature shifts.', 'zh-CN'), '减少温度变化带来的夜间醒来。');
@@ -179,6 +180,16 @@ test('Chinese locale covers product benefits and statistic context', () => {
   assert.equal(translateValue('How we report product figures', 'zh-CN'), '我们如何说明产品数据');
   assert.equal(translateValue('Engineering design target', 'zh-CN'), '工程设计目标');
   assert.equal(translateValue('Pre-release test figure', 'zh-CN'), '发布前测试数据');
+});
+
+test('Chinese locale covers the consolidated product evaluator', () => {
+  const { translateValue } = require('./localization');
+
+  assert.equal(translateValue('Your whole night, in one system.', 'zh-CN'), '一套系统，贯穿整晚。');
+  assert.equal(translateValue('Sleep deeper. Wake more restored.', 'zh-CN'), '睡得更深，醒来更有恢复感。');
+  assert.equal(translateValue('The features that matter at night.', 'zh-CN'), '整晚所需，集于一体。');
+  assert.equal(translateValue('Inside the hub.', 'zh-CN'), '深入智能中枢。');
+  assert.equal(translateValue('Choose at least one thing you would like to improve.', 'zh-CN'), '请至少选择 1 项。');
 });
 
 test('shared styles keep the language switch visible on desktop and mobile ribbons', () => {

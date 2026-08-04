@@ -9,7 +9,7 @@
   --blog-accent-science: #79e0e4;
   --blog-accent-health: #e6a477;
   --blog-accent-warm: #e8d7b1;
-  --blog-shell: min(1152px, calc(100% - 48px));
+  --blog-shell: min(var(--ribbon-content-width), calc(100% - 48px));
   --blog-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
@@ -91,7 +91,7 @@ body.blog-page {
 .blog-page .top-ribbon.top-ribbon--scrolled {
   width: 100%;
   min-height: 66px;
-  padding: 7px max(24px, calc((100% - 1152px) / 2));
+  padding: 7px max(24px, calc((100% - var(--ribbon-content-width)) / 2));
   background: rgba(8, 9, 9, 0.92);
   border-bottom-color: rgba(244, 240, 232, 0.12);
   box-shadow: 0 1px 0 rgba(244, 240, 232, 0.035) inset, 0 14px 38px rgba(0, 0, 0, 0.28);

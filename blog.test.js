@@ -130,7 +130,7 @@ test('one shared waitlist controller preserves the existing API contract', () =>
 });
 
 test('blog styling has stable desktop, mobile, and reduced-motion contracts', () => {
-  assert.match(css, /--blog-shell:\s*min\(1152px, calc\(100% - 48px\)\)/);
+  assert.match(css, /--blog-shell:\s*min\(var\(--ribbon-content-width\), calc\(100% - 48px\)\)/);
   assert.match(css, /\.blog-lead\s*\{[\s\S]*?grid-template-columns:/);
   assert.match(css, /\.blog-story\s*\{[\s\S]*?grid-template-columns:/);
   assert.match(css, /@media \(max-width: 760px\)/);

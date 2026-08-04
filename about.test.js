@@ -96,7 +96,7 @@ test('metadata, links, and semantics support the company story', () => {
 });
 
 test('responsive styling supports the editorial layout and reduced motion', () => {
-  assert.match(css, /--about-shell:\s*min\(1160px, calc\(100% - 48px\)\)/);
+  assert.match(css, /--about-shell:\s*min\(var\(--ribbon-content-width\), calc\(100% - 48px\)\)/);
   assert.match(css, /\.about-hero__content\s*\{[\s\S]*?grid-template-columns:/);
   assert.match(css, /\.about-hero__wordmark\s*\{/);
   assert.doesNotMatch(css, /\.about-hero__media/);

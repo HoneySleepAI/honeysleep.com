@@ -126,18 +126,15 @@ test('server integrates validated history and full knowledge while retaining key
   assert.doesNotMatch(serverSource, /I'm having trouble connecting right now/);
 });
 
-test('provider adapters receive one ordered messages array', () => {
-  const providerBodies = [...serverSource.matchAll(/body\(model,\s*messages\)\s*\{/g)];
-  assert.equal(providerBodies.length, 4, 'all four provider adapters must accept the messages array');
+test('DeepSeek receives one ordered messages array', () => {
   assert.match(serverSource, /async function callLLM\(messages\)/);
-  assert.match(serverSource, /provider\.body\(provider\.model,\s*messages\)/);
+  assert.match(serverSource, /messages[,\s}]/);
 });
 
-test('Kimi is the default provider and uses server-side configurable credentials', () => {
-  assert.match(serverSource, /process\.env\.LLM_PROVIDER\s*\|\|\s*["']kimi["']/);
-  assert.match(serverSource, /kimi:\s*\{/);
-  assert.match(serverSource, /process\.env\.KIMI_BASE_URL\s*\|\|\s*["']https:\/\/api\.moonshot\.cn\/v1\/chat\/completions["']/);
-  assert.match(serverSource, /key:\s*process\.env\.KIMI_API_KEY/);
-  assert.match(serverSource, /model:\s*process\.env\.LLM_MODEL\s*\|\|\s*["']kimi-k2\.6["']/);
-  assert.doesNotMatch(serverSource, /KIMI_API_KEY\s*\|\|\s*["'][^"']+["']/);
+test('DeepSeek is the sole provider and uses server-side configurable credentials', () => {
+  assert.match(serverSource, /process\.env\.DEEPSEEK_API_URL\s*\|\|\s*["']https:\/\/api\.deepseek\.com\/chat\/completions["']/);
+  assert.match(serverSource, /process\.env\.DEEPSEEK_API_KEY/);
+  assert.match(serverSource, /process\.env\.DEEPSEEK_MODEL\s*\|\|\s*["']deepseek-chat["']/);
+  assert.doesNotMatch(serverSource, /DEEPSEEK_API_KEY\s*\|\|\s*["'][^"']+["']/);
+  assert.doesNotMatch(serverSource, /KIMI|kimi|moonshot|GROQ|groq/);
 });

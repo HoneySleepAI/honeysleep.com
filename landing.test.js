@@ -266,7 +266,7 @@ test('landing proof section uses honest launch states and valid destinations', (
   assert.match(prototypeItem.source, /<span class="evidence-ledger__status">Testing report in preparation<\/span>/);
   assert.ok(architectureItem, 'Expected a Private by architecture ledger item.');
   assert.equal(architectureItem.tagName, 'li');
-  assert.match(architectureItem.source, /href="\.\/product\.html#local-processing"/);
+  assert.match(architectureItem.source, /href="\.\/product\.html#feature-local"/);
   assert.match(architectureItem.source, /Read about local processing/);
   assert.ok(evidenceLibraryItem, 'Expected an Evidence library in progress ledger item.');
   assert.equal(evidenceLibraryItem.tagName, 'li');
@@ -287,15 +287,15 @@ test('landing proof section uses honest launch states and valid destinations', (
   assert.ok(fs.existsSync(path.join(root, 'images', 'product-front.jpg')), 'Expected the local product-front image to exist.');
 
   const productHtml = fs.readFileSync(path.join(root, 'product.html'), 'utf8');
-  const productFeatures = elementsWithClass(productHtml, 'product-feature');
-  const localProcessingFeature = productFeatures.find((feature) => /Processing stays in the room\./.test(feature.source));
+  const productFeatures = elementsWithClass(productHtml, 'product-feature-evaluator__panel');
+  const localProcessingFeature = productFeatures.find((feature) => /Core sleep processing runs on the bedside hub/.test(feature.source));
 
   assert.ok(localProcessingFeature, 'Expected the local-processing product feature to exist.');
   assert.equal(localProcessingFeature.tagName, 'article');
-  assert.match(localProcessingFeature.openingTag, /\bid="local-processing"/);
+  assert.match(localProcessingFeature.openingTag, /\bid="feature-local"/);
   assert.match(
     localProcessingFeature.source,
-    /Powered by an on-device processor, our hub handles all sleep data locally\. Enjoy total data privacy, reliable offline functionality, and full core features without a monthly fee\./
+    /Core adjustments keep working without a monthly cloud plan\./
   );
 });
 
@@ -349,7 +349,7 @@ test('evidence metadata remains readable and proof links have touch targets', ()
 });
 
 test('top ribbon spans the viewport at desktop and mobile widths', () => {
-  assert.match(css, /--landing-shell:\s*min\(1120px, calc\(100% - 48px\)\)/);
+  assert.match(css, /--landing-shell:\s*min\(var\(--ribbon-content-width\), calc\(100% - 48px\)\)/);
   assert.match(css, /\.landing-page \.top-ribbon\s*{[^}]*width:\s*100%;/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?--landing-shell:\s*calc\(100% - 32px\)/);
   assert.match(css, /@media \(max-width: 480px\)[\s\S]*?--landing-shell:\s*calc\(100% - 32px\)/);

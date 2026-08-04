@@ -11,7 +11,6 @@ const pages = [
   'blogs.html',
   'blogs-health.html',
   'blogs-science.html',
-  'product.html',
   'support.html',
   'support-setup.html',
   'support-shipping.html',

@@ -12,7 +12,7 @@
   --landing-line-strong: rgba(226, 230, 237, 0.24);
   --landing-accent: #e9a15a;
   --landing-accent-dark: #28170b;
-  --landing-shell: min(1120px, calc(100% - 48px));
+  --landing-shell: min(var(--ribbon-content-width), calc(100% - 48px));
   --landing-radius: 16px;
   --landing-input-radius: 12px;
   --landing-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -63,7 +63,7 @@
   top: 0;
   width: 100%;
   min-height: 66px;
-  padding: 7px max(24px, calc((100% - 1120px) / 2));
+  padding: 7px max(24px, calc((100% - var(--ribbon-content-width)) / 2));
   background: rgba(9, 12, 18, 0.76);
   border-bottom-color: rgba(255, 255, 255, 0.13);
   box-shadow:
