@@ -5,6 +5,7 @@ const path = require('node:path');
 
 const root = __dirname;
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const sharedCss = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 const landingCssPath = path.join(root, 'landing.css');
 const css = fs.existsSync(landingCssPath)
   ? fs.readFileSync(landingCssPath, 'utf8')
@@ -57,61 +58,66 @@ function elementsWithClass(fragment, className) {
 test('landing page opens with an image-led cinematic hero', () => {
   assert.match(html, /<body class="landing-page">/);
   assert.match(html, /class="landing-hero__media"/);
-  assert.match(html, /<span>Sleep at your temperature\.<\/span>/);
-  assert.match(html, /<span>Wake at your best\.<\/span>/);
+  assert.match(html, /<span>Your temperature\.<\/span>/);
+  assert.match(html, /<span>Your system\.<\/span>/);
   assert.match(html, /href="\.\/landing\.css"/);
 });
 
-test('landing page consolidates product proof into one interactive console', () => {
+test('landing page gives the two core product stories visual priority', () => {
   const consoleHtml = getSectionWithClass(html, 'product-console');
   const nightStoryHtml = getSectionWithClass(html, 'night-story');
   const tabs = elementsWithClass(consoleHtml, 'product-console__tab');
   const panels = elementsWithClass(consoleHtml, 'product-console__panel');
-  const proofItems = elementsWithClass(consoleHtml, 'product-console__proof-item');
+  const images = elementsWithClass(consoleHtml, 'product-console__image');
+  const supportItems = elementsWithClass(consoleHtml, 'product-console__support-item');
 
-  assert.equal(tabs.length, 5);
-  assert.equal(panels.length, 5);
-  assert.equal(proofItems.length, 4);
+  assert.equal(tabs.length, 3);
+  assert.equal(panels.length, 3);
+  assert.equal(images.length, 3);
+  assert.equal(supportItems.length, 4);
   const consoleOpeningTag = consoleHtml.match(/^<section\b[^>]*>/i)[0];
   assert.match(consoleOpeningTag, /\bid="product"/);
   assert.doesNotMatch(consoleOpeningTag, /\breveal-on-scroll\b/);
+  assert.match(consoleOpeningTag, /\bdata-product-console\b/);
   assert.doesNotMatch(nightStoryHtml.match(/^<section\b[^>]*>/i)[0], /\bid="product"/);
   assert.doesNotMatch(html, /class="landing-proof(?:\s|\")/);
   assert.doesNotMatch(html, /class="engineering(?:\s|\")/);
   assert.match(html, /<script src="\.\/landing-product-console\.js" defer><\/script>/);
 });
 
-test('product console uses approved copy, imagery, and tab relationships', () => {
+test('product section uses clear system copy and supporting feature language', () => {
   const consoleHtml = getSectionWithClass(html, 'product-console');
-  const controls = [...consoleHtml.matchAll(/<button\b[^>]*class="[^"]*product-console__tab[^"]*"[^>]*>/g)];
 
-  assert.match(consoleHtml, /Quiet intelligence, built in\./);
-  assert.match(consoleHtml, /Engineered for the whole night\./);
-  assert.match(consoleHtml, /Each side adjusts independently as the night changes\./);
-  assert.match(consoleHtml, /Sound plays through the cover, bedside controls keep your phone away, and core processing stays in the room\./);
-  assert.match(consoleHtml, /Your side\. Their side\./);
-  assert.match(consoleHtml, /No midnight corrections\./);
-  assert.match(consoleHtml, /Sound, minus the earbuds\./);
-  assert.match(consoleHtml, /Less phone by the bed\./);
-  assert.match(consoleHtml, /Your sleep stays in the room\./);
-  assert.match(consoleHtml, /Dual-zone climate/);
-  assert.match(consoleHtml, /Overnight adjustment/);
-  assert.match(consoleHtml, /Sound through the cover/);
-  assert.match(consoleHtml, /Bedside controls/);
-  assert.match(consoleHtml, /Local processing/);
+  assert.match(consoleHtml, /The HoneySleep system/);
+  assert.match(consoleHtml, /Engineered for the whole night/);
+  assert.doesNotMatch(consoleHtml, /One bed that handles temperature automatically/);
+  assert.match(consoleHtml, /Two sleepers\. Two temperatures\./);
+  assert.doesNotMatch(consoleHtml, /product-console__zones/);
+  assert.match(consoleHtml, /Your whole sleep setup, working as one\./);
+  assert.match(consoleHtml, /Bedside screen/);
+  assert.match(consoleHtml, /Pillow/);
+  assert.match(consoleHtml, /Quilt/);
+  assert.match(consoleHtml, /Eye mask/);
+  assert.match(consoleHtml, /Sound in the cover/);
+  assert.match(consoleHtml, /Local AI processing/);
+  assert.match(consoleHtml, /Gentle wake vibration/);
+  assert.doesNotMatch(consoleHtml, /product-console__feature-icon/);
+  assert.doesNotMatch(consoleHtml, /<svg\b/);
 
-  for (const image of ['feature-temp.jpg', 'product-front.jpg', 'feature-sound.jpg', 'feature-companion.jpg', 'feature-privacy.jpg']) {
+  for (const image of ['prod_dualtemp.png', 'feature-sound.jpg', 'feature-mite.jpg']) {
     assert.match(consoleHtml, new RegExp(`src="\\.\\/images\\/${image.replace('.', '\\.')}`));
   }
+});
 
-  assert.equal(controls.length, 5);
-  controls.forEach((control) => {
-    assert.match(control[0], /role="tab"/);
-    assert.match(control[0], /aria-controls="product-console-panel-[1-5]"/);
-    assert.match(control[0], /aria-selected="(?:true|false)"/);
-    assert.doesNotMatch(control[0], /<span>0[1-5]<\/span>/);
-  });
-  assert.doesNotMatch(consoleHtml, /product-console__media-note"[^>]*><span>0[1-5]<\/span>/);
+test('product stats stay in the requested order', () => {
+  const consoleHtml = getSectionWithClass(html, 'product-console');
+  const temperature = consoleHtml.indexOf('59&ndash;110&deg;F');
+  const quiet = consoleHtml.indexOf('&lt;30 dB');
+  const mite = consoleHtml.indexOf('97%');
+
+  assert.ok(temperature >= 0);
+  assert.ok(quiet > temperature);
+  assert.ok(mite > quiet);
 });
 
 test('overnight story has exactly three unboxed narrative moments', () => {
@@ -122,14 +128,91 @@ test('overnight story has exactly three unboxed narrative moments', () => {
   assert.match(html, />Wake restored</);
 });
 
-test('all five original audience groups are preserved', () => {
-  const panels = html.match(/class="audience-panel(?:\s[^"]*)?"/g) || [];
+test('audience section presents five static recognition scenes', () => {
+  const section = getSectionWithClass(html, 'audiences');
+  const panels = elementsWithClass(section, 'audience-panel');
+  const sectionOpeningTag = section.match(/^<section\b[^>]*>/i)[0];
+  const expectedPanels = [
+    {
+      modifier: 'audience-panel--couple',
+      image: 'user-couple.png',
+      alt: 'Two people sleeping together in bed',
+      context: 'Two sleepers',
+      headline: 'Comfort, on both sides.',
+      body: 'Independent temperature zones let each person sleep at the temperature that feels right.',
+    },
+    {
+      modifier: 'audience-panel--hot',
+      image: 'user-hot.png',
+      alt: 'A person sleeping in a cool bedroom',
+      context: 'Hot sleepers',
+      headline: 'Cool through the night.',
+      body: 'HoneySleep responds as your body warms, helping you stay comfortable without adjusting the thermostat.',
+    },
+    {
+      modifier: 'audience-panel--performer',
+      image: 'user-perf.jpg',
+      alt: 'A professional waking in a bright bedroom',
+      context: 'Demanding days',
+      headline: 'Wake ready for what comes next.',
+      body: 'A steady sleep environment protects the uninterrupted rest that clear, focused mornings depend on.',
+    },
+    {
+      modifier: 'audience-panel--menopause',
+      image: 'user-meno.jpg',
+      alt: 'A woman resting on a bed',
+      context: 'Menopause',
+      headline: 'Comfort through changing nights.',
+      body: 'Responsive cooling helps maintain a comfortable sleep environment as your temperature changes.',
+    },
+    {
+      modifier: 'audience-panel--athlete',
+      image: 'user-athlete.jpg',
+      alt: 'An athlete resting on a bed after training',
+      context: 'Athletic recovery',
+      headline: 'Recovery that continues overnight.',
+      body: 'A consistent sleep climate supports the deep rest your body depends on after training.',
+    },
+  ];
+
   assert.equal(panels.length, 5);
-  assert.match(html, /Two Sleepers, Two Temperatures/);
-  assert.match(html, /Hot Sleepers/);
-  assert.match(html, /High Stakes, Deep Sleep/);
-  assert.match(html, /Menopause, Undisturbed/);
-  assert.match(html, /Recovery Athletes/);
+  assert.match(sectionOpeningTag, /\bid="whoitsfor"/);
+  assert.deepEqual(panels.map(({ tagName }) => tagName), ['article', 'article', 'article', 'article', 'article']);
+  expectedPanels.forEach(({ modifier, image, alt, context, headline, body }, index) => {
+    const panel = panels[index];
+    const classAttribute = panel.openingTag.match(/\bclass\s*=\s*(["'])([^"']*)\1/i);
+    const imageOpeningTags = panel.source.match(/<img\b[^>]*>/gi) || [];
+    const contextElements = elementsWithClass(panel.source, 'audience-panel__context');
+    const titleElements = elementsWithClass(panel.source, 'audience-panel__title');
+    const bodyElements = elementsWithClass(panel.source, 'audience-panel__body');
+
+    assert.ok(classAttribute, 'Expected each audience panel to declare a class attribute.');
+    assert.ok(classAttribute[2].split(/\s+/).includes('audience-panel'));
+    assert.ok(classAttribute[2].split(/\s+/).includes(modifier));
+    assert.equal(imageOpeningTags.length, 1);
+    const escapedImage = image.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const escapedAlt = alt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    assert.match(imageOpeningTags[0], new RegExp(`(?:^|\\s)src\\s*=\\s*"\\.\\/images\\/${escapedImage}"`));
+    assert.match(imageOpeningTags[0], new RegExp(`(?:^|\\s)alt\\s*=\\s*"${escapedAlt}"`));
+    assert.doesNotMatch(panel.source, /<a\b[^>]*>[\s\S]*?<img\b[\s\S]*?<\/a>/i);
+    assert.equal(contextElements.length, 1);
+    assert.equal(contextElements[0].tagName, 'span');
+    assert.ok(contextElements[0].source.includes(context));
+    assert.equal(titleElements.length, 1);
+    assert.equal(titleElements[0].tagName, 'h3');
+    assert.ok(titleElements[0].source.includes(headline));
+    assert.equal(bodyElements.length, 1);
+    assert.equal(bodyElements[0].tagName, 'p');
+    assert.ok(bodyElements[0].source.includes(body));
+  });
+  assert.match(section, /Every sleeper is different\. Your bed should know that\./);
+  assert.match(section, /HoneySleep adapts to different bodies, different temperatures, and different reasons for needing a better night\./);
+  assert.match(section, /Different needs\. One cover that adapts\./);
+  const fifthPanelEnd = section.lastIndexOf(panels[4].source) + panels[4].source.length;
+  assert.ok(section.indexOf('Different needs. One cover that adapts.') > fifthPanelEnd);
+  assert.doesNotMatch(section, /audience-panel__button|<(?:button|a|input|select|textarea)\b|\brole\s*=\s*["'](?:tab|button)["']|\btabindex\s*=|\bon(?:click|pointer|mouseenter|mouseover|focus)\s*=|\baria-expanded\s*=/i);
+  assert.doesNotMatch(section, /\bclass\s*=\s*["'][^"']*\bis-active\b[^"']*["']/i);
+  assert.doesNotMatch(html, /querySelectorAll\(\s*['"]\.audience-panel['"]\s*\)/);
 });
 
 test('landing proof section layers human, editorial, and inspectable evidence', () => {
@@ -183,7 +266,7 @@ test('landing proof section uses honest launch states and valid destinations', (
   assert.match(prototypeItem.source, /<span class="evidence-ledger__status">Testing report in preparation<\/span>/);
   assert.ok(architectureItem, 'Expected a Private by architecture ledger item.');
   assert.equal(architectureItem.tagName, 'li');
-  assert.match(architectureItem.source, /href="\.\/product\.html#local-processing"/);
+  assert.match(architectureItem.source, /href="\.\/product\.html#feature-local"/);
   assert.match(architectureItem.source, /Read about local processing/);
   assert.ok(evidenceLibraryItem, 'Expected an Evidence library in progress ledger item.');
   assert.equal(evidenceLibraryItem.tagName, 'li');
@@ -204,15 +287,15 @@ test('landing proof section uses honest launch states and valid destinations', (
   assert.ok(fs.existsSync(path.join(root, 'images', 'product-front.jpg')), 'Expected the local product-front image to exist.');
 
   const productHtml = fs.readFileSync(path.join(root, 'product.html'), 'utf8');
-  const productFeatures = elementsWithClass(productHtml, 'product-feature');
-  const localProcessingFeature = productFeatures.find((feature) => /Processing stays in the room\./.test(feature.source));
+  const productFeatures = elementsWithClass(productHtml, 'product-feature-evaluator__panel');
+  const localProcessingFeature = productFeatures.find((feature) => /Core sleep processing runs on the bedside hub/.test(feature.source));
 
   assert.ok(localProcessingFeature, 'Expected the local-processing product feature to exist.');
   assert.equal(localProcessingFeature.tagName, 'article');
-  assert.match(localProcessingFeature.openingTag, /\bid="local-processing"/);
+  assert.match(localProcessingFeature.openingTag, /\bid="feature-local"/);
   assert.match(
     localProcessingFeature.source,
-    /Powered by an on-device processor, our hub handles all sleep data locally\. Enjoy total data privacy, reliable offline functionality, and full core features without a monthly fee\./
+    /Core adjustments keep working without a monthly cloud plan\./
   );
 });
 
@@ -221,12 +304,27 @@ test('waitlist integration and accessible navigation remain intact', () => {
   assert.match(html, /aria-controls="landingNav"/);
   assert.match(html, /id="waitlistFormFooter"/);
   assert.match(html, /id="waitlistEmailFooter"/);
+  assert.match(html, /<section class="site-waitlist" id="waitlistFooter"/);
+  assert.doesNotMatch(html, /class="landing-footer__media"/);
+  assert.doesNotMatch(html, /src="\.\/images\/screen_side\.png"/);
+  assert.match(sharedCss, /\.site-waitlist\s*{[^}]*url\("\.\/images\/waitlist-back\.png"\)/s);
+  assert.doesNotMatch(html.match(/<footer class="landing-footer"[\s\S]*?<\/footer>/)?.[0] || '', /waitlist/);
   assert.match(html, /fetch\("\/api\/waitlist"/);
 });
 
 test('landing stylesheet includes responsive and reduced-motion fallbacks', () => {
   assert.match(css, /\.landing-hero/);
-  assert.match(css, /\.audience-panels/);
+  assert.match(css, /\.audience-panels\s*{(?=[^}]*display:\s*grid;)(?=[^}]*grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\);)[^}]*}/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.audience-panels(?:,\s*\.audience-panels:hover)?\s*{(?=[^}]*display:\s*grid;)(?=[^}]*grid-template-columns:\s*1fr;)[^}]*}/s);
+  assert.doesNotMatch(css, /(?:^|[},])\s*\.audience-panel(?:--[\w-]+)?\s*\{[^}]*\bflex(?:-grow|-basis|-shrink)?\s*:/ms);
+  assert.doesNotMatch(css, /(?:^|[},])\s*\.audience-panel(?:--[\w-]+)?\s*\{[^}]*\btransition\s*:[^;{}]*\bflex\b/ms);
+  assert.doesNotMatch(css, /\.audience-panel(?:--[\w-]+)?(?:\.is-active|:hover|:focus-within)\b|\.audience-panels:hover\s+\.audience-panel(?:--[\w-]+)?\b|\.audience-panels\s+\.audience-panel(?:--[\w-]+)?:hover\b/s);
+  assert.doesNotMatch(css, /\.audience-panel__body[^{}]*\{[^}]*max-height:\s*0;/s);
+  assert.doesNotMatch(css, /\.audience-panel__body[^{}]*\{[^}]*opacity:\s*0;/s);
+  assert.doesNotMatch(css, /\.audience-panel__body[^{}]*\{[^}]*display:\s*none;/s);
+  assert.doesNotMatch(css, /\.audience-panel__body[^{}]*\{[^}]*visibility:\s*hidden;/s);
+  assert.doesNotMatch(css, /@media \(max-width: 760px\)[\s\S]*?\.audience-panels[^{}]*{[^}]*\boverflow(?:-x)?\s*:\s*(?:auto|scroll)\b/s);
+  assert.doesNotMatch(css, /@media \(max-width: 760px\)[\s\S]*?\.audience-panels[^{}]*{[^}]*scroll-snap-type\s*:/s);
   assert.match(css, /\.evidence__media-grid\s*{[^}]*grid-template-columns:\s*minmax\(0, 1\.45fr\) minmax\(280px, 0\.75fr\);/s);
   assert.match(css, /\.evidence-ledger\s*{(?=[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);)(?=[^}]*list-style:\s*none;)(?=[^}]*padding:\s*0;)(?=[^}]*margin:\s*0;)[^}]*}/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.evidence__media-grid\s*{[^}]*grid-template-columns:\s*1fr;/s);
@@ -251,16 +349,17 @@ test('evidence metadata remains readable and proof links have touch targets', ()
 });
 
 test('top ribbon spans the viewport at desktop and mobile widths', () => {
-  assert.match(css, /--landing-shell:\s*min\(1120px, calc\(100% - 48px\)\)/);
+  assert.match(css, /--landing-shell:\s*min\(var\(--ribbon-content-width\), calc\(100% - 48px\)\)/);
   assert.match(css, /\.landing-page \.top-ribbon\s*{[^}]*width:\s*100%;/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?--landing-shell:\s*calc\(100% - 32px\)/);
   assert.match(css, /@media \(max-width: 480px\)[\s\S]*?--landing-shell:\s*calc\(100% - 32px\)/);
 });
 
-test('product console stylesheet covers desktop, responsive, focus, and reduced motion states', () => {
-  assert.match(css, /\.product-console__stage\s*{[^}]*grid-template-columns:\s*minmax\(0,\s*1\.7fr\) minmax\(280px,\s*0\.72fr\);/s);
-  assert.match(css, /\.product-console__tab:focus-visible/);
+test('product section stylesheet covers hierarchy, responsive stacking, and reduced motion', () => {
+  assert.match(css, /\.product-console__header h2\s*{[^}]*white-space:\s*nowrap;/s);
+  assert.match(css, /\.product-console__stage\s*{[^}]*grid-template-columns:\s*minmax\(0,\s*1\.65fr\) minmax\(340px,\s*0\.86fr\);/s);
+  assert.match(css, /\.product-console__system\s*{[^}]*background:\s*#f0ece4;/s);
   assert.match(css, /@media \(max-width: 1040px\)[\s\S]*?\.product-console__stage\s*{[^}]*grid-template-columns:\s*1fr;/s);
-  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.product-console__proof\s*{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.product-console__tabs\s*{[^}]*overflow-x:\s*auto;/s);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.product-console__image/s);
 });

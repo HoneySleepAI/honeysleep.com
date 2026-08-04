@@ -11,6 +11,7 @@ const {
   normalizeChatRequest,
   buildKnowledgeContext,
   buildConversationMessages,
+  rankKnowledgeEntries,
 } = require('./chat-core');
 
 const root = __dirname;
@@ -21,7 +22,14 @@ test('message-only requests remain supported and are trimmed', () => {
   assert.deepEqual(normalizeChatRequest({ message: '  Do I need WiFi?  ' }), {
     message: 'Do I need WiFi?',
     history: [],
+    locale: 'en',
   });
+});
+
+test('chat requests normalize supported Chinese locale variants', () => {
+  assert.equal(normalizeChatRequest({ message: '如何设置？', locale: 'zh' }).locale, 'zh-CN');
+  assert.equal(normalizeChatRequest({ message: 'How do I set up?', locale: 'zh-Hans-CN' }).locale, 'zh-CN');
+  assert.equal(normalizeChatRequest({ message: 'How do I set up?', locale: 'fr' }).locale, 'en');
 });
 
 test('conversation history is normalized and limited to the latest eight messages', () => {
@@ -77,6 +85,25 @@ test('the complete HoneySleep knowledge base is available to the model', () => {
   }
 });
 
+test('fallback knowledge ranking prioritizes meaningful support terms', () => {
+  assert.equal(typeof rankKnowledgeEntries, 'function');
+  const faqMatches = [
+    ['When will my order ship?', 'shipping-details'],
+    ['What is your return process?', 'return-process'],
+    ['How do I set up the cover?', 'setup-steps'],
+    ['What does the warranty cover?', 'warranty-coverage'],
+    ['Does the cover need WiFi?', 'wifi-requirement'],
+    ['How do I clean the cover?', 'cleaning-care'],
+    ['Do you ship internationally?', 'shipping-details'],
+    ['Does this work on an adjustable bed?', 'mattress-compatibility'],
+  ];
+
+  faqMatches.forEach(([query, expectedId]) => {
+    const matches = rankKnowledgeEntries(knowledge, query);
+    assert.equal(matches[0]?.id, expectedId, query);
+  });
+});
+
 test('conversation messages preserve system, history, and current-message order', () => {
   const history = [
     { role: 'user', content: 'Can each side be different?' },
@@ -99,18 +126,15 @@ test('server integrates validated history and full knowledge while retaining key
   assert.doesNotMatch(serverSource, /I'm having trouble connecting right now/);
 });
 
-test('provider adapters receive one ordered messages array', () => {
-  const providerBodies = [...serverSource.matchAll(/body\(model,\s*messages\)\s*\{/g)];
-  assert.equal(providerBodies.length, 4, 'all four provider adapters must accept the messages array');
+test('DeepSeek receives one ordered messages array', () => {
   assert.match(serverSource, /async function callLLM\(messages\)/);
-  assert.match(serverSource, /provider\.body\(provider\.model,\s*messages\)/);
+  assert.match(serverSource, /messages[,\s}]/);
 });
 
-test('Kimi is the default provider and uses server-side configurable credentials', () => {
-  assert.match(serverSource, /process\.env\.LLM_PROVIDER\s*\|\|\s*["']kimi["']/);
-  assert.match(serverSource, /kimi:\s*\{/);
-  assert.match(serverSource, /process\.env\.KIMI_BASE_URL\s*\|\|\s*["']https:\/\/api\.moonshot\.cn\/v1\/chat\/completions["']/);
-  assert.match(serverSource, /key:\s*process\.env\.KIMI_API_KEY/);
-  assert.match(serverSource, /model:\s*process\.env\.LLM_MODEL\s*\|\|\s*["']kimi-k2\.6["']/);
-  assert.doesNotMatch(serverSource, /KIMI_API_KEY\s*\|\|\s*["'][^"']+["']/);
+test('DeepSeek is the sole provider and uses server-side configurable credentials', () => {
+  assert.match(serverSource, /process\.env\.DEEPSEEK_API_URL\s*\|\|\s*["']https:\/\/api\.deepseek\.com\/chat\/completions["']/);
+  assert.match(serverSource, /process\.env\.DEEPSEEK_API_KEY/);
+  assert.match(serverSource, /process\.env\.DEEPSEEK_MODEL\s*\|\|\s*["']deepseek-chat["']/);
+  assert.doesNotMatch(serverSource, /DEEPSEEK_API_KEY\s*\|\|\s*["'][^"']+["']/);
+  assert.doesNotMatch(serverSource, /KIMI|kimi|moonshot|GROQ|groq/);
 });

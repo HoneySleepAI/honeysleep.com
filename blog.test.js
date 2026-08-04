@@ -15,6 +15,7 @@ const htmlByPage = Object.fromEntries(
 );
 const allHtml = Object.values(htmlByPage).join('\n');
 const cssPath = path.join(root, 'blog.css');
+const sharedCss = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 const jsPath = path.join(root, 'blog.js');
 const css = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, 'utf8') : '';
 const js = fs.existsSync(jsPath) ? fs.readFileSync(jsPath, 'utf8') : '';
@@ -67,6 +68,21 @@ test('article template keeps readable editorial semantics', () => {
   assert.match(html, /images\/blog\/thermoregulation\.webp/);
 });
 
+test('journal pages provide context for every linked product statistic', () => {
+  const article = htmlByPage['blog-article.html'];
+  const science = htmlByPage['blogs-science.html'];
+
+  assert.match(article, /id="temperature-and-sleep"/);
+  assert.match(article, /roughly one degree Celsius/);
+  assert.match(article, /about two hours before your habitual bedtime/);
+  assert.match(science, /id="product-verification"/);
+  assert.match(science, /id="noise-verification"/);
+  assert.match(science, /30 dB at one metre is the current engineering design target/);
+  assert.match(science, /id="mite-verification"/);
+  assert.match(science, /up to 97% mite removal is a pre-release test figure/i);
+  assert.match(science, /test methods, sample sizes, and limitations/i);
+});
+
 test('blog pages use one shared global ribbon and one mobile menu', () => {
   for (const [file, html] of Object.entries(htmlByPage)) {
     assert.match(html, /class="top-ribbon"/ , `${file} needs the shared site ribbon`);
@@ -101,9 +117,11 @@ test('one shared waitlist controller preserves the existing API contract', () =>
   for (const html of Object.values(htmlByPage)) {
     assert.match(html, /data-waitlist/);
     assert.doesNotMatch(html, /fetch\("\/api\/waitlist"/);
-    assert.match(html, /<form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" data-waitlist data-waitlist-source="Blogs"/);
-    assert.match(html, /<p class="waitlist__success" id="waitlistSuccessFooter" data-waitlist-success hidden>/);
-    assert.match(html, /<p class="waitlist__error" id="waitlistErrorFooter" data-waitlist-error role="alert" hidden><\/p>/);
+    assert.match(html, /<form class="waitlist__form waitlist__form--visible site-waitlist__form" id="waitlistFormFooter" data-waitlist data-waitlist-source="Blogs"/);
+    assert.match(html, /<p class="waitlist__success site-waitlist__success" id="waitlistSuccessFooter" data-waitlist-success hidden>/);
+    assert.match(html, /<p class="waitlist__error site-waitlist__error" id="waitlistErrorFooter" data-waitlist-error role="alert" hidden><\/p>/);
+    assert.match(html, /<section class="site-waitlist" id="waitlistFooter"/);
+    assert.doesNotMatch(html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] || '', /waitlist/);
   }
   assert.match(js, /fetch\('\/api\/waitlist'/);
   assert.match(js, /source:\s*form\.dataset\.waitlistSource\s*\|\|\s*'Blogs'/);
@@ -112,7 +130,7 @@ test('one shared waitlist controller preserves the existing API contract', () =>
 });
 
 test('blog styling has stable desktop, mobile, and reduced-motion contracts', () => {
-  assert.match(css, /--blog-shell:\s*min\(1152px, calc\(100% - 48px\)\)/);
+  assert.match(css, /--blog-shell:\s*min\(var\(--ribbon-content-width\), calc\(100% - 48px\)\)/);
   assert.match(css, /\.blog-lead\s*\{[\s\S]*?grid-template-columns:/);
   assert.match(css, /\.blog-story\s*\{[\s\S]*?grid-template-columns:/);
   assert.match(css, /@media \(max-width: 760px\)/);
@@ -122,8 +140,8 @@ test('blog styling has stable desktop, mobile, and reduced-motion contracts', ()
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /overflow-wrap:\s*anywhere/);
   assert.match(css, /\.blog-page\s+\[data-waitlist\]\[hidden\]\s*\{\s*display:\s*none;/);
-  assert.match(css, /\.blog-page\s+\.footer\s+\.waitlist__success:not\(\[hidden\]\)\s*\{\s*display:\s*block;/);
-  assert.match(css, /\.blog-page\s+\.footer\s+\.waitlist__error:not\(\[hidden\]\)\s*\{\s*display:\s*block;/);
+  assert.match(sharedCss, /\.site-waitlist \[data-waitlist-success\]:not\(\[hidden\]\)/);
+  assert.match(sharedCss, /\.site-waitlist \[data-waitlist-error\]:not\(\[hidden\]\)/);
 });
 
 test('editorial imagery is local and complete', () => {

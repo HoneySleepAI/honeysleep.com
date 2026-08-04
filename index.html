@@ -19,6 +19,7 @@
     />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./landing.css" />
+    <script src="./localization.js" defer></script>
     <script src="./top-ribbon.js" defer></script>
     <script src="./landing-product-console.js" defer></script>
   </head>
@@ -36,19 +37,20 @@
       <nav class="nav-links" id="landingNav" aria-label="Site pages">
         <a class="nav-link nav-link--active" href="./product.html">Product</a>
         <div class="nav-item nav-item--has-submenu">
-          <a class="nav-link" href="./support.html">Support</a>
-          <div class="nav-dropdown">
-            <a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a>
-            <a class="nav-dropdown__link" href="./support-returns.html">Returns</a>
-            <a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a>
-          </div>
-        </div>
-        <div class="nav-item nav-item--has-submenu">
           <a class="nav-link" href="./blogs.html">Blogs</a>
           <div class="nav-dropdown">
             <a class="nav-dropdown__link" href="./blogs.html">Latest</a>
             <a class="nav-dropdown__link" href="./blogs-science.html">Sleep Science</a>
             <a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a>
+          </div>
+        </div>
+        <div class="nav-item nav-item--has-submenu">
+          <a class="nav-link" href="./support.html">Support</a>
+          <div class="nav-dropdown">
+            <a class="nav-dropdown__link" href="./support-setup.html">Setup &amp; care</a>
+            <a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a>
+            <a class="nav-dropdown__link" href="./support-returns.html">Returns</a>
+            <a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a>
           </div>
         </div>
         <a class="nav-link" href="./about.html">About</a>
@@ -61,8 +63,8 @@
         <div class="landing-hero__shade" aria-hidden="true"></div>
         <div class="landing-shell landing-hero__content">
           <div class="landing-hero__copy">
-            <h1 id="headline"><span>Sleep at your temperature.</span><span>Wake at your best.</span></h1>
-            <p>A smart cover that learns each sleeper and adjusts quietly through the night.</p>
+            <h1 id="headline"><span>Your temperature.</span><span>Your system.</span></h1>
+            <p>Starting with smart cover, building the ultimate sleep system for every night.</p>
             <div class="landing-hero__actions">
               <a class="landing-button landing-button--primary" href="#waitlistFooter">Get Early Access</a>
               <a class="landing-text-link" href="#product">See How It Works <span aria-hidden="true">&#8595;</span></a>
@@ -75,61 +77,79 @@
         <div class="landing-shell">
           <header class="product-console__header">
             <div>
-              <p class="product-console__eyebrow">Quiet intelligence, built in.</p>
-              <h2 id="product-console-heading">Engineered for the whole night.</h2>
+              <p class="product-console__eyebrow">The HoneySleep system</p>
+              <h2 id="product-console-heading">Engineered for the whole night</h2>
             </div>
-            <p class="product-console__intro">Each side adjusts independently as the night changes. Sound plays through the cover, bedside controls keep your phone away, and core processing stays in the room.</p>
           </header>
 
           <div class="product-console__stage">
-            <div class="product-console__media" aria-live="off">
-              <figure class="product-console__image is-active" data-product-console-image="0" aria-hidden="false">
-                <img src="./images/feature-temp.jpg" alt="Two sleepers resting with independent cool and warm temperature zones" decoding="async" />
-                <figcaption class="product-console__media-note" aria-hidden="true">Dual-zone climate</figcaption>
-              </figure>
-              <figure class="product-console__image" data-product-console-image="1" aria-hidden="true">
-                <img src="./images/product-front.jpg" alt="HoneySleep cover adjusting both sides of a bed through the night" loading="lazy" decoding="async" />
-                <figcaption class="product-console__media-note" aria-hidden="true">Overnight adjustment</figcaption>
-              </figure>
-              <figure class="product-console__image" data-product-console-image="2" aria-hidden="true">
-                <img src="./images/feature-sound.jpg" alt="Sleeper resting while audio plays through the HoneySleep cover" loading="lazy" decoding="async" />
-                <figcaption class="product-console__media-note" aria-hidden="true">Sound through the cover</figcaption>
-              </figure>
-              <figure class="product-console__image" data-product-console-image="3" aria-hidden="true">
-                <img src="./images/feature-companion.jpg" alt="Sleeper using the HoneySleep bedside companion" loading="lazy" decoding="async" />
-                <figcaption class="product-console__media-note" aria-hidden="true">Bedside controls</figcaption>
-              </figure>
-              <figure class="product-console__image" data-product-console-image="4" aria-hidden="true">
-                <img src="./images/feature-privacy.jpg" alt="HoneySleep local processing hub shown with its internal processor" loading="lazy" decoding="async" />
-                <figcaption class="product-console__media-note" aria-hidden="true">Local processing</figcaption>
-              </figure>
-            </div>
-
-            <div class="product-console__controls">
-              <div class="product-console__tablist" role="tablist" aria-label="Explore HoneySleep features">
-                <button class="product-console__tab is-active" type="button" role="tab" id="product-console-tab-1" aria-controls="product-console-panel-1" aria-selected="true" tabindex="0" data-product-console-tab="0">Your side. Their side.</button>
-                <button class="product-console__tab" type="button" role="tab" id="product-console-tab-2" aria-controls="product-console-panel-2" aria-selected="false" tabindex="-1" data-product-console-tab="1">No midnight corrections.</button>
-                <button class="product-console__tab" type="button" role="tab" id="product-console-tab-3" aria-controls="product-console-panel-3" aria-selected="false" tabindex="-1" data-product-console-tab="2">Sound, minus the earbuds.</button>
-                <button class="product-console__tab" type="button" role="tab" id="product-console-tab-4" aria-controls="product-console-panel-4" aria-selected="false" tabindex="-1" data-product-console-tab="3">Less phone by the bed.</button>
-                <button class="product-console__tab" type="button" role="tab" id="product-console-tab-5" aria-controls="product-console-panel-5" aria-selected="false" tabindex="-1" data-product-console-tab="4">Your sleep stays in the room.</button>
+            <article class="product-console__performance" aria-label="Automated dual-side temperature control and performance">
+              <div class="product-console__tabs" role="tablist" aria-label="Sleep performance">
+                <button class="product-console__tab is-active" id="product-console-tab-temperature" type="button" role="tab" aria-selected="true" aria-controls="product-console-panel-temperature" data-product-console-tab>
+                  <strong>59&ndash;110&deg;F</strong>
+                  <span>Temperature control</span>
+                </button>
+                <button class="product-console__tab" id="product-console-tab-quiet" type="button" role="tab" aria-selected="false" aria-controls="product-console-panel-quiet" tabindex="-1" data-product-console-tab>
+                  <strong>&lt;30 dB</strong>
+                  <span>Quiet operation</span>
+                </button>
+                <button class="product-console__tab" id="product-console-tab-mite" type="button" role="tab" aria-selected="false" aria-controls="product-console-panel-mite" tabindex="-1" data-product-console-tab>
+                  <strong>97%</strong>
+                  <span>Mite removal rate</span>
+                </button>
               </div>
 
-              <div class="product-console__panels">
-                <article class="product-console__panel is-active" id="product-console-panel-1" role="tabpanel" aria-labelledby="product-console-tab-1" data-product-console-panel="0"><h3>Your side. Their side.</h3><p>Cool on the left. Warm on the right. Each side adjusts on its own as the night changes.</p></article>
-                <article class="product-console__panel" id="product-console-panel-2" role="tabpanel" aria-labelledby="product-console-tab-2" data-product-console-panel="1"><h3>No midnight corrections.</h3><p>Body temperature shifts while you sleep. HoneySleep makes small changes before you need to.</p></article>
-                <article class="product-console__panel" id="product-console-panel-3" role="tabpanel" aria-labelledby="product-console-tab-3" data-product-console-panel="2"><h3>Sound, minus the earbuds.</h3><p>Play white noise or calming audio through the cover. Nothing in your ears. Nothing else to charge.</p></article>
-                <article class="product-console__panel" id="product-console-panel-4" role="tabpanel" aria-labelledby="product-console-tab-4" data-product-console-panel="3"><h3>Less phone by the bed.</h3><p>Set the night, dim the light, and see your morning summary on the bedside companion.</p></article>
-                <article class="product-console__panel" id="product-console-panel-5" role="tabpanel" aria-labelledby="product-console-tab-5" data-product-console-panel="4"><h3>Your sleep stays in the room.</h3><p>Core processing runs on the local hub, not on a remote server.</p></article>
-              </div>
-            </div>
+              <figure class="product-console__media">
+                <div class="product-console__image is-active" data-product-console-image aria-hidden="false">
+                  <img src="./images/prod_dualtemp.png" alt="A couple sleeping under independently warmed and cooled sides of the HoneySleep mattress system" decoding="async" />
+                </div>
+                <div class="product-console__image" data-product-console-image aria-hidden="true">
+                  <img src="./images/feature-sound.jpg" alt="HoneySleep bedside hub operating quietly at night" loading="lazy" decoding="async" />
+                </div>
+                <div class="product-console__image" data-product-console-image aria-hidden="true">
+                  <img src="./images/feature-mite.jpg" alt="HoneySleep cover during its mite removal cycle" loading="lazy" decoding="async" />
+                </div>
+
+                <figcaption class="product-console__panel is-active" id="product-console-panel-temperature" role="tabpanel" aria-labelledby="product-console-tab-temperature" data-product-console-panel>
+                  <p class="product-console__panel-label">Automated dual-side temperature control</p>
+                  <h3>Two sleepers. Two temperatures.</h3>
+                  <p>Each side adjusts on its own, then keeps adapting as the night changes. No waking up to fix it.</p>
+                </figcaption>
+                <figcaption class="product-console__panel" id="product-console-panel-quiet" role="tabpanel" aria-labelledby="product-console-tab-quiet" data-product-console-panel hidden>
+                  <p class="product-console__panel-label">Quiet enough for sleep</p>
+                  <h3>Working, without waking you.</h3>
+                  <p>The bedside hub stays below 30 dB, so the room stays quiet while the system keeps running.</p>
+                </figcaption>
+                <figcaption class="product-console__panel" id="product-console-panel-mite" role="tabpanel" aria-labelledby="product-console-tab-mite" data-product-console-panel hidden>
+                  <p class="product-console__panel-label">A cleaner place to sleep</p>
+                  <h3>Freshness, handled in the background.</h3>
+                  <p>A scheduled heat cycle removes up to 97% of mites from the cover, without sprays or another task before bed.</p>
+                </figcaption>
+              </figure>
+            </article>
+
+            <article class="product-console__system" aria-labelledby="product-console-system-heading">
+              <p class="product-console__system-label">Core feature 02 / Complete sleep system</p>
+              <h3 id="product-console-system-heading">Your whole sleep setup, working as one.</h3>
+              <p>From the bed beneath you to the things around you, HoneySleep brings every part of bedtime into one calm system.</p>
+
+              <ul class="product-console__system-list" aria-label="Connected sleep products">
+                <li>Bed</li>
+                <li>Pillow</li>
+                <li>Quilt</li>
+                <li>Eye mask</li>
+                <li>Bedside screen</li>
+              </ul>
+
+              <p class="product-console__support-label">Built into the system</p>
+              <dl class="product-console__support" aria-label="More HoneySleep features">
+                <div class="product-console__support-item"><dt>Sound in the cover</dt><dd>Audio you can hear without earbuds.</dd></div>
+                <div class="product-console__support-item"><dt>Bedside screen</dt><dd>Bedtime controls without reaching for your phone.</dd></div>
+                <div class="product-console__support-item"><dt>Local AI processing</dt><dd>Core sleep data is processed in your room.</dd></div>
+                <div class="product-console__support-item"><dt>Gentle wake vibration</dt><dd>A quiet wake-up that does not disturb your partner.</dd></div>
+              </dl>
+            </article>
           </div>
-
-          <dl class="product-console__proof" aria-label="HoneySleep product details">
-            <div class="product-console__proof-item"><dt>Quiet by design</dt><dd>Built for bedroom use.</dd></div>
-            <div class="product-console__proof-item"><dt>No monthly plan</dt><dd>Core features stay useful.</dd></div>
-            <div class="product-console__proof-item"><dt>Your mattress stays</dt><dd>A smart cover, not a replacement bed.</dd></div>
-            <div class="product-console__proof-item"><dt>Easy-care cover</dt><dd>Detachable, washable, with a heat-assisted refresh cycle.</dd></div>
-          </dl>
         </div>
       </section>
 
@@ -158,45 +178,53 @@
       <section class="audiences" id="whoitsfor" aria-labelledby="audiences-heading">
         <div class="landing-shell reveal-on-scroll">
           <div class="audiences__intro">
-            <h2 id="audiences-heading">For every way sleep gets interrupted.</h2>
-            <p>Five different nights. One cover that learns the person in the bed.</p>
+            <h2 id="audiences-heading">Every sleeper is different. Your bed should know that.</h2>
+            <p>HoneySleep adapts to different bodies, different temperatures, and different reasons for needing a better night.</p>
           </div>
-          <div class="audience-panels" aria-label="Who HoneySleep is for">
-            <article class="audience-panel is-active">
-              <img src="./images/user-couple.png" alt="Two people sleeping comfortably at different temperatures" loading="lazy" decoding="async" />
-              <button class="audience-panel__button" type="button" aria-expanded="true">
-                <span class="audience-panel__title">Two Sleepers, Two Temperatures</span>
-                <span class="audience-panel__body">Your side learns your body and cools to match. Theirs does the same. Neither of you touches a thermostat at midnight again.</span>
-              </button>
+          <div class="audience-panels" aria-label="Five ways HoneySleep adapts to sleep">
+            <article class="audience-panel audience-panel--couple">
+              <img src="./images/user-couple.png" alt="Two people sleeping together in bed" loading="lazy" decoding="async" />
+              <div class="audience-panel__copy">
+                <span class="audience-panel__context">Two sleepers</span>
+                <h3 class="audience-panel__title">Comfort, on both sides.</h3>
+                <p class="audience-panel__body">Independent temperature zones let each person sleep at the temperature that feels right.</p>
+              </div>
             </article>
-            <article class="audience-panel">
-              <img src="./images/user-hot.png" alt="Person sleeping cool and comfortable" loading="lazy" decoding="async" />
-              <button class="audience-panel__button" type="button" aria-expanded="false">
-                <span class="audience-panel__title">Hot Sleepers</span>
-                <span class="audience-panel__body">The bed feels heat rising before you do and cools itself down, so you stay asleep and wake up dry.</span>
-              </button>
+            <article class="audience-panel audience-panel--hot">
+              <img src="./images/user-hot.png" alt="A person sleeping in a cool bedroom" loading="lazy" decoding="async" />
+              <div class="audience-panel__copy">
+                <span class="audience-panel__context">Hot sleepers</span>
+                <h3 class="audience-panel__title">Cool through the night.</h3>
+                <p class="audience-panel__body">HoneySleep responds as your body warms, helping you stay comfortable without adjusting the thermostat.</p>
+              </div>
             </article>
-            <article class="audience-panel">
-              <img src="./images/user-perf.jpg" alt="Professional sleeping deeply" loading="lazy" decoding="async" />
-              <button class="audience-panel__button" type="button" aria-expanded="false">
-                <span class="audience-panel__title">High Stakes, Deep Sleep</span>
-                <span class="audience-panel__body">It learns your fastest route to deep sleep, then retraces it every night. Mornings that feel like you're already ahead.</span>
-              </button>
+            <article class="audience-panel audience-panel--performer">
+              <img src="./images/user-perf.jpg" alt="A professional waking in a bright bedroom" loading="lazy" decoding="async" />
+              <div class="audience-panel__copy">
+                <span class="audience-panel__context">Demanding days</span>
+                <h3 class="audience-panel__title">Wake ready for what comes next.</h3>
+                <p class="audience-panel__body">A steady sleep environment protects the uninterrupted rest that clear, focused mornings depend on.</p>
+              </div>
             </article>
-            <article class="audience-panel">
-              <img src="./images/user-meno.jpg" alt="Woman sleeping comfortably" loading="lazy" decoding="async" />
-              <button class="audience-panel__button" type="button" aria-expanded="false">
-                <span class="audience-panel__title">Menopause, Undisturbed</span>
-                <span class="audience-panel__body">The bed catches a hot flash before it breaks your sleep and cools so gently your partner never stirs.</span>
-              </button>
+            <article class="audience-panel audience-panel--menopause">
+              <img src="./images/user-meno.jpg" alt="A woman resting on a bed" loading="lazy" decoding="async" />
+              <div class="audience-panel__copy">
+                <span class="audience-panel__context">Menopause</span>
+                <h3 class="audience-panel__title">Comfort through changing nights.</h3>
+                <p class="audience-panel__body">Responsive cooling helps maintain a comfortable sleep environment as your temperature changes.</p>
+              </div>
             </article>
-            <article class="audience-panel">
-              <img src="./images/user-athlete.jpg" alt="Athlete recovering during sleep" loading="lazy" decoding="async" />
-              <button class="audience-panel__button" type="button" aria-expanded="false">
-                <span class="audience-panel__title">Recovery Athletes</span>
-                <span class="audience-panel__body">Your body rebuilds during deep sleep. The bed finds that zone and keeps you in it longer, every night.</span>
-              </button>
+            <article class="audience-panel audience-panel--athlete">
+              <img src="./images/user-athlete.jpg" alt="An athlete resting on a bed after training" loading="lazy" decoding="async" />
+              <div class="audience-panel__copy">
+                <span class="audience-panel__context">Athletic recovery</span>
+                <h3 class="audience-panel__title">Recovery that continues overnight.</h3>
+                <p class="audience-panel__body">A consistent sleep climate supports the deep rest your body depends on after training.</p>
+              </div>
             </article>
+          </div>
+          <div class="audiences__promise">
+            <h3>Different needs. One cover that adapts.</h3>
           </div>
         </div>
       </section>
@@ -243,7 +271,7 @@
             <li class="evidence-ledger__item">
               <h3>Private by architecture</h3>
               <p>Core sleep processing stays on the bedside system instead of sending bedroom data away.</p>
-              <a href="./product.html#local-processing">Read about local processing <span aria-hidden="true">&#8594;</span></a>
+              <a href="./product.html#feature-local">Read about local processing <span aria-hidden="true">&#8594;</span></a>
             </li>
             <li class="evidence-ledger__item">
               <h3>Evidence library in progress</h3>
@@ -260,29 +288,29 @@
       </section>
     </main>
 
-    <footer class="landing-footer" id="waitlistFooter" role="contentinfo">
-      <div class="landing-shell landing-footer__top reveal-on-scroll">
-        <div class="landing-footer__copy">
-          <h2>Wake up to a bed that knows you.</h2>
+    <section class="site-waitlist" id="waitlistFooter" aria-labelledby="site-waitlist-title">
+      <div class="site-waitlist__inner reveal-on-scroll">
+        <div class="site-waitlist__copy">
+          <h2 id="site-waitlist-title">Wake up to a bed that knows you.</h2>
           <p>Join the early access list for product updates and availability.</p>
-          <div class="waitlist landing-waitlist">
-            <form class="waitlist__form waitlist__form--visible landing-waitlist__form" id="waitlistFormFooter" novalidate>
-              <label class="landing-waitlist__label" for="waitlistEmailFooter">Email address</label>
-              <input class="waitlist__input landing-waitlist__input" id="waitlistEmailFooter" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
-              <button class="landing-button landing-button--primary landing-waitlist__submit waitlist__submit" type="submit">Get Early Access</button>
+          <div class="waitlist">
+            <form class="waitlist__form waitlist__form--visible site-waitlist__form" id="waitlistFormFooter" novalidate>
+              <label class="site-waitlist__label" for="waitlistEmailFooter">Email address</label>
+              <input class="waitlist__input site-waitlist__input" id="waitlistEmailFooter" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+              <button class="site-waitlist__submit waitlist__submit" type="submit">Get Early Access</button>
             </form>
-            <p class="waitlist__success landing-waitlist__success" id="waitlistSuccessFooter">You're on the list.</p>
-            <p class="waitlist__error landing-waitlist__error" id="waitlistErrorFooter" role="alert"></p>
+            <p class="waitlist__success site-waitlist__success" id="waitlistSuccessFooter">You're on the list.</p>
+            <p class="waitlist__error site-waitlist__error" id="waitlistErrorFooter" role="alert"></p>
           </div>
         </div>
-        <figure class="landing-footer__media">
-          <img src="./images/screen_side.png" alt="HoneySleep bedside companion displaying overnight sleep information" loading="lazy" decoding="async" />
-        </figure>
       </div>
+    </section>
+
+    <footer class="landing-footer" role="contentinfo">
       <div class="landing-shell landing-footer__bottom">
-        <a class="brand landing-footer__brand" href="./index.html#hero" aria-label="HoneySleep home">
-          <span class="brand__text">HoneySleep</span>
-        </a>
+        <div class="landing-footer__brand">
+          <p class="footer__slogan landing-footer__slogan">Your Sleep Is Our<br />Top Priority</p>
+        </div>
         <nav class="landing-footer__nav" aria-label="Footer navigation">
           <div>
             <h3>About us</h3>
@@ -323,18 +351,6 @@
           navToggle?.setAttribute('aria-expanded', 'false');
           navToggle?.setAttribute('aria-label', 'Open navigation');
           nav.classList.remove('is-open');
-        });
-
-        const audiencePanels = [...document.querySelectorAll('.audience-panel')];
-        audiencePanels.forEach(panel => {
-          const button = panel.querySelector('.audience-panel__button');
-          button?.addEventListener('click', () => {
-            audiencePanels.forEach(item => {
-              const active = item === panel;
-              item.classList.toggle('is-active', active);
-              item.querySelector('.audience-panel__button')?.setAttribute('aria-expanded', String(active));
-            });
-          });
         });
 
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
