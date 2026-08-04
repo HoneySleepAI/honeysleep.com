@@ -3,339 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="HoneySleep 30-Night Trial — try it risk-free. If you don't sleep better, send it back. Full refund, no questions." />
+    <meta name="description" content="Start a HoneySleep return and check eligibility and refund timing." />
     <meta property="og:title" content="Returns | HoneySleep" />
-    <meta property="og:description" content="30-night trial. Sleep better or send it back. Full refund, no restocking fee. We pay return shipping." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="./logo_text.png" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#050507" />
+    <meta property="og:description" content="HoneySleep 30-night trial, prepaid returns, and refund details." />
+    <meta property="og:type" content="website" /><meta property="og:image" content="./logo_text.png" /><meta name="twitter:card" content="summary" /><meta name="theme-color" content="#050505" />
     <title>Returns | HoneySleep</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;600;900&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./styles.css" />
-    <script src="./top-ribbon.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" /><script src="./localization.js" defer></script><script src="./top-ribbon.js" defer></script>
   </head>
   <body class="support-subpage">
-    <a href="#returns-content" class="skip-link">Skip to content</a>
-
-    <!-- Nav Ribbon -->
+    <a href="#guide-content" class="skip-link">Skip to content</a>
     <header class="top-ribbon" aria-label="Primary navigation">
-      <a class="brand" href="./index.html#hero" aria-label="HoneySleep home">
-        <span class="brand__text">HoneySleep</span>
-      </a>
-      <button class="support-nav-toggle" type="button" aria-expanded="false" aria-controls="supportSubpageNav" aria-label="Open navigation" data-ribbon-nav-toggle>
-        <span></span>
-        <span></span>
-      </button>
-      <nav class="nav-links" id="supportSubpageNav" aria-label="Site pages">
-        <a class="nav-link" href="./product.html">Product</a>
-        <div class="nav-item nav-item--has-submenu">
-          <a class="nav-link nav-link--active" href="./support.html">Support</a>
-          <div class="nav-dropdown">
-            <a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a>
-            <a class="nav-dropdown__link" href="./support-returns.html" aria-current="page">Returns</a>
-            <a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a>
-          </div>
-        </div>
-        <div class="nav-item nav-item--has-submenu">
-          <a class="nav-link" href="./blogs.html">Blogs</a>
-          <div class="nav-dropdown">
-            <a class="nav-dropdown__link" href="./blogs.html">Latest</a>
-            <a class="nav-dropdown__link" href="./blogs-science.html">Sleep Science</a>
-            <a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a>
-          </div>
-        </div>
-        <a class="nav-link" href="./about.html">About</a>
-      </nav>
+      <a class="brand" href="./index.html#hero" aria-label="HoneySleep home"><span class="brand__text">HoneySleep</span></a>
+      <button class="support-nav-toggle" type="button" aria-expanded="false" aria-controls="supportSubpageNav" aria-label="Open navigation" data-ribbon-nav-toggle><span></span><span></span></button>
+      <nav class="nav-links" id="supportSubpageNav" aria-label="Site pages"><a class="nav-link" href="./product.html">Product</a><div class="nav-item nav-item--has-submenu"><a class="nav-link" href="./blogs.html">Blogs</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./blogs.html">Latest</a><a class="nav-dropdown__link" href="./blogs-science.html">Sleep Science</a><a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a></div></div><div class="nav-item nav-item--has-submenu"><a class="nav-link nav-link--active" href="./support.html">Support</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./support-setup.html">Setup &amp; care</a><a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a><a class="nav-dropdown__link" href="./support-returns.html" aria-current="page">Returns</a><a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a></div></div><a class="nav-link" href="./about.html">About</a></nav>
     </header>
 
-    <div id="returns-content" style="position:relative; z-index:2; background:var(--bg);">
+    <main class="support-guide" id="guide-content">
+      <div class="support-guide-shell">
+        <aside class="support-guide-sidebar">
+          <nav class="support-guide-nav" aria-label="Support guides"><p>Support guides</p><a href="./support.html">Support home</a><a href="./support-setup.html">Setup &amp; care</a><a href="./support-shipping.html">Shipping</a><a href="./support-returns.html" aria-current="page">Returns</a><a href="./support-warranty.html">Warranty</a></nav>
+          <nav class="support-guide-toc" aria-label="On this page"><p>On this page</p><a href="#start">Start a return</a><a href="#eligibility">Eligibility</a><a href="#refund">Refund timing</a></nav>
+          <div class="support-guide-help"><strong>Still need help?</strong><a href="./support.html#concierge">Ask the concierge</a><a href="mailto:support@honeysleep.com?subject=HoneySleep%20return">Email support</a></div>
+        </aside>
+        <details class="support-guide-mobile-nav"><summary><span>Returns</span><span>Browse support</span></summary><div><a href="./support.html">Support home</a><a href="./support-setup.html">Setup &amp; care</a><a href="./support-shipping.html">Shipping</a><a href="./support-returns.html" aria-current="page">Returns</a><a href="./support-warranty.html">Warranty</a><hr /><a href="#start">Start a return</a><a href="#eligibility">Eligibility</a><a href="#refund">Refund timing</a></div></details>
+        <article class="support-guide-article">
+          <nav class="support-guide-breadcrumb" aria-label="Breadcrumb"><a href="./support.html">Support</a><span>/</span><span>Returns</span></nav>
+          <header class="support-guide-header"><p class="support-guide-kicker">30-night trial</p><h1>Returns</h1><p>Start a return within 30 nights of delivery. Return shipping is prepaid.</p><a class="support-guide-action" href="mailto:support@honeysleep.com?subject=HoneySleep%20return&amp;body=Order%20number%3A%20">Email your order number</a></header>
+          <dl class="support-guide-facts" aria-label="Return summary"><div><dt>30-night trial</dt><dd>From delivery</dd></div><div><dt>1 business day</dt><dd>Prepaid label</dd></div><div><dt>5 business days</dt><dd>Refund processing</dd></div></dl>
+          <section id="start" class="support-guide-section"><h2>Start a return</h2><ol class="support-guide-steps"><li class="support-guide-step"><span>1</span><div><h3>Email support</h3><p>Include your order number. You do not need to give a reason.</p></div></li><li class="support-guide-step"><span>2</span><div><h3>Pack the complete system</h3><p>Include the cover, hub, companion, and cables. The original box is not required; any sturdy box works.</p></div></li><li class="support-guide-step"><span>3</span><div><h3>Use the prepaid label</h3><p>Drop the package at a carrier location. Your refund process starts when the carrier scans it.</p></div></li></ol></section>
+          <section id="eligibility" class="support-guide-section"><h2>Eligibility</h2><ul class="support-guide-list"><li>Request the return within 30 nights of delivery</li><li>Return the cover, hub, companion, and cables together</li><li>Normal-use wear is accepted</li><li>No restocking fee</li></ul><p>Damage from misuse or unauthorized modification is not eligible. If one component is faulty, use the <a href="./support-warranty.html">warranty guide</a> instead of returning part of the system.</p></section>
+          <section id="refund" class="support-guide-section"><h2>Refund timing</h2><p>We process the refund within 5 business days of the carrier scan. It returns to the original payment method; your bank controls when it appears.</p></section>
+        </article>
+      </div>
+    </main>
 
-      <!-- Breadcrumb -->
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <div class="breadcrumb__inner">
-          <a href="./support.html">Support</a>
-          <span class="breadcrumb__sep">/</span>
-          <span style="color:var(--text);">Returns</span>
-        </div>
-      </nav>
-
-      <!-- ════════════ HERO + CONTACT BANNER ════════════ -->
-      <section class="support-subpage-hero" aria-labelledby="returns-headline" style="padding-top:48px;">
-        <p class="support-subpage-hero__eyebrow">Returns</p>
-        <h1 class="support-subpage-hero__headline" id="returns-headline">30-Night Trial.<br />Sleep better or send it back.</h1>
-        <p class="support-subpage-hero__sub">Try HoneySleep for 30 nights. If you do not sleep better, send it back for a full refund. No questions, no restocking fee.</p>
-        <div class="contact-banner">
-          <span class="contact-banner__label">Ready to start a return?</span>
-          <a class="contact-banner__link" href="mailto:support@honeysleep.com">support@honeysleep.com</a>
-        </div>
-      </section>
-
-      <!-- Trust Strip -->
-      <section class="section" style="padding-top:0;">
-        <div class="section__inner">
-          <div class="trust-strip">
-            <div class="trust-strip__item">
-              <span class="trust-strip__icon" aria-hidden="true">&#9788;</span>
-              <p class="trust-strip__title">30 Nights</p>
-              <p class="trust-strip__desc">A full month to decide. Your body needs time to adapt to better sleep.</p>
-            </div>
-            <div class="trust-strip__item">
-              <span class="trust-strip__icon" aria-hidden="true">&#8617;</span>
-              <p class="trust-strip__title">Free Returns</p>
-              <p class="trust-strip__desc">We pay return shipping. You get a prepaid label within one business day.</p>
-            </div>
-            <div class="trust-strip__item">
-              <span class="trust-strip__icon" aria-hidden="true">&#9733;</span>
-              <p class="trust-strip__title">Full Refund</p>
-              <p class="trust-strip__desc">100% back to your original payment method. No restocking fee, no argument.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ════════════ HOW TO RETURN ════════════ -->
-      <section class="section section--alt" id="how-return">
-        <div class="section__inner" style="max-width:720px;">
-          <p class="section__eyebrow">Process</p>
-          <h2 class="section__heading" style="margin-bottom:48px;">How to initiate a return</h2>
-          <div class="support-steps">
-            <article class="support-step">
-              <div class="support-step__mark">
-                <span class="support-step__num">1</span>
-                <div class="support-step__line"></div>
-              </div>
-              <div class="support-step__body">
-                <h3 class="support-step__title">Email us</h3>
-                <p class="support-step__desc">Send a note to support@honeysleep.com with your order number. You do not need a reason — "I want to return it" is enough. We reply within one business day.</p>
-              </div>
-            </article>
-            <article class="support-step">
-              <div class="support-step__mark">
-                <span class="support-step__num">2</span>
-                <div class="support-step__line"></div>
-              </div>
-              <div class="support-step__body">
-                <h3 class="support-step__title">Get your prepaid label</h3>
-                <p class="support-step__desc">We email you a prepaid return shipping label. Pack the cover, hub, companion, and cables in the original box — or any sturdy box you have. Drop it at any carrier location.</p>
-              </div>
-            </article>
-            <article class="support-step">
-              <div class="support-step__mark">
-                <span class="support-step__num">3</span>
-                <div class="support-step__line"></div>
-              </div>
-              <div class="support-step__body">
-                <h3 class="support-step__title">We process your refund</h3>
-                <p class="support-step__desc">Once the package is scanned by the carrier, expect your refund within 5 business days. It goes back to your original payment method. No waiting for the warehouse to receive and inspect — the scan is enough.</p>
-              </div>
-            </article>
-            <article class="support-step">
-              <div class="support-step__mark">
-                <span class="support-step__num">4</span>
-              </div>
-              <div class="support-step__body">
-                <h3 class="support-step__title">That's it</h3>
-                <p class="support-step__desc">No restocking fee. No retention offers to click through. No "are you sure?" emails. We built HoneySleep to help people sleep better. If it does not work for you, we want it back so someone else can try.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ════════════ REFUND TIMELINE ════════════ -->
-      <section class="section">
-        <div class="section__inner">
-          <p class="section__eyebrow">Timeline</p>
-          <h2 class="section__heading" style="margin-bottom:40px;">When to expect your refund</h2>
-          <div class="timeline-cards">
-            <div class="timeline-card">
-              <span class="timeline-card__num">1</span>
-              <p class="timeline-card__title">You email</p>
-              <p class="timeline-card__desc">Prepaid label sent within 1 business day</p>
-            </div>
-            <div class="timeline-card">
-              <span class="timeline-card__num">2</span>
-              <p class="timeline-card__title">You ship</p>
-              <p class="timeline-card__desc">Drop at any carrier location with the prepaid label</p>
-            </div>
-            <div class="timeline-card">
-              <span class="timeline-card__num">3</span>
-              <p class="timeline-card__title">Package scanned</p>
-              <p class="timeline-card__desc">Refund triggered — no warehouse wait required</p>
-            </div>
-            <div class="timeline-card">
-              <span class="timeline-card__num">4</span>
-              <p class="timeline-card__title">Money back</p>
-              <p class="timeline-card__desc">Refund appears within 5 business days of scan</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ════════════ ELIGIBILITY ════════════ -->
-      <section class="section section--alt">
-        <div class="section__inner policy-prose">
-          <h2>What is eligible</h2>
-          <ul>
-            <li>Returns initiated within 30 nights of delivery</li>
-            <li>The cover, hub, companion, and cables are all included — send everything back</li>
-            <li>Normal use wear is fine. The cover does not need to look brand new. It was on your bed for a month. We get it.</li>
-          </ul>
-
-          <h2>What is not eligible</h2>
-          <ul>
-            <li>Returns initiated after the 30-night window</li>
-            <li>Damage from misuse or unauthorized modification</li>
-            <li>Lost or stolen items — contact us and we will figure something out</li>
-          </ul>
-
-          <h2>Partial returns</h2>
-          <p>HoneySleep is sold as a complete system. The cover, hub, and companion work together. We do not accept partial returns of individual components outside of warranty claims. If one piece is not working, that is a warranty issue — see our <a href="./support-warranty.html" style="color:var(--cyan);">warranty page</a>.</p>
-        </div>
-      </section>
-
-      <!-- ════════════ RETURNS FAQ ════════════ -->
-      <section class="section">
-        <div class="section__inner" style="max-width:720px;">
-          <p class="section__eyebrow">Common Questions</p>
-          <h2 class="section__heading" style="margin-bottom:40px;">Return FAQ</h2>
-          <div class="faq__item" id="faq-1">
-            <button class="faq__question" aria-expanded="false">
-              <span>Do I need the original box?</span>
-              <span class="faq__icon"></span>
-            </button>
-            <div class="faq__answer">
-              <p>No. Any sturdy box works. If you kept the original packaging, great. If not, pack it securely and we will handle the rest.</p>
-            </div>
-          </div>
-          <div class="faq__item" id="faq-2">
-            <button class="faq__question" aria-expanded="false">
-              <span>Will I be charged anything?</span>
-              <span class="faq__icon"></span>
-            </button>
-            <div class="faq__answer">
-              <p>No. We pay return shipping. There is no restocking fee. You get a full refund to your original payment method.</p>
-            </div>
-          </div>
-          <div class="faq__item" id="faq-3">
-            <button class="faq__question" aria-expanded="false">
-              <span>How long does the refund take?</span>
-              <span class="faq__icon"></span>
-            </button>
-            <div class="faq__answer">
-              <p>Within 5 business days of the return package being scanned by the carrier. Most refunds appear in 3 days. The exact timing depends on your bank, not on us.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ════════════ CTA ════════════ -->
-      <section class="section" style="padding-top:120px; padding-bottom:100px;">
-        <div class="section__inner" style="text-align:center;">
-          <h2 class="section__heading" style="max-width:none; margin-bottom:16px;">Ready to start a return?</h2>
-          <p style="font-size:1.05rem; color:rgba(245,245,247,0.5); line-height:1.65; max-width:46ch; margin:0 auto;">
-            Email us with your order number. One business day. No questions, no friction.
-          </p>
-          <div style="margin-top:36px;">
-            <a class="cta" href="mailto:support@honeysleep.com">Email Support</a>
-          </div>
-          <p style="margin-top:24px;">
-            <a class="back-link" href="./support.html">&larr; Back to Support</a>
-          </p>
-        </div>
-      </section>
-
-      <!-- Footer -->
-      <footer class="footer" role="contentinfo">
-        <div class="footer__inner">
-          <div class="footer__brand">
-            <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
-            <div class="waitlist" id="waitlistFooter">
-              <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" autocomplete="off" novalidate>
-                <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
-                <button class="cta waitlist__submit" type="submit">Get Early Access</button>
-              </form>
-              <p class="waitlist__success" id="waitlistSuccessFooter">You're on the list!</p>
-              <p class="waitlist__error" id="waitlistErrorFooter"></p>
-            </div>
-          </div>
-          <nav class="footer__cols" aria-label="Footer navigation">
-            <div class="footer__col">
-              <h3 class="footer__heading">About us</h3>
-              <ul class="footer__links">
-                <li><a href="./about.html">Brand page</a></li>
-                <li><a href="./blogs.html">Sleep Science</a></li>
-                <li><a href="./blogs.html">Women Health</a></li>
-              </ul>
-            </div>
-            <div class="footer__col">
-              <h3 class="footer__heading">Support</h3>
-              <ul class="footer__links">
-                <li><a href="./support.html#contact">Speak to a specialist</a></li>
-                <li><a href="#">Member login</a></li>
-              </ul>
-            </div>
-            <div class="footer__col">
-              <h3 class="footer__heading">Policy</h3>
-              <ul class="footer__links">
-                <li><a href="./support-returns.html">Return Policy</a></li>
-                <li><a href="./support-warranty.html">Warranty Policy</a></li>
-                <li><a href="./support-warranty.html#privacy">Privacy Policy</a></li>
-                <li><a href="./support-warranty.html#hsa-fsa">HSA/FSA</a></li>
-              </ul>
-            </div>
-          </nav>
-        </div>
-      </footer>
-    </div>
-
-    <script>
-      (() => {
-        document.querySelectorAll('.faq__question').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const item = btn.closest('.faq__item');
-            const isOpen = item.classList.contains('is-open');
-            item.classList.toggle('is-open');
-            btn.setAttribute('aria-expanded', !isOpen);
-          });
-        });
-      })();
-    </script>
-
-    <script>
-      (() => {
-        const form = document.getElementById("waitlistFormFooter");
-        const input = document.getElementById("waitlistEmailFooter");
-        const submitBtn = form.querySelector(".waitlist__submit");
-        const success = document.getElementById("waitlistSuccessFooter");
-        const error = document.getElementById("waitlistErrorFooter");
-
-        async function submitEmail(email) {
-          try {
-            const resp = await fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, source: "Returns" }) });
-            const data = await resp.json();
-            return data.ok;
-          } catch (_) { return false; }
-        }
-
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const email = input.value.trim();
-          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { error.textContent = "Please enter a valid email address."; error.style.display = "block"; return; }
-          error.style.display = "none"; submitBtn.textContent = "Sending..."; submitBtn.disabled = true;
-          const ok = await submitEmail(email);
-          if (ok) { form.style.display = "none"; success.style.display = "block"; }
-          else { error.textContent = "Something went wrong. Please try again."; error.style.display = "block"; submitBtn.textContent = "Get Early Access"; submitBtn.disabled = false; }
-        });
-      })();
-    </script>
-    <script src="./ribbon-nav.js" defer></script>
-    <script src="./chat-widget.js" defer></script>
+    <section class="site-waitlist" id="waitlistFooter" aria-labelledby="site-waitlist-title"><div class="site-waitlist__inner"><div class="site-waitlist__copy"><h2 id="site-waitlist-title">Wake up to a bed that knows you.</h2><p>Join the early access list for product updates and availability.</p><div class="waitlist"><form class="waitlist__form waitlist__form--visible site-waitlist__form" id="waitlistFormFooter" autocomplete="off" novalidate><label class="site-waitlist__label" for="waitlistEmailFooter">Email address</label><input class="waitlist__input site-waitlist__input" id="waitlistEmailFooter" name="email" type="email" placeholder="you@example.com" autocomplete="email" required /><button class="site-waitlist__submit waitlist__submit" type="submit">Get Early Access</button></form><p class="waitlist__success site-waitlist__success" id="waitlistSuccessFooter">You're on the list.</p><p class="waitlist__error site-waitlist__error" id="waitlistErrorFooter" role="alert"></p></div></div></div></section>
+    <footer class="footer" role="contentinfo"><div class="footer__inner"><div class="footer__brand"><p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p></div><nav class="footer__cols" aria-label="Footer navigation"><div class="footer__col"><h3 class="footer__heading">About us</h3><ul class="footer__links"><li><a href="./about.html">Brand page</a></li><li><a href="./blogs.html">Sleep Science</a></li><li><a href="./blogs-health.html">Women Health</a></li></ul></div><div class="footer__col"><h3 class="footer__heading">Support</h3><ul class="footer__links"><li><a href="./support.html#contact">Speak to a specialist</a></li><li><span class="footer__link--disabled" aria-disabled="true">Member login &mdash; coming soon</span></li></ul></div><div class="footer__col"><h3 class="footer__heading">Policy</h3><ul class="footer__links"><li><a href="./support-returns.html">Return Policy</a></li><li><a href="./support-warranty.html">Warranty Policy</a></li><li><a href="./support-warranty.html#privacy">Privacy Policy</a></li><li><a href="./support-warranty.html#hsa-fsa">HSA/FSA</a></li></ul></div></nav></div></footer>
+    <script src="./support-guide.js" defer></script><script src="./ribbon-nav.js" defer></script><script src="./chat-widget.js" defer></script>
   </body>
 </html>

@@ -6,16 +6,43 @@ const ribbonPages = [
   'index.html',
   'product.html',
   'support.html',
+  'support-setup.html',
   'support-shipping.html',
   'support-returns.html',
   'support-warranty.html',
 ];
+
+const allRibbonPages = [
+  ...ribbonPages,
+  'blogs.html',
+  'blogs-science.html',
+  'blogs-health.html',
+  'blog-article.html',
+];
+
+test('top ribbon orders Blogs before Support on every public page', () => {
+  allRibbonPages.forEach((file) => {
+    const html = fs.readFileSync(file, 'utf8');
+    const nav = html.match(/<nav class="[^"]*\bnav-links\b[^"]*"[\s\S]*?<\/nav>/)?.[0];
+
+    assert.ok(nav, `${file} needs a top-ribbon navigation`);
+    const product = nav.indexOf('href="./product.html"');
+    const blogs = nav.indexOf('href="./blogs.html"');
+    const support = nav.indexOf('href="./support.html"');
+    const about = nav.indexOf('href="./about.html"');
+
+    assert.ok(product >= 0 && product < blogs, `${file} must place Product before Blogs`);
+    assert.ok(blogs < support, `${file} must place Blogs before Support`);
+    assert.ok(support < about, `${file} must place Support before About`);
+  });
+});
 
 test('primary ribbons expose real Support and Blog child pages', () => {
   ribbonPages.forEach((file) => {
     const html = fs.readFileSync(file, 'utf8');
 
     assert.equal((html.match(/class="nav-dropdown"/g) || []).length, 2, `${file} needs two dropdowns`);
+    assert.match(html, /href="\.\/support-setup\.html"/);
     assert.match(html, /href="\.\/support-shipping\.html"/);
     assert.match(html, /href="\.\/support-returns\.html"/);
     assert.match(html, /href="\.\/support-warranty\.html"/);

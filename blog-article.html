@@ -16,6 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./blog.css" />
+    <script src="./localization.js" defer></script>
     <script src="./top-ribbon.js" defer></script>
     <script src="./ribbon-nav.js" defer></script>
     <script src="./blog.js" defer></script>
@@ -27,8 +28,8 @@
       <button class="support-nav-toggle" type="button" aria-expanded="false" aria-controls="blogGlobalNav" aria-label="Open navigation" data-ribbon-nav-toggle><span></span><span></span></button>
       <nav class="nav-links" id="blogGlobalNav" aria-label="Site pages">
         <a class="nav-link" href="./product.html">Product</a>
-        <div class="nav-item nav-item--has-submenu"><a class="nav-link" href="./support.html">Support</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a><a class="nav-dropdown__link" href="./support-returns.html">Returns</a><a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a></div></div>
         <div class="nav-item nav-item--has-submenu"><a class="nav-link nav-link--active" href="./blogs.html">Blogs</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./blogs.html">Latest</a><a class="nav-dropdown__link" href="./blogs-science.html" aria-current="page">Sleep Science</a><a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a></div></div>
+        <div class="nav-item nav-item--has-submenu"><a class="nav-link" href="./support.html">Support</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./support-setup.html">Setup &amp; care</a><a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a><a class="nav-dropdown__link" href="./support-returns.html">Returns</a><a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a></div></div>
         <a class="nav-link" href="./about.html">About</a>
       </nav>
     </header>
@@ -45,25 +46,26 @@
 
         <figure class="blog-article__media"><img src="./images/blog/thermoregulation.webp" alt="A resting woman surrounded by low, warm evening light" width="1200" height="1500" /></figure>
 
-        <div class="blog-article__body">
-          <p>Sleep is not a toggle switch. It is a carefully choreographed biological process that depends on your body temperature dropping by roughly one degree Celsius. If something, whether your bedroom, your partner, or your mattress, fights that drop, you stay awake. You might not know why. You just know you are staring at the ceiling at 2 a.m.</p>
-          <p>This is not fringe science. It is one of the most replicated findings in sleep research. The human circadian rhythm drives a core temperature decline that begins about two hours before your habitual bedtime and reaches its lowest point around 4 a.m. That decline is not optional. It is the signal your brain uses to initiate and maintain sleep.</p>
+        <div class="blog-article__body" id="temperature-and-sleep">
+          <p>Sleep is accompanied by a predictable temperature rhythm. Core temperature falls by roughly one degree Celsius across the night, while heat moves toward the skin. A bedroom, partner, or mattress that makes heat harder to release can leave you staring at the ceiling without knowing why.</p>
+          <p>This rhythm is well established in sleep research. Core temperature usually begins declining about two hours before your habitual bedtime and reaches its lowest point in the early morning. The change works alongside light, hormones, and sleep pressure to help the brain move into and maintain sleep.</p>
 
           <h2>The Thermoregulation Problem</h2>
-          <p>Your body sheds heat primarily through your skin. When you lie down, roughly 80% of your body surface presses against your mattress. If that surface traps heat instead of dissipating it, your body cannot complete the temperature drop it needs. Your brain reads the stalled temperature as a reason to stay alert.</p>
-          <p>This is why most mattresses, even expensive ones, create a sleep problem they claim to solve. Memory foam is the worst offender. It conforms to your body, which sounds comfortable, but it also wraps heat around you with nowhere for it to go. Gel-infused foam and cooling covers make small differences at the surface but do not change the physics: your body is pressing into an insulator.</p>
+          <p>Your body sheds heat primarily through the skin. In bed, large areas stay close to bedding and the mattress for hours. Materials that hold heat can make that natural cooling process harder, especially for hot sleepers.</p>
+          <p>Dense foams tend to move heat slowly. Cooling covers and gel layers may change how the surface first feels, but comfort through the night also depends on whether heat can keep moving away from the body.</p>
 
           <h2>Why “Make the Room Colder” Is Not the Answer</h2>
-          <p>The standard advice to set your thermostat to 65°F, use a fan, or wear lighter pajamas treats the symptom, not the mechanism. A cold room cools the air around you, but your mattress is still trapping heat at the surface where it matters most. The result: your exposed shoulder feels cold, your back feels warm, and your brain receives contradictory signals. Contradictory signals do not produce deep sleep.</p>
-          <p>Active temperature regulation, a surface that moves heat away from your body, addresses the mechanism directly. Instead of cooling the entire room and hoping enough reaches the mattress, you cool the surface. The energy required is a fraction of what air conditioning demands, and the effect is precisely where you need it.</p>
+          <p>A cooler room can help, but ambient air is only one part of the sleep environment. The surface touching your back may still feel warm while an uncovered shoulder feels cold. That mismatch is familiar to anyone who has flipped the pillow repeatedly or pushed the covers away at 2 a.m.</p>
+          <p>Active temperature regulation works at the sleep surface, where heat builds up. It can cool or warm the bed directly instead of asking one thermostat setting to suit the room, the mattress, and two different sleepers.</p>
 
-          <h2>What Active Cooling Actually Changes</h2>
-          <p>When a sleep surface actively cools, three things happen:</p>
+          <h2 id="active-cooling">What Active Cooling Actually Changes</h2>
+          <p>When thermal conditions stay comfortably stable, sleep research points to three areas that may benefit:</p>
           <ol>
-            <li><strong>Sleep onset shortens.</strong> Your body temperature drops faster because heat has somewhere to go. Instead of lying awake while your body slowly radiates into trapped air, you fall asleep in roughly the same time you would under ideal conditions.</li>
-            <li><strong>Deep sleep increases.</strong> The NREM stage 3 that clears metabolic waste from your brain is temperature-sensitive. If your core temperature rises during the night, deep sleep fragments. A cooled surface dampens that rise and preserves the deep stage.</li>
-            <li><strong>Nighttime awakenings decrease.</strong> Most people wake briefly several times per night and do not remember it. Temperature spikes during REM sleep are a common trigger. Active cooling smooths those spikes and reduces the micro-awakenings that leave you groggy even after eight hours in bed.</li>
+            <li><strong>Sleep onset can feel easier.</strong> Releasing heat supports the temperature decline that normally accompanies the transition into sleep.</li>
+            <li><strong>N3 sleep may be less fragmented.</strong> Slow-wave sleep is temperature-sensitive, and excess warmth can make this deep stage less continuous.</li>
+            <li><strong>Temperature-related awakenings may be reduced.</strong> Keeping the bed within a comfortable range removes one common source of overnight disruption.</li>
           </ol>
+          <p class="blog-article__note">These are sleep-thermoregulation mechanisms, not published results from HoneySleep. Product-specific changes in sleep onset, stages, or awakenings require controlled testing.</p>
 
           <h2>Dual-Zone Matters More Than You Think</h2>
           <p>Couples sleep on the same mattress but rarely need the same temperature. One person runs hot. The other runs cold. One is entering menopause and experiencing hot flashes. The other is not. A single temperature setting for the whole bed is a compromise that satisfies neither person.</p>
@@ -95,18 +97,28 @@
       </section>
     </main>
 
+      <section class="site-waitlist" id="waitlistFooter" aria-labelledby="site-waitlist-title">
+        <div class="site-waitlist__inner">
+          <div class="site-waitlist__copy">
+            <h2 id="site-waitlist-title">Wake up to a bed that knows you.</h2>
+            <p>Join the early access list for product updates and availability.</p>
+            <div class="waitlist">
+              <form class="waitlist__form waitlist__form--visible site-waitlist__form" id="waitlistFormFooter" data-waitlist data-waitlist-source="Blogs" autocomplete="off" novalidate>
+                <label class="site-waitlist__label" for="waitlistEmailFooter">Email address</label>
+                <input class="waitlist__input site-waitlist__input" id="waitlistEmailFooter" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+                <button class="site-waitlist__submit waitlist__submit" type="submit">Get Early Access</button>
+              </form>
+              <p class="waitlist__success site-waitlist__success" id="waitlistSuccessFooter" data-waitlist-success hidden>You're on the list.</p>
+              <p class="waitlist__error site-waitlist__error" id="waitlistErrorFooter" data-waitlist-error role="alert" hidden></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <footer class="footer" role="contentinfo">
         <div class="footer__inner">
           <div class="footer__brand">
             <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
-            <div class="waitlist" id="waitlistFooter">
-              <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" data-waitlist data-waitlist-source="Blogs" autocomplete="off" novalidate>
-                <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
-                <button class="cta waitlist__submit" type="submit">Get Early Access</button>
-              </form>
-              <p class="waitlist__success" id="waitlistSuccessFooter" data-waitlist-success hidden>You’re on the list!</p>
-              <p class="waitlist__error" id="waitlistErrorFooter" data-waitlist-error role="alert" hidden></p>
-            </div>
           </div>
           <nav class="footer__cols" aria-label="Footer navigation">
             <div class="footer__col">

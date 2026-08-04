@@ -49,11 +49,39 @@ test('hero leads with compatibility and a local waitlist action', () => {
   assert.doesNotMatch(html, /processor\. All sewn into a cover/i);
 });
 
+test('sleep benefits connect plain-language outcomes to journal evidence', () => {
+  const heroStart = html.indexOf('<section class="product-hero"');
+  const outcomesStart = html.indexOf('<section class="product-outcomes"');
+  const systemStart = html.indexOf('<section class="product-system"');
+  const outcomes = outcomesStart > -1 && systemStart > outcomesStart
+    ? html.slice(outcomesStart, systemStart)
+    : '';
+
+  assert.ok(heroStart > -1 && outcomesStart > heroStart, 'benefits must follow the hero');
+  assert.ok(systemStart > outcomesStart, 'benefits must explain the outcome before the hardware');
+  assert.equal((outcomes.match(/class="product-outcome"/g) || []).length, 4);
+  assert.match(outcomes, /Settle into sleep more easily\./);
+  assert.match(outcomes, /Support more continuous deep sleep\./);
+  assert.match(outcomes, /Wake less from temperature shifts\./);
+  assert.match(outcomes, /Feel more restored in the morning\./);
+  assert.match(outcomes, /href="\.\/blog-article\.html#temperature-and-sleep"[^>]*>≈1°C</);
+  assert.match(outcomes, /href="\.\/blog-article\.html#temperature-and-sleep"[^>]*>about 2 hours</);
+  assert.match(outcomes, /N3 slow-wave sleep/);
+  assert.match(outcomes, /designed to support/i);
+  assert.doesNotMatch(outcomes, /guarantee|clinically proven|increases deep sleep/i);
+});
+
+test('product performance figures link to contextual journal notes', () => {
+  const noiseLinks = html.match(/href="\.\/blogs-science\.html#noise-verification"[^>]*>30 dB at 1 metre</g) || [];
+  assert.equal(noiseLinks.length, 3, 'feature, hub comparison, and specifications should cite the noise context');
+  assert.match(html, /href="\.\/blogs-science\.html#mite-verification"[^>]*>97% mite removal</);
+});
+
 test('system section explains exactly three physical parts', () => {
   assert.match(html, /class="product-system"/);
   assert.doesNotMatch(html, /class="product-explorer__panel"/);
-  assert.match(explorerScript, /Adaptive dual-zone climate/);
-  assert.match(explorerScript, /Quiet, accessory-ready hub/);
+  assert.match(explorerScript, /Dual-side temperature control/);
+  assert.match(explorerScript, /Ultra quiet hub/);
   assert.match(explorerScript, /Personalized sleep companion/);
 });
 
@@ -101,24 +129,22 @@ test('cinematic runways release around normal-flow product sections', () => {
   assert.equal((html.match(/data-cinematic-stage/g) || []).length, 2);
 });
 
-test('interactive system explorer uses the supplied local product renders', () => {
+test('interactive system explorer maps five features to the reference render', () => {
   assert.equal(packageJson.dependencies?.three, undefined);
   assert.match(html, /data-product-explorer/);
   assert.match(html, /src="\.\/product-explorer\.js"/);
   assert.match(html, /src="\.\/images\/product-angle-perspective\.png"/);
   assert.doesNotMatch(html, /product-explorer__canvas/);
   assert.equal((html.match(/data-explorer-part=/g) || []).length, 0);
-  assert.equal((html.match(/data-explorer-hotspot=/g) || []).length, 6);
+  assert.equal((html.match(/data-explorer-hotspot=/g) || []).length, 5);
   assert.equal((html.match(/data-explorer-view=/g) || []).length, 0);
-  assert.match(explorerScript, /companion: 'perspective'/);
-  assert.match(explorerScript, /climate: 'top'/);
-  assert.match(explorerScript, /wake: 'top'/);
-  assert.match(explorerScript, /textile: 'front'/);
-  assert.match(explorerScript, /hygiene: 'front'/);
-  assert.match(explorerScript, /hub: 'perspective'/);
-  assert.match(explorerScript, /Gentle wake and sleep audio/);
-  assert.match(explorerScript, /Washable, skin-soft cover/);
-  assert.match(explorerScript, /Hygiene and water care/);
+  assert.match(explorerScript, /companion: \[8\.6, 45\.3\]/);
+  assert.match(explorerScript, /hub: \[21\.8, 66\.6\]/);
+  assert.match(explorerScript, /bedside: \[34\.2, 56\]/);
+  assert.match(explorerScript, /climate: \[57\.6, 48\]/);
+  assert.match(explorerScript, /sound: \[71\.2, 66\.5\]/);
+  assert.match(explorerScript, /Bedside control button/);
+  assert.match(explorerScript, /Integrated sound system/);
   assert.doesNotMatch(html, /data-explorer-overlay-count/);
   assert.doesNotMatch(explorerScript, /\bindex:\s*'0[1-6]'/);
 });
@@ -328,6 +354,17 @@ test('enhanced cinematic stages are sticky and bounded by their runways', () => 
   assert.doesNotMatch(css, /has-cinematic-scroll[^{]*\{[^}]*position:\s*fixed;/s);
 });
 
+test('Chinese product headings use deliberate responsive line composition', () => {
+  assert.match(css, /html\[lang="zh-CN"\] #product-headline,[\s\S]*?white-space:\s*nowrap;/);
+  assert.match(css, /html\[lang="zh-CN"\] #product-features-heading/);
+  assert.match(css, /html\[lang="zh-CN"\] #product-details-heading/);
+  assert.match(css, /html\[lang="zh-CN"\] #product-setup-heading/);
+  assert.match(css, /html\[lang="zh-CN"\] #local-processing \.product-feature__copy h3,[\s\S]*?white-space:\s*pre-line;/);
+  assert.match(css, /html\[lang="zh-CN"\] #local-processing \.product-feature__copy h3\s*\{[^}]*font-size:\s*clamp\(1\.7rem,\s*2\.6vw,\s*2\.8rem\);/s);
+  assert.match(css, /html\[lang="zh-CN"\] \.product-feature--companion \.product-feature__copy h3/);
+  assert.match(css, /html\[lang="zh-CN"\] \.product-faq__heading \.product-kicker\s*\{[^}]*display:\s*none;/s);
+});
+
 test('cinematic rendering notes stay above media overlay layers', () => {
   const ruleBody = (selector) => {
     const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -464,6 +501,19 @@ test('setup and proof sections use open editorial structures', () => {
   assert.doesNotMatch(html, /<td>No<\/td>/);
   assert.doesNotMatch(html, /You control everything/);
   assert.doesNotMatch(html, />Instant</);
+});
+
+test('product FAQ answers adjustable-base compatibility without repeating dual-zone climate', () => {
+  const faqStart = html.indexOf('<section class="product-faq"');
+  const faqEnd = html.indexOf('<section class="product-assurance"');
+  const faq = faqStart > -1 && faqEnd > faqStart
+    ? html.slice(faqStart, faqEnd)
+    : '';
+
+  assert.ok(faq, 'missing product FAQ');
+  assert.match(faq, /Does HoneySleep work with an adjustable base\?/);
+  assert.match(faq, /compatible with most adjustable bases/);
+  assert.doesNotMatch(faq, /Can each side use a different temperature\?/);
 });
 
 test('mobile navigation has an accessible contained menu contract', () => {

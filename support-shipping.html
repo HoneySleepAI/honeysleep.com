@@ -3,292 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="HoneySleep shipping and setup — free US shipping, easy 4-step setup, full compatibility guide." />
-    <meta property="og:title" content="Shipping & Setup | HoneySleep" />
-    <meta property="og:description" content="Free shipping on all US orders. Simple 4-step setup. Full compatibility and care guide." />
+    <meta name="description" content="HoneySleep US shipping, delivery timing, and tracking details." />
+    <meta property="og:title" content="Shipping | HoneySleep" />
+    <meta property="og:description" content="Free US shipping and current private-preview delivery details." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="./logo_text.png" />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#050507" />
-    <title>Shipping & Setup | HoneySleep</title>
+    <meta name="theme-color" content="#050505" />
+    <title>Shipping | HoneySleep</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;600;900&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
-    <script src="./top-ribbon.js" defer></script>
+    <script src="./localization.js" defer></script><script src="./top-ribbon.js" defer></script>
   </head>
   <body class="support-subpage">
-    <a href="#shipping-content" class="skip-link">Skip to content</a>
-
-    <!-- Nav Ribbon -->
+    <a href="#guide-content" class="skip-link">Skip to content</a>
     <header class="top-ribbon" aria-label="Primary navigation">
-      <a class="brand" href="./index.html#hero" aria-label="HoneySleep home">
-        <span class="brand__text">HoneySleep</span>
-      </a>
-      <button class="support-nav-toggle" type="button" aria-expanded="false" aria-controls="supportSubpageNav" aria-label="Open navigation" data-ribbon-nav-toggle>
-        <span></span>
-        <span></span>
-      </button>
+      <a class="brand" href="./index.html#hero" aria-label="HoneySleep home"><span class="brand__text">HoneySleep</span></a>
+      <button class="support-nav-toggle" type="button" aria-expanded="false" aria-controls="supportSubpageNav" aria-label="Open navigation" data-ribbon-nav-toggle><span></span><span></span></button>
       <nav class="nav-links" id="supportSubpageNav" aria-label="Site pages">
         <a class="nav-link" href="./product.html">Product</a>
-        <div class="nav-item nav-item--has-submenu">
-          <a class="nav-link nav-link--active" href="./support.html">Support</a>
-          <div class="nav-dropdown">
-            <a class="nav-dropdown__link" href="./support-shipping.html" aria-current="page">Shipping</a>
-            <a class="nav-dropdown__link" href="./support-returns.html">Returns</a>
-            <a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a>
-          </div>
-        </div>
-        <div class="nav-item nav-item--has-submenu">
-          <a class="nav-link" href="./blogs.html">Blogs</a>
-          <div class="nav-dropdown">
-            <a class="nav-dropdown__link" href="./blogs.html">Latest</a>
-            <a class="nav-dropdown__link" href="./blogs-science.html">Sleep Science</a>
-            <a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a>
-          </div>
-        </div>
+        <div class="nav-item nav-item--has-submenu"><a class="nav-link" href="./blogs.html">Blogs</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./blogs.html">Latest</a><a class="nav-dropdown__link" href="./blogs-science.html">Sleep Science</a><a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a></div></div>
+        <div class="nav-item nav-item--has-submenu"><a class="nav-link nav-link--active" href="./support.html">Support</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./support-setup.html">Setup &amp; care</a><a class="nav-dropdown__link" href="./support-shipping.html" aria-current="page">Shipping</a><a class="nav-dropdown__link" href="./support-returns.html">Returns</a><a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a></div></div>
         <a class="nav-link" href="./about.html">About</a>
       </nav>
     </header>
 
-    <div id="shipping-content" style="position:relative; z-index:2; background:var(--bg);">
+    <main class="support-guide" id="guide-content">
+      <div class="support-guide-shell">
+        <aside class="support-guide-sidebar">
+          <nav class="support-guide-nav" aria-label="Support guides"><p>Support guides</p><a href="./support.html">Support home</a><a href="./support-setup.html">Setup &amp; care</a><a href="./support-shipping.html" aria-current="page">Shipping</a><a href="./support-returns.html">Returns</a><a href="./support-warranty.html">Warranty</a></nav>
+          <nav class="support-guide-toc" aria-label="On this page"><p>On this page</p><a href="#delivery">Delivery</a><a href="#tracking">Tracking</a><a href="#international">International</a></nav>
+          <div class="support-guide-help"><strong>Still need help?</strong><a href="./support.html#concierge">Ask the concierge</a><a href="mailto:support@honeysleep.com?subject=HoneySleep%20order%20status">Email support</a></div>
+        </aside>
+        <details class="support-guide-mobile-nav"><summary><span>Shipping</span><span>Browse support</span></summary><div><a href="./support.html">Support home</a><a href="./support-setup.html">Setup &amp; care</a><a href="./support-shipping.html" aria-current="page">Shipping</a><a href="./support-returns.html">Returns</a><a href="./support-warranty.html">Warranty</a><hr /><a href="#delivery">Delivery</a><a href="#tracking">Tracking</a><a href="#international">International</a></div></details>
+        <article class="support-guide-article">
+          <nav class="support-guide-breadcrumb" aria-label="Breadcrumb"><a href="./support.html">Support</a><span>/</span><span>Shipping</span></nav>
+          <header class="support-guide-header"><p class="support-guide-kicker">Orders</p><h1>Shipping</h1><p>Shipping is free on all US orders during private preview.</p><a class="support-guide-action" href="mailto:support@honeysleep.com?subject=HoneySleep%20order%20status&amp;body=Order%20number%3A%20">Ask about an order</a></header>
+          <dl class="support-guide-facts" aria-label="Shipping summary"><div><dt>Free</dt><dd>US shipping</dd></div><div><dt>4 to 6 weeks</dt><dd>Typical preview window</dd></div><div><dt>At dispatch</dt><dd>Tracking email</dd></div></dl>
+          <section id="delivery" class="support-guide-section"><h2>Delivery</h2><p>Private-preview orders typically ship within 4 to 6 weeks. Use the delivery window quoted at checkout as the latest estimate for your order.</p></section>
+          <section id="tracking" class="support-guide-section"><h2>Tracking</h2><p>We email your tracking number as soon as the order leaves our facility. For an order-status check, email support with your order number.</p></section>
+          <section id="international" class="support-guide-section"><h2>International shipping</h2><p>HoneySleep currently ships within the United States only. Join the <a href="#waitlistFooter">waitlist</a> for expansion updates.</p></section>
+        </article>
+      </div>
+    </main>
 
-      <!-- Breadcrumb -->
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <div class="breadcrumb__inner">
-          <a href="./support.html">Support</a>
-          <span class="breadcrumb__sep">/</span>
-          <span style="color:var(--text);">Shipping &amp; Setup</span>
-        </div>
-      </nav>
-
-      <!-- ════════════ HERO ════════════ -->
-      <section class="support-subpage-hero" aria-labelledby="shipping-headline" style="padding-top:48px;">
-        <p class="support-subpage-hero__eyebrow">Shipping &amp; Setup</p>
-        <h1 class="support-subpage-hero__headline" id="shipping-headline">Free shipping.<br />Simple setup.</h1>
-        <p class="support-subpage-hero__sub">Free shipping on all US orders. Four steps from box to bed. No tools, no app, no confusion.</p>
-      </section>
-
-      <!-- Trust Strip -->
-      <section class="section" style="padding-top:0;">
-        <div class="section__inner">
-          <div class="trust-strip">
-            <div class="trust-strip__item">
-              <span class="trust-strip__icon" aria-hidden="true">&#9992;</span>
-              <p class="trust-strip__title">Free Shipping</p>
-              <p class="trust-strip__desc">On all orders within the United States. No minimum, no asterisk.</p>
-            </div>
-            <div class="trust-strip__item">
-              <span class="trust-strip__icon" aria-hidden="true">&#9201;</span>
-              <p class="trust-strip__title">4-6 Weeks</p>
-              <p class="trust-strip__desc">Typical delivery window during private preview. Tracking from day one.</p>
-            </div>
-            <div class="trust-strip__item">
-              <span class="trust-strip__icon" aria-hidden="true">&#9881;</span>
-              <p class="trust-strip__title">5-Minute Setup</p>
-              <p class="trust-strip__desc">Unfold, plug in, pair. No tools, no frame modifications, no app.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ════════════ SHIPPING DETAILS ════════════ -->
-      <section class="section section--alt" id="when-ship">
-        <div class="section__inner policy-prose">
-          <h2>Shipping</h2>
-          <ul>
-            <li>Free shipping on all orders within the United States.</li>
-            <li>Orders ship within the delivery window quoted at checkout — typically 4 to 6 weeks during private preview.</li>
-            <li>Tracking number sent the moment your order leaves our facility.</li>
-            <li>International shipping is not yet available. Join the waitlist to be notified when we expand.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ════════════ COMPATIBILITY ════════════ -->
-      <section class="section section--alt" id="care">
-        <div class="section__inner policy-prose">
-          <h2>Compatibility</h2>
-          <ul>
-            <li>Fits standard US Queen (60x80 in) and US King (76x80 in) mattresses.</li>
-            <li>Works with mattress depths from 8 to 16 inches.</li>
-            <li>Compatible with most adjustable bases. The cover flexes with the base as it articulates.</li>
-            <li>For split-king setups, contact us — we will help you figure out the right configuration.</li>
-          </ul>
-
-          <h2>Cleaning &amp; Care</h2>
-          <ul>
-            <li>The cover is machine washable. Detach the electronics module first — it unclips in under ten seconds.</li>
-            <li>Wash on cold with mild detergent. Tumble dry low. Do not iron, bleach, or dry clean.</li>
-            <li>Wipe the hub and companion with a dry microfiber cloth. No liquids, no solvents.</li>
-          </ul>
-
-          <h2>Storage</h2>
-          <ul>
-            <li>If storing for more than a month, detach the electronics, fold the cover loosely, and keep in a cool dry place.</li>
-            <li>The hub can remain plugged in — it draws less than 2W at idle.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ════════════ SETUP FAQ ════════════ -->
-      <section class="section">
-        <div class="section__inner" style="max-width:720px;">
-          <p class="section__eyebrow">Common Questions</p>
-          <h2 class="section__heading" style="margin-bottom:40px;">Setup &amp; Shipping FAQ</h2>
-
-          <div class="faq__item">
-            <button class="faq__question" aria-expanded="false">
-              <span>When will my order ship?</span>
-              <span class="faq__icon"></span>
-            </button>
-            <div class="faq__answer">
-              <p>HoneySleep is in private preview. Orders placed now ship within the delivery window quoted at checkout — typically 4 to 6 weeks. You will get a tracking number the moment it leaves our facility.</p>
-            </div>
-          </div>
-          <div class="faq__item">
-            <button class="faq__question" aria-expanded="false">
-              <span>Do you ship internationally?</span>
-              <span class="faq__icon"></span>
-            </button>
-            <div class="faq__answer">
-              <p>Not yet. We ship within the United States only. More regions are coming. Join the waitlist and we will let you know when we reach your country.</p>
-            </div>
-          </div>
-          <div class="faq__item">
-            <button class="faq__question" aria-expanded="false">
-              <span>Does the cover need WiFi to work?</span>
-              <span class="faq__icon"></span>
-            </button>
-            <div class="faq__answer">
-              <p>No. All sleep processing runs locally on the hub. The companion and cover communicate directly, not through your router. WiFi is only needed for firmware updates, which are optional and manually initiated.</p>
-            </div>
-          </div>
-          <div class="faq__item">
-            <button class="faq__question" aria-expanded="false">
-              <span>What happens during a power outage?</span>
-              <span class="faq__icon"></span>
-            </button>
-            <div class="faq__answer">
-              <p>The cover becomes a regular cover — your mattress stays comfortable. When power returns, the hub reboots automatically and resumes normal operation within about 20 seconds. No settings are lost.</p>
-            </div>
-          </div>
-          <div class="faq__item">
-            <button class="faq__question" aria-expanded="false">
-              <span>Can I use this on an adjustable bed?</span>
-              <span class="faq__icon"></span>
-            </button>
-            <div class="faq__answer">
-              <p>Yes. The cover flexes with most adjustable bases. It fits standard US Queen and King sizes up to 16 inches deep. For split-king setups, contact us and we will help you figure out the right configuration.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ════════════ CTA ════════════ -->
-      <section class="section" style="padding-top:120px; padding-bottom:100px;">
-        <div class="section__inner" style="text-align:center;">
-          <h2 class="section__heading" style="max-width:none; margin-bottom:16px;">Still have questions?</h2>
-          <p style="font-size:1.05rem; color:rgba(245,245,247,0.5); line-height:1.65; max-width:46ch; margin:0 auto;">
-            A real person reads every email. If you would rather talk, book a call. Either way, you will hear from someone who knows the product and cares about your sleep.
-          </p>
-          <div style="margin-top:36px;">
-            <a class="cta" href="mailto:support@honeysleep.com">Email Support</a>
-          </div>
-          <p style="margin-top:24px;">
-            <a class="back-link" href="./support.html">&larr; Back to Support</a>
-          </p>
-        </div>
-      </section>
-
-      <!-- Footer -->
-      <footer class="footer" role="contentinfo">
-        <div class="footer__inner">
-          <div class="footer__brand">
-            <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
-            <div class="waitlist" id="waitlistFooter">
-              <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" autocomplete="off" novalidate>
-                <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
-                <button class="cta waitlist__submit" type="submit">Get Early Access</button>
-              </form>
-              <p class="waitlist__success" id="waitlistSuccessFooter">You're on the list!</p>
-              <p class="waitlist__error" id="waitlistErrorFooter"></p>
-            </div>
-          </div>
-          <nav class="footer__cols" aria-label="Footer navigation">
-            <div class="footer__col">
-              <h3 class="footer__heading">About us</h3>
-              <ul class="footer__links">
-                <li><a href="./about.html">Brand page</a></li>
-                <li><a href="./blogs.html">Sleep Science</a></li>
-                <li><a href="./blogs.html">Women Health</a></li>
-              </ul>
-            </div>
-            <div class="footer__col">
-              <h3 class="footer__heading">Support</h3>
-              <ul class="footer__links">
-                <li><a href="./support.html#contact">Speak to a specialist</a></li>
-                <li><a href="#">Member login</a></li>
-              </ul>
-            </div>
-            <div class="footer__col">
-              <h3 class="footer__heading">Policy</h3>
-              <ul class="footer__links">
-                <li><a href="./support-returns.html">Return Policy</a></li>
-                <li><a href="./support-warranty.html">Warranty Policy</a></li>
-                <li><a href="./support-warranty.html#privacy">Privacy Policy</a></li>
-                <li><a href="./support-warranty.html#hsa-fsa">HSA/FSA</a></li>
-              </ul>
-            </div>
-          </nav>
-        </div>
-      </footer>
-    </div>
-
-    <script>
-      (() => {
-        document.querySelectorAll('.faq__question').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const item = btn.closest('.faq__item');
-            const isOpen = item.classList.contains('is-open');
-            item.classList.toggle('is-open');
-            btn.setAttribute('aria-expanded', !isOpen);
-          });
-        });
-      })();
-    </script>
-
-    <script>
-      (() => {
-        const form = document.getElementById("waitlistFormFooter");
-        const input = document.getElementById("waitlistEmailFooter");
-        const submitBtn = form.querySelector(".waitlist__submit");
-        const success = document.getElementById("waitlistSuccessFooter");
-        const error = document.getElementById("waitlistErrorFooter");
-
-        async function submitEmail(email) {
-          try {
-            const resp = await fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, source: "Shipping" }) });
-            const data = await resp.json();
-            return data.ok;
-          } catch (_) { return false; }
-        }
-
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const email = input.value.trim();
-          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { error.textContent = "Please enter a valid email address."; error.style.display = "block"; return; }
-          error.style.display = "none"; submitBtn.textContent = "Sending..."; submitBtn.disabled = true;
-          const ok = await submitEmail(email);
-          if (ok) { form.style.display = "none"; success.style.display = "block"; }
-          else { error.textContent = "Something went wrong. Please try again."; error.style.display = "block"; submitBtn.textContent = "Get Early Access"; submitBtn.disabled = false; }
-        });
-      })();
-    </script>
-    <script src="./ribbon-nav.js" defer></script>
-    <script src="./chat-widget.js" defer></script>
+    <section class="site-waitlist" id="waitlistFooter" aria-labelledby="site-waitlist-title"><div class="site-waitlist__inner"><div class="site-waitlist__copy"><h2 id="site-waitlist-title">Wake up to a bed that knows you.</h2><p>Join the early access list for product updates and availability.</p><div class="waitlist"><form class="waitlist__form waitlist__form--visible site-waitlist__form" id="waitlistFormFooter" autocomplete="off" novalidate><label class="site-waitlist__label" for="waitlistEmailFooter">Email address</label><input class="waitlist__input site-waitlist__input" id="waitlistEmailFooter" name="email" type="email" placeholder="you@example.com" autocomplete="email" required /><button class="site-waitlist__submit waitlist__submit" type="submit">Get Early Access</button></form><p class="waitlist__success site-waitlist__success" id="waitlistSuccessFooter">You're on the list.</p><p class="waitlist__error site-waitlist__error" id="waitlistErrorFooter" role="alert"></p></div></div></div></section>
+    <footer class="footer" role="contentinfo"><div class="footer__inner"><div class="footer__brand"><p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p></div><nav class="footer__cols" aria-label="Footer navigation"><div class="footer__col"><h3 class="footer__heading">About us</h3><ul class="footer__links"><li><a href="./about.html">Brand page</a></li><li><a href="./blogs.html">Sleep Science</a></li><li><a href="./blogs-health.html">Women Health</a></li></ul></div><div class="footer__col"><h3 class="footer__heading">Support</h3><ul class="footer__links"><li><a href="./support.html#contact">Speak to a specialist</a></li><li><span class="footer__link--disabled" aria-disabled="true">Member login &mdash; coming soon</span></li></ul></div><div class="footer__col"><h3 class="footer__heading">Policy</h3><ul class="footer__links"><li><a href="./support-returns.html">Return Policy</a></li><li><a href="./support-warranty.html">Warranty Policy</a></li><li><a href="./support-warranty.html#privacy">Privacy Policy</a></li><li><a href="./support-warranty.html#hsa-fsa">HSA/FSA</a></li></ul></div></nav></div></footer>
+    <script src="./support-guide.js" defer></script><script src="./ribbon-nav.js" defer></script><script src="./chat-widget.js" defer></script>
   </body>
 </html>

@@ -11,6 +11,7 @@ const {
   normalizeChatRequest,
   buildKnowledgeContext,
   buildConversationMessages,
+  rankKnowledgeEntries,
 } = require('./chat-core');
 
 const root = __dirname;
@@ -21,7 +22,14 @@ test('message-only requests remain supported and are trimmed', () => {
   assert.deepEqual(normalizeChatRequest({ message: '  Do I need WiFi?  ' }), {
     message: 'Do I need WiFi?',
     history: [],
+    locale: 'en',
   });
+});
+
+test('chat requests normalize supported Chinese locale variants', () => {
+  assert.equal(normalizeChatRequest({ message: '如何设置？', locale: 'zh' }).locale, 'zh-CN');
+  assert.equal(normalizeChatRequest({ message: 'How do I set up?', locale: 'zh-Hans-CN' }).locale, 'zh-CN');
+  assert.equal(normalizeChatRequest({ message: 'How do I set up?', locale: 'fr' }).locale, 'en');
 });
 
 test('conversation history is normalized and limited to the latest eight messages', () => {
@@ -75,6 +83,25 @@ test('the complete HoneySleep knowledge base is available to the model', () => {
     assert.ok(context.includes(entry.question), `missing question for ${entry.id}`);
     assert.ok(context.includes(entry.answer), `missing answer for ${entry.id}`);
   }
+});
+
+test('fallback knowledge ranking prioritizes meaningful support terms', () => {
+  assert.equal(typeof rankKnowledgeEntries, 'function');
+  const faqMatches = [
+    ['When will my order ship?', 'shipping-details'],
+    ['What is your return process?', 'return-process'],
+    ['How do I set up the cover?', 'setup-steps'],
+    ['What does the warranty cover?', 'warranty-coverage'],
+    ['Does the cover need WiFi?', 'wifi-requirement'],
+    ['How do I clean the cover?', 'cleaning-care'],
+    ['Do you ship internationally?', 'shipping-details'],
+    ['Does this work on an adjustable bed?', 'mattress-compatibility'],
+  ];
+
+  faqMatches.forEach(([query, expectedId]) => {
+    const matches = rankKnowledgeEntries(knowledge, query);
+    assert.equal(matches[0]?.id, expectedId, query);
+  });
 });
 
 test('conversation messages preserve system, history, and current-message order', () => {

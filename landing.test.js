@@ -58,8 +58,8 @@ function elementsWithClass(fragment, className) {
 test('landing page opens with an image-led cinematic hero', () => {
   assert.match(html, /<body class="landing-page">/);
   assert.match(html, /class="landing-hero__media"/);
-  assert.match(html, /<span>Sleep at your temperature\.<\/span>/);
-  assert.match(html, /<span>Powered by a complete system\.<\/span>/);
+  assert.match(html, /<span>Your temperature\.<\/span>/);
+  assert.match(html, /<span>Your system\.<\/span>/);
   assert.match(html, /href="\.\/landing\.css"/);
 });
 
@@ -111,7 +111,7 @@ test('product section uses clear system copy and supporting feature language', (
 
 test('product stats stay in the requested order', () => {
   const consoleHtml = getSectionWithClass(html, 'product-console');
-  const temperature = consoleHtml.indexOf('48&ndash;115&deg;F');
+  const temperature = consoleHtml.indexOf('59&ndash;110&deg;F');
   const quiet = consoleHtml.indexOf('&lt;30 dB');
   const mite = consoleHtml.indexOf('97%');
 

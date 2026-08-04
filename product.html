@@ -25,6 +25,7 @@
     />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./product.css" />
+    <script src="./localization.js" defer></script>
     <script src="./top-ribbon.js" defer></script>
     <script src="./product.js" defer></script>
     <script src="./product-explorer.js" defer></script>
@@ -51,19 +52,20 @@
       <nav class="nav-links product-navigation" id="product-navigation" aria-label="Site pages">
         <a class="nav-link nav-link--active" href="./product.html" aria-current="page">Product</a>
         <div class="nav-item nav-item--has-submenu">
-          <a class="nav-link" href="./support.html">Support</a>
-          <div class="nav-dropdown">
-            <a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a>
-            <a class="nav-dropdown__link" href="./support-returns.html">Returns</a>
-            <a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a>
-          </div>
-        </div>
-        <div class="nav-item nav-item--has-submenu">
           <a class="nav-link" href="./blogs.html">Blogs</a>
           <div class="nav-dropdown">
             <a class="nav-dropdown__link" href="./blogs.html">Latest</a>
             <a class="nav-dropdown__link" href="./blogs-science.html">Sleep Science</a>
             <a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a>
+          </div>
+        </div>
+        <div class="nav-item nav-item--has-submenu">
+          <a class="nav-link" href="./support.html">Support</a>
+          <div class="nav-dropdown">
+            <a class="nav-dropdown__link" href="./support-setup.html">Setup &amp; care</a>
+            <a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a>
+            <a class="nav-dropdown__link" href="./support-returns.html">Returns</a>
+            <a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a>
           </div>
         </div>
         <a class="nav-link" href="./about.html">About</a>
@@ -87,13 +89,52 @@
           <div class="product-hero__copy" data-reveal>
             <h1 id="product-headline">Sleep climate that learns both sides.</h1>
             <p class="product-hero__lede">
-              A smart mattress cover that cools and warms each side automatically—without replacing your bed or paying a subscription.
+              A smart mattress cover that cools and warms each side automatically—designed to support steadier sleep without replacing your bed or paying a subscription.
             </p>
             <div class="product-hero__actions">
               <a class="product-button product-button--primary" href="#product-waitlist">Join the waitlist</a>
               <a class="product-text-link" href="#product-features">See how it works <span aria-hidden="true">↘</span></a>
             </div>
             <p class="product-hero__compatibility">Queen and King · Fits 8–16 in mattresses</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-outcomes" aria-labelledby="product-outcomes-heading">
+        <div class="product-shell">
+          <header class="product-outcomes__heading" data-reveal>
+            <div>
+              <p class="product-kicker">What better sleep can feel like</p>
+              <h2 id="product-outcomes-heading">A steadier night, from sleep onset to morning.</h2>
+            </div>
+            <p>HoneySleep is designed to support the parts of sleep you notice: settling in, waking in the night, and how you feel in the morning.</p>
+          </header>
+
+          <div class="product-outcomes__list">
+            <article class="product-outcome" data-reveal>
+              <a class="product-outcome__stat" href="./blog-article.html#temperature-and-sleep" aria-label="Read why body temperature falls by roughly one degree Celsius before sleep">≈1°C</a>
+              <p class="product-outcome__term">Sleep onset</p>
+              <h3>Settle into sleep more easily.</h3>
+              <p>Core temperature usually begins falling <a href="./blog-article.html#temperature-and-sleep">about 2 hours</a> before your usual bedtime. HoneySleep is designed to work with that transition.</p>
+            </article>
+            <article class="product-outcome" data-reveal>
+              <a class="product-outcome__stat" href="./blog-article.html#active-cooling" aria-label="Read about N3 slow-wave sleep and temperature">N3</a>
+              <p class="product-outcome__term">Slow-wave sleep</p>
+              <h3>Support more continuous deep sleep.</h3>
+              <p>N3 slow-wave sleep is sensitive to rising body temperature. Keeping the bed from drifting warm supports the cool conditions associated with this restorative stage.</p>
+            </article>
+            <article class="product-outcome" data-reveal>
+              <a class="product-outcome__stat product-outcome__stat--text" href="./blog-article.html#active-cooling">Sleep continuity</a>
+              <p class="product-outcome__term">Fewer disruptions</p>
+              <h3>Wake less from temperature shifts.</h3>
+              <p>Automatic adjustments follow temperature changes through the night, so a warm back or cold feet are less likely to wake you.</p>
+            </article>
+            <article class="product-outcome" data-reveal>
+              <a class="product-outcome__stat product-outcome__stat--text" href="./blog-article.html#active-cooling">Morning recovery</a>
+              <p class="product-outcome__term">Perceived sleep quality</p>
+              <h3>Feel more restored in the morning.</h3>
+              <p>Less broken sleep can mean less grogginess, even when the time you spend in bed stays the same.</p>
+            </article>
           </div>
         </div>
       </section>
@@ -117,11 +158,10 @@
               />
               <div class="product-explorer__hotspots" aria-label="Select a product feature">
                 <button type="button" data-explorer-hotspot="companion" aria-label="Explore the personalized sleep companion"><span>Sleep companion</span></button>
-                <button type="button" data-explorer-hotspot="climate" aria-label="Explore adaptive dual-zone climate"><span>Adaptive climate</span></button>
-                <button type="button" data-explorer-hotspot="wake" aria-label="Explore gentle wake and sleep audio"><span>Gentle wake</span></button>
-                <button type="button" data-explorer-hotspot="textile" aria-label="Explore the washable skin-soft cover"><span>Washable cover</span></button>
-                <button type="button" data-explorer-hotspot="hygiene" aria-label="Explore hygiene and water care"><span>Hygiene and water care</span></button>
-                <button type="button" data-explorer-hotspot="hub" aria-label="Explore the quiet accessory-ready hub"><span>Quiet hub</span></button>
+                <button type="button" data-explorer-hotspot="hub" aria-label="Explore the ultra quiet hub"><span>Ultra quiet hub</span></button>
+                <button type="button" data-explorer-hotspot="bedside" aria-label="Explore the bedside control button"><span>Bedside control</span></button>
+                <button type="button" data-explorer-hotspot="climate" aria-label="Explore dual-side temperature control"><span>Dual-side temperature</span></button>
+                <button type="button" data-explorer-hotspot="sound" aria-label="Explore the integrated sound system"><span>Integrated sound</span></button>
               </div>
               <div class="product-explorer__overlay" data-explorer-overlay aria-hidden="true">
                 <h4 data-explorer-overlay-title>Personalized sleep companion</h4>
@@ -215,7 +255,7 @@
             <div class="product-feature__copy" data-reveal>
               <h3>30 dB. Designed for the bedroom.</h3>
               <p>Four fans manage airflow around the processor while keeping the hub quieter than a whisper at normal operating distance.</p>
-              <p class="product-feature__proof">30 dB at 1 metre · Four-fan airflow</p>
+              <p class="product-feature__proof"><a class="product-stat-link" href="./blogs-science.html#noise-verification">30 dB at 1 metre</a> · Four-fan airflow</p>
             </div>
           </div>
         </article>
@@ -278,12 +318,75 @@
             <div class="product-feature__copy" data-reveal>
               <h3>97% mite removal · Scheduled heat cycle</h3>
               <p>A scheduled heat cycle removes bed mites from the cover automatically. No chemical sprays. No extra treatment before bed.</p>
+              <p class="product-stat-citation"><a class="product-stat-link" href="./blogs-science.html#mite-verification">97% mite removal</a> · Pre-release test figure</p>
             </div>
           </div>
         </article>
           </div>
         </div>
         <!-- /sequence-cinematic-runway -->
+      </section>
+
+      <section class="product-hub-compare" id="product-hub" aria-labelledby="product-hub-heading">
+        <div class="product-shell">
+          <header class="product-hub-compare__header" data-reveal>
+            <p class="product-kicker">Inside the hub</p>
+            <h2 id="product-hub-heading">See the difference inside the hub.</h2>
+            <p>More than a controller, the HoneySleep hub keeps core intelligence close to the bed and the rest of the system in sync.</p>
+          </header>
+
+          <div class="product-hub-compare__images" data-reveal>
+            <figure class="product-hub-compare__figure">
+              <div class="product-hub-compare__frame">
+                <img
+                  src="./images/hub-panel-ordinary.png"
+                  width="1127"
+                  height="1396"
+                  alt="Green circuit board from an ordinary sleep hub with connectors around its edge"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>Ordinary hub chip panel</figcaption>
+            </figure>
+            <figure class="product-hub-compare__figure">
+              <div class="product-hub-compare__frame">
+                <img
+                  src="./images/hub-panel-honeysleep.png"
+                  width="1122"
+                  height="1402"
+                  alt="Black HoneySleep hub circuit board with its local processor and system connectors"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>HoneySleep hub chip panel</figcaption>
+            </figure>
+          </div>
+
+          <dl class="product-hub-compare__rows" data-reveal>
+            <div>
+              <dt>Processing architecture</dt>
+              <dd><span>Ordinary hub</span>Varies by device.</dd>
+              <dd><span>HoneySleep hub</span>Core sleep processing runs locally on the hub.</dd>
+            </div>
+            <div>
+              <dt>Thermal management</dt>
+              <dd><span>Ordinary hub</span>Varies by device.</dd>
+              <dd><span>HoneySleep hub</span>Four-fan airflow target: <a class="product-stat-link" href="./blogs-science.html#noise-verification">30 dB at 1 metre</a>.</dd>
+            </div>
+            <div>
+              <dt>System connectivity</dt>
+              <dd><span>Ordinary hub</span>Varies by device.</dd>
+              <dd><span>HoneySleep hub</span>Coordinates the cover and bedside companion as one system.</dd>
+            </div>
+            <div>
+              <dt>Expansion support</dt>
+              <dd><span>Ordinary hub</span>Varies by device.</dd>
+              <dd><span>HoneySleep hub</span>Reserved support for future pillow and blanket accessories.</dd>
+            </div>
+          </dl>
+        </div>
       </section>
 
       <section class="product-details" aria-labelledby="product-details-heading">
@@ -407,10 +510,10 @@
 
           <div class="product-proof__grid">
             <dl class="product-spec-index" data-reveal>
-              <div><dt>Sizes</dt><dd>US Queen, US King</dd></div>
+              <div><dt>Sizes</dt><dd>US Queen, US King, California King</dd></div>
               <div><dt>Mattress depth</dt><dd>8–16 in</dd></div>
               <div><dt>Sensing</dt><dd>mmWave movement and sleep patterns</dd></div>
-              <div><dt>Noise</dt><dd>30 dB at 1 metre</dd></div>
+              <div><dt>Noise</dt><dd><a class="product-stat-link" href="./blogs-science.html#noise-verification">30 dB at 1 metre</a></dd></div>
               <div><dt>Temperature range</dt><dd>59°F–110°F system range</dd></div>
               <div><dt>Sound</dt><dd>Integrated into cover</dd></div>
               <div><dt>Care</dt><dd>Detachable, machine washable</dd></div>
@@ -457,8 +560,8 @@
               <p>HoneySleep is designed for US Queen and US King mattresses between 8 and 16 inches deep.</p>
             </details>
             <details>
-              <summary>Can each side use a different temperature?</summary>
-              <p>Yes. Each side has an independent climate zone and can follow a different overnight pattern.</p>
+              <summary>Does HoneySleep work with an adjustable base?</summary>
+              <p>Yes. The cover is compatible with most adjustable bases and flexes as the base moves.</p>
             </details>
             <details>
               <summary>How do I wash the cover?</summary>
@@ -476,44 +579,29 @@
         </div>
       </section>
 
-      <section class="product-cta" id="product-waitlist" aria-labelledby="product-cta-heading">
-        <img
-          class="product-cta__media"
-          src="https://picsum.photos/seed/product-cta-bed/1800/1100"
-          width="1800"
-          height="1100"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="product-cta__shade" aria-hidden="true"></div>
-        <div class="product-shell product-cta__content" data-reveal>
-          <p class="product-kicker">Private preview</p>
-          <h2 id="product-cta-heading">Sleep better on the bed you already own.</h2>
-          <p>Join the private preview for product updates, availability, and launch access.</p>
+    </main>
 
-          <form class="product-waitlist" id="product-waitlist-form" novalidate>
-            <label class="sr-only" for="product-waitlist-email">Email address</label>
-            <input id="product-waitlist-email" name="email" type="email" placeholder="Email address" autocomplete="email" required />
-            <button type="submit">Join the waitlist</button>
-          </form>
-          <p class="product-waitlist__status" id="product-waitlist-status" role="status" aria-live="polite"></p>
+      <section class="site-waitlist" id="product-waitlist" aria-labelledby="site-waitlist-title">
+        <div class="site-waitlist__inner" data-reveal>
+          <div class="site-waitlist__copy">
+            <h2 id="site-waitlist-title">Wake up to a bed that knows you.</h2>
+            <p>Join the early access list for product updates and availability.</p>
+            <div class="waitlist">
+              <form class="product-waitlist site-waitlist__form" id="product-waitlist-form" novalidate>
+                <label class="site-waitlist__label" for="product-waitlist-email">Email address</label>
+                <input class="site-waitlist__input" id="product-waitlist-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+                <button class="site-waitlist__submit" type="submit">Get Early Access</button>
+              </form>
+              <p class="product-waitlist__status" id="product-waitlist-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
         </div>
       </section>
-    </main>
 
       <footer class="footer" role="contentinfo">
         <div class="footer__inner">
           <div class="footer__brand">
             <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
-            <div class="waitlist" id="waitlistFooter">
-              <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" autocomplete="off" novalidate>
-                <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
-                <button class="cta waitlist__submit" type="submit">Get Early Access</button>
-              </form>
-              <p class="waitlist__success" id="waitlistSuccessFooter">You're on the list!</p>
-              <p class="waitlist__error" id="waitlistErrorFooter"></p>
-            </div>
           </div>
           <nav class="footer__cols" aria-label="Footer navigation">
             <div class="footer__col">
@@ -544,38 +632,6 @@
         </div>
       </footer>
 
-    <!-- Footer waitlist -->
-    <script>
-      (() => {
-        const form = document.getElementById("waitlistFormFooter");
-        const input = document.getElementById("waitlistEmailFooter");
-        const submitBtn = form.querySelector(".waitlist__submit");
-        const success = document.getElementById("waitlistSuccessFooter");
-        const error = document.getElementById("waitlistErrorFooter");
-
-        async function submitEmail(email) {
-          try {
-            const resp = await fetch("/api/waitlist", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ email, source: "Product" })
-            });
-            const data = await resp.json();
-            return data.ok;
-          } catch (_) { return false; }
-        }
-
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const email = input.value.trim();
-          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { error.textContent = "Please enter a valid email address."; error.style.display = "block"; return; }
-          error.style.display = "none"; submitBtn.textContent = "Sending..."; submitBtn.disabled = true;
-          const ok = await submitEmail(email);
-          if (ok) { form.style.display = "none"; success.style.display = "block"; }
-          else { error.textContent = "Something went wrong. Please try again."; error.style.display = "block"; submitBtn.textContent = "Get Early Access"; submitBtn.disabled = false; }
-        });
-      })();
-    </script>
     <script src="./chat-widget.js" defer></script>
   </body>
 </html>

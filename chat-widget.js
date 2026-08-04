@@ -101,6 +101,7 @@
           body: JSON.stringify({
             message: text,
             history: history.slice(-8),
+            locale: document.documentElement.lang,
           }),
         });
         if (!response.ok) throw new Error('Chat request failed');

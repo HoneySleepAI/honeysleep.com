@@ -16,6 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./blog.css" />
+    <script src="./localization.js" defer></script>
     <script src="./top-ribbon.js" defer></script>
     <script src="./ribbon-nav.js" defer></script>
     <script src="./blog.js" defer></script>
@@ -27,8 +28,8 @@
       <button class="support-nav-toggle" type="button" aria-expanded="false" aria-controls="blogGlobalNav" aria-label="Open navigation" data-ribbon-nav-toggle><span></span><span></span></button>
       <nav class="nav-links" id="blogGlobalNav" aria-label="Site pages">
         <a class="nav-link" href="./product.html">Product</a>
-        <div class="nav-item nav-item--has-submenu"><a class="nav-link" href="./support.html">Support</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a><a class="nav-dropdown__link" href="./support-returns.html">Returns</a><a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a></div></div>
         <div class="nav-item nav-item--has-submenu"><a class="nav-link nav-link--active" href="./blogs.html">Blogs</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./blogs.html">Latest</a><a class="nav-dropdown__link" href="./blogs-science.html" aria-current="page">Sleep Science</a><a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a></div></div>
+        <div class="nav-item nav-item--has-submenu"><a class="nav-link" href="./support.html">Support</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./support-setup.html">Setup &amp; care</a><a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a><a class="nav-dropdown__link" href="./support-returns.html">Returns</a><a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a></div></div>
         <a class="nav-link" href="./about.html">About</a>
       </nav>
     </header>
@@ -67,6 +68,27 @@
         </div>
       </section>
 
+      <section class="blog-section blog-verification" id="product-verification" aria-labelledby="product-verification-title">
+        <div class="blog-shell">
+          <div class="blog-section__header">
+            <div><p class="blog-eyebrow">Product verification</p><h2 id="product-verification-title">How we report product figures</h2></div>
+            <p class="blog-section__aside">Product numbers need context. Before launch, this page will publish the test methods, sample sizes, and limitations behind every performance claim.</p>
+          </div>
+          <div class="blog-verification__list">
+            <article class="blog-verification__item" id="noise-verification">
+              <p class="blog-verification__value">30 dB <span>at one metre</span></p>
+              <p class="blog-verification__label">Engineering design target</p>
+              <p>30 dB at one metre is the current engineering design target for normal hub operation. Room acoustics, placement, and operating load can change what a user measures.</p>
+            </article>
+            <article class="blog-verification__item" id="mite-verification">
+              <p class="blog-verification__value">Up to 97% <span>mite removal</span></p>
+              <p class="blog-verification__label">Pre-release test figure</p>
+              <p>Up to 97% mite removal is a pre-release test figure for the scheduled heat cycle on the cover. It should not be read as a medical or allergy-treatment claim.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="blog-newsletter" aria-labelledby="newsletter-title">
         <div class="blog-newsletter__inner blog-shell">
           <div class="blog-newsletter__copy"><p class="blog-eyebrow">Monthly field notes</p><h2 id="newsletter-title">Sleep research without the noise.</h2><p>One useful dispatch each month, written for real bedrooms and real nights.</p></div>
@@ -75,18 +97,28 @@
       </section>
     </main>
 
+      <section class="site-waitlist" id="waitlistFooter" aria-labelledby="site-waitlist-title">
+        <div class="site-waitlist__inner">
+          <div class="site-waitlist__copy">
+            <h2 id="site-waitlist-title">Wake up to a bed that knows you.</h2>
+            <p>Join the early access list for product updates and availability.</p>
+            <div class="waitlist">
+              <form class="waitlist__form waitlist__form--visible site-waitlist__form" id="waitlistFormFooter" data-waitlist data-waitlist-source="Blogs" autocomplete="off" novalidate>
+                <label class="site-waitlist__label" for="waitlistEmailFooter">Email address</label>
+                <input class="waitlist__input site-waitlist__input" id="waitlistEmailFooter" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+                <button class="site-waitlist__submit waitlist__submit" type="submit">Get Early Access</button>
+              </form>
+              <p class="waitlist__success site-waitlist__success" id="waitlistSuccessFooter" data-waitlist-success hidden>You're on the list.</p>
+              <p class="waitlist__error site-waitlist__error" id="waitlistErrorFooter" data-waitlist-error role="alert" hidden></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <footer class="footer" role="contentinfo">
         <div class="footer__inner">
           <div class="footer__brand">
             <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
-            <div class="waitlist" id="waitlistFooter">
-              <form class="waitlist__form waitlist__form--visible" id="waitlistFormFooter" data-waitlist data-waitlist-source="Blogs" autocomplete="off" novalidate>
-                <input class="waitlist__input" id="waitlistEmailFooter" type="email" placeholder="Enter your email" required />
-                <button class="cta waitlist__submit" type="submit">Get Early Access</button>
-              </form>
-              <p class="waitlist__success" id="waitlistSuccessFooter" data-waitlist-success hidden>You’re on the list!</p>
-              <p class="waitlist__error" id="waitlistErrorFooter" data-waitlist-error role="alert" hidden></p>
-            </div>
           </div>
           <nav class="footer__cols" aria-label="Footer navigation">
             <div class="footer__col">

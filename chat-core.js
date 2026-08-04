@@ -2,6 +2,10 @@ const MAX_MESSAGE_LENGTH = 1200;
 const MAX_HISTORY_MESSAGES = 8;
 const MAX_HISTORY_CONTENT_LENGTH = 1200;
 const ALLOWED_HISTORY_ROLES = new Set(['user', 'assistant']);
+const SEARCH_STOP_WORDS = new Set([
+  'a', 'an', 'are', 'do', 'does', 'how', 'i', 'is', 'my', 'of', 'on', 'the',
+  'this', 'to', 'what', 'when', 'will', 'with', 'work', 'you', 'your',
+]);
 
 class ChatRequestError extends Error {
   constructor(message) {
@@ -49,7 +53,9 @@ function normalizeChatRequest(body) {
     };
   }).slice(-MAX_HISTORY_MESSAGES);
 
-  return { message, history };
+  const locale = /^zh(?:[-_]|$)/i.test(String(body.locale || '').trim()) ? 'zh-CN' : 'en';
+
+  return { message, history, locale };
 }
 
 function buildKnowledgeContext(entries) {
@@ -65,6 +71,49 @@ function buildKnowledgeContext(entries) {
     .join('\n\n');
 
   return context || 'No public HoneySleep knowledge is currently available.';
+}
+
+function normalizeSearchText(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function rankKnowledgeEntries(entries, query, limit = 5) {
+  if (!Array.isArray(entries)) return [];
+
+  const normalizedQuery = normalizeSearchText(query);
+  const tokens = normalizedQuery
+    .split(' ')
+    .filter(token => token.length > 1 && !SEARCH_STOP_WORDS.has(token));
+  if (!tokens.length) return [];
+
+  return entries
+    .map((entry, index) => {
+      const question = normalizeSearchText(entry?.question);
+      const topic = normalizeSearchText(entry?.topic);
+      const keywords = (entry?.keywords || []).map(normalizeSearchText).filter(Boolean);
+      const questionWords = new Set(question.split(' '));
+      const topicWords = new Set(topic.split(' '));
+      let score = question.includes(normalizedQuery) ? 12 : 0;
+
+      tokens.forEach((token) => {
+        if (questionWords.has(token)) score += 4;
+        if (topicWords.has(token)) score += 1;
+        if (keywords.includes(token)) score += 6;
+        else if (token.length >= 4 && keywords.some(keyword => (
+          keyword.length >= 4 && (keyword.includes(token) || token.includes(keyword))
+        ))) score += 3;
+      });
+
+      return { entry, index, score };
+    })
+    .filter(({ entry, score }) => entry && score > 0)
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, limit)
+    .map(({ entry }) => entry);
 }
 
 function buildConversationMessages(systemPrompt, history, message) {
@@ -83,4 +132,5 @@ module.exports = {
   normalizeChatRequest,
   buildKnowledgeContext,
   buildConversationMessages,
+  rankKnowledgeEntries,
 };
