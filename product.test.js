@@ -519,3 +519,31 @@ test('legacy Product email-only waitlists use distinct non-Product sources', () 
   assert.doesNotMatch(script, unqualifiedProductPayload);
   assert.doesNotMatch(footerWaitlist, unqualifiedProductPayload);
 });
+
+test('product controller has no cinematic runtime dependency', () => {
+  assert.doesNotMatch(script, /gsap|ScrollTrigger|data-cinematic|setupCinematicScroll/);
+  assert.match(script, /data-product-local-nav/);
+  assert.match(script, /data-waitlist-next/);
+  assert.match(script, /mattressSize/);
+  assert.match(script, /sleepProblem/);
+  assert.match(script, /purchaseTiming/);
+  assert.equal(packageJson.dependencies?.gsap, undefined);
+});
+
+test('product form submits qualification data and has inline recovery states', () => {
+  assert.match(script, /source:\s*'Product'/);
+  assert.match(script, /mattressSize/);
+  assert.match(script, /sleepProblem/);
+  assert.match(script, /purchaseTiming/);
+  assert.match(script, /data-field-error/);
+  assert.match(script, /firstInvalid\.focus\(\)/);
+  assert.match(script, /data-product-waitlist-success/);
+  assert.doesNotMatch(script, /window\.alert|alert\(/);
+});
+
+test('product analytics avoids personal data', () => {
+  assert.match(script, /honeysleep:product/);
+  assert.match(script, /product_waitlist_submitted/);
+  assert.doesNotMatch(script, /trackProductEvent\([^\n]*email/);
+  assert.match(explorerScript, /product:explorer-select/);
+});
