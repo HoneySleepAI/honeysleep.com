@@ -185,11 +185,66 @@ test('Chinese locale covers product benefits and statistic context', () => {
 test('Chinese locale covers the consolidated product evaluator', () => {
   const { translateValue } = require('./localization');
 
-  assert.equal(translateValue('Your whole night, in one system.', 'zh-CN'), '一套系统，贯穿整晚。');
-  assert.equal(translateValue('Sleep deeper. Wake more restored.', 'zh-CN'), '睡得更深，醒来更有恢复感。');
-  assert.equal(translateValue('The features that matter at night.', 'zh-CN'), '整晚所需，集于一体。');
-  assert.equal(translateValue('Inside the hub.', 'zh-CN'), '深入智能中枢。');
+  assert.equal(translateValue('Your whole night, in one system.', 'zh-CN'), '一套系统，照顾整晚。');
+  assert.equal(translateValue('Sleep deeper. Wake more restored.', 'zh-CN'), '睡得更深，醒得更有精神。');
+  assert.equal(translateValue('The features that matter at night.', 'zh-CN'), '夜间真正有用的功能。');
+  assert.equal(translateValue('Inside the hub.', 'zh-CN'), '中枢内部。');
   assert.equal(translateValue('Choose at least one thing you would like to improve.', 'zh-CN'), '请至少选择 1 项。');
+});
+
+test('Chinese product copy stays concise and product-led', () => {
+  const { translateValue } = require('./localization');
+
+  const expected = {
+    'The complete sleep system': '完整睡眠系统',
+    'Your whole night, in one system.': '一套系统，照顾整晚。',
+    'Personalized sleep companion': '睡眠伴侣',
+    'Personalized sleep companion selected.': '已选择睡眠伴侣。',
+    '30 dB at 1 metre': '1 米处 30 dB',
+    'HoneySleep combines adaptive dual-side climate, local sleep processing, integrated sound, and bedside control in the bed you already own.': 'HoneySleep 将双侧温控、本地处理、内置声音和床边控制，集成在你现有的床上。',
+    'Sleep insights and bedside control without reaching for your phone.': '查看睡眠数据，床边完成控制。',
+    'Category comparison': '同类对比',
+    'One system, fewer trade-offs.': '一套系统，少些妥协。',
+    'Compare the capabilities typically found across separate sleep products.': '对比分散在不同产品中的功能。',
+    'Typical products vary; this table summarizes common category patterns.': '不同型号配置不同，表中为常见情况。',
+    'Sleep outcomes': '睡眠表现',
+    'Sleep deeper. Wake more restored.': '睡得更深，醒得更有精神。',
+    'See the sleep science': '看睡眠科学',
+    'Fall asleep without fighting the heat.': '不被闷热打扰，轻松入睡。',
+    'Protect the deepest part of your night.': '守住夜间深睡。',
+    'Stay asleep through hot-and-cold swings.': '冷热变化，也能安稳睡。',
+    'Wake ready for the day.': '醒来，准备好迎接一天。',
+    'Why temperature matters': '温度为何重要',
+    'Product verification': '产品数据',
+    'The features that matter at night.': '夜间真正有用的功能。',
+    'Start with the parts of HoneySleep that change how the night feels, then scan the details before you decide.': '先看影响夜晚体验的核心功能，再了解细节。',
+    'Why it matters': '实际体验',
+    'Inside the hub.': '中枢内部。',
+    'Works with your bed.': '适配现有床垫。',
+    'Choose your size, then set up the complete system in three steps.': '选择尺寸，三步完成安装。',
+    'The details before you buy.': '购买前，先看细节。',
+    'Before you decide.': '购买前须知。',
+    'Clear answers on ownership, privacy, care, and what happens next.': '关于隐私、护理与购买流程的清晰说明。',
+    'Tell us how you sleep and when you are considering a system. We will send the updates that fit your situation.': '告诉我们你的睡眠需求和购买计划，获取相关更新。',
+    'No payment required. Pricing is shared before ordering.': '无需付款，购买前公布价格。',
+    'Join the private preview': '申请抢先体验',
+    'We will email product availability, pricing, and early launch access.': '价格、供货与首发信息将发送至你的邮箱。',
+    'Feature index': '功能索引',
+    'Waitlist progress': '申请进度',
+    'Expected sleep outcomes': '预期睡眠表现',
+    'Couple sleeping with each side of the HoneySleep cover set to a different temperature': 'HoneySleep 床垫套两侧设为不同温度，伴侣正在睡眠',
+    'HoneySleep bedside hub processing sleep and climate data locally': 'HoneySleep 床边中枢在本地处理睡眠与温控数据',
+    'HoneySleep hub shown with its quiet four-fan airflow system': 'HoneySleep 中枢与静音四风扇气流系统',
+    'HoneySleep cover with integrated sound playing across the bed': 'HoneySleep 床垫套内置声音，覆盖整张床',
+    'HoneySleep bedside companion displaying sleep insights and nighttime controls': 'HoneySleep 睡眠伴侣显示睡眠数据与夜间控制',
+    'Woman checking the HoneySleep cover after its scheduled hygiene cycle': '女性在定时护理后检查 HoneySleep 床垫套',
+    'Top view of the HoneySleep cover, hub, and bedside companion': 'HoneySleep 床垫套、中枢与睡眠伴侣俯视图',
+    'HoneySleep cover, hub, and bedside companion arranged as a complete system': 'HoneySleep 床垫套、中枢与睡眠伴侣组成的完整系统',
+  };
+
+  for (const [source, translation] of Object.entries(expected)) {
+    assert.equal(translateValue(source, 'zh-CN'), translation, source);
+  }
 });
 
 test('shared styles keep the language switch visible on desktop and mobile ribbons', () => {

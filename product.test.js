@@ -128,7 +128,7 @@ test('sleep outcomes bridge comparison to features with qualified benefit copy',
   );
   assert.match(outcomes, /N3 slow-wave sleep/);
   assert.match(outcomes, /Automatic adjustments hold your side in a comfortable range/);
-  assert.match(outcomes, /<p><span>Settle faster\.<\/span><span>Wake less\.<\/span><span>Sleep deeper\.<\/span><\/p>/);
+  assert.doesNotMatch(outcomes, /The difference you can feel|Settle faster\.|Wake less\./);
   assert.doesNotMatch(outcomes, /Less time trying to get comfortable/);
   assert.match(outcomes, /product-outcomes__proof-group/);
   assert.match(outcomes, /Why temperature matters/);
@@ -154,12 +154,12 @@ test('every product performance figure links to its journal context', () => {
 
 test('sleep outcomes use an open responsive grid with stable evidence links', () => {
   assert.match(css, /\.product-outcomes\s*\{[^}]*scroll-margin-top:\s*calc\(/s);
-  assert.match(css, /\.product-outcomes__layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*0\.9fr\)\s+minmax\(0,\s*1\.1fr\);/s);
+  assert.match(css, /\.product-outcomes__outcomes\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/s);
   assert.match(css, /\.product-outcomes__proof\s*\{[^}]*grid-template-columns:\s*3fr\s+2fr;/s);
   assert.match(css, /\.product-outcomes__outcome\s*\{[^}]*grid-template-columns:\s*46px\s+minmax\(0,\s*1fr\);/s);
-  assert.match(css, /\.product-outcomes__summary > p:last-child span\s*\{[^}]*display:\s*block;/s);
+  assert.doesNotMatch(css, /\.product-outcomes__summary/);
   assert.match(css, /\.product-evidence-link:focus-visible\s*\{[^}]*outline:/s);
-  assert.match(css, /@media \(max-width:\s*720px\)[\s\S]*?\.product-outcomes__layout,[\s\S]*?\.product-outcomes__proof\s*\{[^}]*grid-template-columns:\s*1fr;/s);
+  assert.match(css, /@media \(max-width:\s*720px\)[\s\S]*?\.product-outcomes__outcomes,[\s\S]*?\.product-outcomes__proof\s*\{[^}]*grid-template-columns:\s*1fr;/s);
 });
 
 test('system section explains exactly three physical parts', () => {
