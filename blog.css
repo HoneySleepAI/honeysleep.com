@@ -104,8 +104,12 @@ body.blog-page {
 }
 
 .blog-page .top-ribbon .brand__text,
+.blog-page .top-ribbon.top-ribbon--scrolled .brand__text {
+  /* Keep the blog ribbon wordmark identical to the product-page logo. */
+  color: var(--text);
+}
+
 .blog-page .top-ribbon .nav-link,
-.blog-page .top-ribbon.top-ribbon--scrolled .brand__text,
 .blog-page .top-ribbon.top-ribbon--scrolled .nav-link {
   color: var(--blog-text-primary);
 }
