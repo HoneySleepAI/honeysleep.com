@@ -658,11 +658,11 @@
 
 .audience-panel__copy {
   position: absolute;
-  inset: auto 0 0;
+  inset: 0 0 auto;
   z-index: 2;
-  padding: 112px clamp(16px, 1.55vw, 24px) 26px;
+  padding: 26px clamp(16px, 1.55vw, 24px) 112px;
   color: var(--landing-text);
-  background: linear-gradient(0deg, rgba(4, 6, 10, 0.98) 0%, rgba(4, 6, 10, 0.86) 42%, rgba(4, 6, 10, 0.46) 72%, transparent 100%);
+  background: linear-gradient(180deg, rgba(4, 6, 10, 0.98) 0%, rgba(4, 6, 10, 0.86) 42%, rgba(4, 6, 10, 0.46) 72%, transparent 100%);
 }
 
 .audience-panel__context {
@@ -1225,7 +1225,7 @@
   }
 
   .audience-panel__copy {
-    padding: 110px 22px 24px;
+    padding: 24px 22px 110px;
   }
 
   .audience-panel__title {
