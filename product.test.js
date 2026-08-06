@@ -490,7 +490,8 @@ test('specifications and assurances stay visible before the FAQ', () => {
   const specs = html.slice(specsStart, specsEnd);
 
   assert.match(specs, /59&deg;F&ndash;110&deg;F system range/);
-  assert.match(specs, /mmWave movement and sleep patterns/);
+  assert.doesNotMatch(specs, /<dt>Sensing<\/dt>/);
+  assert.doesNotMatch(specs, /mmWave movement and sleep patterns/);
   assert.match(specs, /30 dB design target at 1 metre/);
   assert.match(specs, /On device by default/);
   assert.match(specs, /Core adjustments continue offline/);
