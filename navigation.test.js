@@ -10,6 +10,8 @@ const ribbonPages = [
   'support-shipping.html',
   'support-returns.html',
   'support-warranty.html',
+  'about.html',
+  '404.html',
 ];
 
 const allRibbonPages = [
@@ -35,6 +37,21 @@ test('top ribbon orders Blogs before Support on every public page', () => {
     assert.ok(blogs < support, `${file} must place Blogs before Support`);
     assert.ok(support < about, `${file} must place Support before About`);
   });
+});
+
+test('landing ribbon does not mark Product as the current page', () => {
+  const html = fs.readFileSync('index.html', 'utf8');
+  const nav = html.match(/<nav class="[^"\n]*\bnav-links\b[^"\n]*"[\s\S]*?<\/nav>/)?.[0];
+
+  assert.ok(nav, 'index.html needs a top-ribbon navigation');
+  assert.doesNotMatch(nav, /nav-link--active/);
+  assert.doesNotMatch(nav, /aria-current="page"/);
+});
+
+test('product ribbon marks Product as the current page', () => {
+  const html = fs.readFileSync('product.html', 'utf8');
+
+  assert.match(html, /class="nav-link nav-link--active" href="\.\/product\.html" aria-current="page">Product/);
 });
 
 test('primary ribbons expose real Support and Blog child pages', () => {
@@ -63,7 +80,7 @@ test('dropdowns support hover, keyboard focus, and expanded mobile menus', () =>
 test('support subpages have a contained mobile navigation controller', () => {
   const script = fs.readFileSync('ribbon-nav.js', 'utf8');
 
-  for (const file of ribbonPages.slice(3)) {
+  for (const file of ['support-setup.html', 'support-shipping.html', 'support-returns.html', 'support-warranty.html']) {
     const html = fs.readFileSync(file, 'utf8');
     assert.match(html, /data-ribbon-nav-toggle/);
     assert.match(html, /id="supportSubpageNav"/);
@@ -75,7 +92,7 @@ test('support subpages have a contained mobile navigation controller', () => {
   assert.match(script, /window\.innerWidth > 720/);
 });
 
-test('primary ribbons switch to a light palette after scrolling', () => {
+test('primary ribbons retain the Journal palette after scrolling', () => {
   const css = fs.readFileSync('styles.css', 'utf8');
   const script = fs.readFileSync('top-ribbon.js', 'utf8');
 
@@ -86,8 +103,8 @@ test('primary ribbons switch to a light palette after scrolling', () => {
 
   assert.match(script, /window\.scrollY > 24/);
   assert.match(script, /top-ribbon--scrolled/);
-  assert.match(css, /\.top-ribbon\.top-ribbon--scrolled\s*\{[^}]*background:\s*rgba\(246, 246, 242, 0\.94\)/s);
-  assert.match(css, /\.top-ribbon--scrolled \.brand__text\s*\{[^}]*color:\s*#111517/s);
+  assert.match(css, /body\.landing-page \.top-ribbon\.top-ribbon--scrolled,[\s\S]*?background:\s*rgba\(8, 9, 9, 0\.92\)/s);
+  assert.match(css, /body\.about-page \.top-ribbon\.top-ribbon--scrolled/);
 });
 
 test('primary ribbons share compact dimensions and a visible blurred edge', () => {
@@ -95,7 +112,6 @@ test('primary ribbons share compact dimensions and a visible blurred edge', () =
   const landingCss = fs.readFileSync('landing.css', 'utf8');
   const productCss = fs.readFileSync('product.css', 'utf8');
   const blogCss = fs.readFileSync('blog.css', 'utf8');
-  const aboutCss = fs.readFileSync('about.css', 'utf8');
 
   assert.match(sharedCss, /--ribbon-content-width:\s*1240px;/);
   assert.match(sharedCss, /\.top-ribbon\s*\{[^}]*min-height:\s*66px;[^}]*padding:\s*7px max\(24px,\s*calc\(\(100% - var\(--ribbon-content-width\)\) \/ 2\)\);/s);
@@ -110,14 +126,10 @@ test('primary ribbons share compact dimensions and a visible blurred edge', () =
   assert.match(productCss, /\.product-page \.product-ribbon\s*\{[^}]*padding-inline:[^;]*var\(--ribbon-content-width\)/s);
   assert.match(productCss, /@media \(max-width:\s*720px\)[\s\S]*?\.product-page \.product-ribbon\s*\{[^}]*min-height:\s*58px;[^}]*padding:\s*6px 16px;/s);
   assert.match(blogCss, /\.blog-page \.top-ribbon,[\s\S]*?var\(--ribbon-content-width\)/);
-  assert.match(aboutCss, /\.about-header\s*\{[^}]*min-height:\s*66px;[^}]*padding:\s*0;/s);
-  assert.match(aboutCss, /\.about-header__inner\s*\{[^}]*width:\s*min\(var\(--ribbon-content-width\),\s*calc\(100% - 48px\)\);[^}]*min-height:\s*66px;/s);
-  assert.match(aboutCss, /@media \(max-width:\s*760px\)[\s\S]*?\.about-header\s*\{[^}]*min-height:\s*58px;[^}]*padding:\s*0;[\s\S]*?\.about-header__inner\s*\{[^}]*min-height:\s*58px;/s);
   const aboutHtml = fs.readFileSync('about.html', 'utf8');
-  assert.match(aboutHtml, /<a class="about-brand brand"[^>]*>[\s\S]*?<span class="brand__text">HoneySleep<\/span>/);
+  assert.match(aboutHtml, /<header class="top-ribbon"[\s\S]*?<a class="brand"[^>]*>[\s\S]*?<span class="brand__text">HoneySleep<\/span>/);
+  assert.match(aboutHtml, /data-ribbon-nav-toggle/);
   assert.match(aboutHtml, /family=DM\+Sans:ital,wght@0,600;1,600/);
-  assert.doesNotMatch(aboutCss, /\.about-brand__name/);
-  assert.doesNotMatch(aboutCss, /\.about-(?:hero__content|story__inner|culture__inner)\s*\{[^}]*padding-left:/s);
 });
 
 test('page shells share the Product ribbon content width', () => {
@@ -155,4 +167,20 @@ test('public footers share a fitted logo and slogan block', () => {
 
   assert.match(sharedCss, /\.footer__brand\s*\{[\s\S]*?flex-direction:\s*column/);
   assert.match(sharedCss, /\.footer__slogan\s*\{[\s\S]*?font-size:\s*clamp\(1\.55rem,\s*2\.8vw,\s*2\.35rem\)/);
+});
+
+test('public pages do not expose membership login content', () => {
+  const footerPages = [
+    'index.html', 'product.html', 'about.html', 'blogs.html', 'blogs-health.html',
+    'blogs-science.html', 'blog-article.html', 'support.html', 'support-setup.html',
+    'support-shipping.html', 'support-returns.html', 'support-warranty.html'
+  ];
+
+  footerPages.forEach((file) => {
+    const html = fs.readFileSync(file, 'utf8');
+    assert.doesNotMatch(html, /member login/i, `${file} should not mention member login`);
+  });
+
+  const localization = fs.readFileSync('localization.js', 'utf8');
+  assert.doesNotMatch(localization, /member login/i);
 });

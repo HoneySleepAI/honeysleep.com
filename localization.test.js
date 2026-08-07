@@ -117,6 +117,7 @@ test('Chinese locale translates accessibility labels and image descriptions', ()
   assert.equal(translateValue('Two sleepers resting under independent temperature zones', 'zh-CN'), '两位睡眠者在独立温区下休息');
   assert.equal(translateValue('Hands using a screen late in the day', 'zh-CN'), '夜晚仍在使用屏幕的双手');
   assert.equal(translateValue('HoneySleep temperature-regulating sleep system in a modern bedroom', 'zh-CN'), '现代卧室中的 HoneySleep 温控睡眠系统');
+  assert.equal(translateValue('HoneySleep bedroom setup', 'zh-CN'), 'HoneySleep \u5367\u5ba4\u5b89\u88c5\u793a\u610f');
 });
 
 test('Chinese locale translates social and search metadata copy', () => {
@@ -164,8 +165,13 @@ test('Chinese product copy preserves deliberate headings and product terminology
   assert.equal(translateValue('The proof is in the architecture.', 'zh-CN'), '本地架构，\n看得见的隐私。');
   assert.equal(translateValue('What people ask before joining.', 'zh-CN'), '常见问题');
   assert.equal(translateValue('97% mite removal \u00b7 Scheduled heat cycle', 'zh-CN'), '97% 除螨率\n定时热力循环');
-  assert.equal(translateValue('Your Sleep Is Our', 'zh-CN'), 'Your Sleep Is Our');
-  assert.equal(translateValue('Top Priority', 'zh-CN'), 'Top Priority');
+  assert.equal(translateValue('Your Sleep Is Our', 'zh-CN'), '\u4f60\u7684\u7761\u7720\uff0c\u662f\u6211\u4eec');
+  assert.equal(translateValue('Top Priority', 'zh-CN'), '\u6700\u91cd\u8981\u7684\u4e8b');
+  assert.equal(translateValue('Product features', 'zh-CN'), '\u4ea7\u54c1\u529f\u80fd');
+  assert.equal(translateValue('Others', 'zh-CN'), '\u5176\u4ed6\u4ea7\u54c1');
+  assert.equal(translateValue('Local processing by default', 'zh-CN'), '\u9ed8\u8ba4\u672c\u5730\u5904\u7406');
+  assert.equal(translateValue('In-cover sound system', 'zh-CN'), '\u5e8a\u57ab\u5957\u5185\u7f6e\u58f0\u97f3');
+  assert.equal(translateValue('Edge AI in your bed', 'zh-CN'), '\u5e8a\u8fb9\u7aef\u4fa7\u667a\u80fd');
 });
 
 test('Chinese locale covers product benefits and statistic context', () => {
@@ -220,8 +226,8 @@ test('Chinese product copy stays concise and product-led', () => {
     'Start with the parts of HoneySleep that change how the night feels, then scan the details before you decide.': '先看影响夜晚体验的核心功能，再了解细节。',
     'Why it matters': '实际体验',
     'Inside the hub.': '中枢内部。',
-    'Works with your bed.': '适配现有床垫。',
-    'Choose your size, then set up the complete system in three steps.': '选择尺寸，三步完成安装。',
+    'Simple setup.': '轻松安装。',
+    'Set up the complete system in three steps.': '三步完成整套系统安装。',
     'The details before you buy.': '购买前，先看细节。',
     'Before you decide.': '购买前须知。',
     'Clear answers on ownership, privacy, care, and what happens next.': '关于隐私、护理与购买流程的清晰说明。',
@@ -254,4 +260,28 @@ test('shared styles keep the language switch visible on desktop and mobile ribbo
   assert.match(css, /\.top-ribbon--scrolled\s+\.language-switch/);
   assert.match(css, /@media\s*\(max-width:\s*720px\)[\s\S]*?\.language-switch\s*\{/);
   assert.match(css, /\.language-switch:focus-visible/);
+});
+
+test('localization translates mobile comparison labels', () => {
+  const source = fs.readFileSync(path.join(root, 'localization.js'), 'utf8');
+
+  assert.match(source, /'data-category'/);
+});
+
+test('Chinese landing, About, and Support surfaces have no known English copy gaps', () => {
+  const { translateValue } = require('./localization');
+
+  const expected = {
+    'Your temperature.': '\u4f60\u7684\u6e29\u5ea6\u3002',
+    'Your system.': '\u4f60\u7684\u7cfb\u7edf\u3002',
+    'A better night in rhythm': '\u987a\u5e94\u8282\u5f8b\uff0c\u4e00\u591c\u597d\u7720',
+    'Good sleep should be for everyone.': '\u597d\u7761\uff0c\u5e94\u8be5\u5c5e\u4e8e\u6bcf\u4e2a\u4eba\u3002',
+    'Popular searches': '\u70ed\u95e8\u641c\u7d22',
+    'Install, fit, clean, store': '\u5b89\u88c5\u3001\u9002\u914d\u3001\u6e05\u6d01\u3001\u6536\u7eb3',
+    'Delivery windows, tracking, regions': '\u914d\u9001\u65f6\u95f4\u3001\u7269\u6d41\u8ffd\u8e2a\u3001\u914d\u9001\u5730\u533a',
+  };
+
+  for (const [source, translation] of Object.entries(expected)) {
+    assert.equal(translateValue(source, 'zh-CN'), translation, source);
+  }
 });

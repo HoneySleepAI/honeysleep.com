@@ -7,3 +7,14 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# Local visual QA captures and design scratch exports
+.playwright-cli/
+.superpowers/brainstorm/
+output/
+docx_unzip_*/
+red_components_*/
+red_crops_*/
+comments_extracted.json
+contact_*_20260806.png
+honeysleep.com

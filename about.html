@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Meet HoneySleep, read Tony s founder story, and learn the mission and culture behind a quieter, more accessible way to sleep." />
+    <meta name="description" content="Meet HoneySleep and read Tony Zhao's founder story: why good sleep should be affordable, private, and easy to live with." />
     <meta property="og:title" content="About HoneySleep" />
-    <meta property="og:description" content="Meet HoneySleep, read Tony s founder story, and learn the mission and culture behind a quieter, more accessible way to sleep." />
+    <meta property="og:description" content="Meet HoneySleep and read Tony Zhao's founder story: why good sleep should be affordable, private, and easy to live with." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#070808" />
@@ -17,38 +17,33 @@
     <link rel="stylesheet" href="./about.css" />
     <link rel="stylesheet" href="./typography.css" />
     <script src="./localization.js" defer></script>
+    <script src="./top-ribbon.js" defer></script>
+    <script src="./ribbon-nav.js" defer></script>
     <script src="./about.js" defer></script>
   </head>
   <body class="about-page">
     <a class="about-skip-link" href="#about-content">Skip to content</a>
 
-    <header class="about-header" aria-label="Primary navigation">
-      <div class="about-header__inner">
-        <a class="about-brand brand" href="./index.html#hero" aria-label="HoneySleep home">
-          <span class="brand__text">HoneySleep</span>
-        </a>
-        <button class="about-nav-toggle" type="button" aria-controls="about-navigation" aria-expanded="false">
-          <span class="about-nav-toggle__label">Menu</span>
-          <span class="about-nav-toggle__icon" aria-hidden="true"></span>
-        </button>
-        <nav class="about-navigation" id="about-navigation" aria-label="Site pages">
-          <a href="./product.html">Product</a>
-          <a href="./support.html">Support</a>
-          <a href="./blogs.html">Journal</a>
-          <a href="./about.html" aria-current="page">About</a>
-        </nav>
-      </div>
+    <header class="top-ribbon" aria-label="Primary navigation">
+      <a class="brand" href="./index.html#hero" aria-label="HoneySleep home"><span class="brand__text">HoneySleep</span></a>
+      <button class="support-nav-toggle" type="button" aria-expanded="false" aria-controls="aboutGlobalNav" aria-label="Open navigation" data-ribbon-nav-toggle><span></span><span></span></button>
+      <nav class="nav-links" id="aboutGlobalNav" aria-label="Site pages">
+        <a class="nav-link" href="./product.html">Product</a>
+        <div class="nav-item nav-item--has-submenu"><a class="nav-link" href="./blogs.html">Blogs</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./blogs.html">Latest</a><a class="nav-dropdown__link" href="./blogs-science.html">Sleep Science</a><a class="nav-dropdown__link" href="./blogs-health.html">Women&rsquo;s Health</a></div></div>
+        <div class="nav-item nav-item--has-submenu"><a class="nav-link" href="./support.html">Support</a><div class="nav-dropdown"><a class="nav-dropdown__link" href="./support-setup.html">Setup &amp; care</a><a class="nav-dropdown__link" href="./support-shipping.html">Shipping</a><a class="nav-dropdown__link" href="./support-returns.html">Returns</a><a class="nav-dropdown__link" href="./support-warranty.html">Warranty</a></div></div>
+        <a class="nav-link nav-link--active" href="./about.html" aria-current="page">About</a>
+      </nav>
     </header>
 
     <main id="about-content">
       <section class="about-hero" aria-labelledby="about-title">
         <div class="about-hero__wordmark" aria-hidden="true">HONEY<br />SLEEP</div>
         <div class="about-hero__content about-shell">
-          <h1 id="about-title">Sleep should ask less of you.</h1>
+          <h1 id="about-title">Good sleep should be for everyone.</h1>
           <div class="about-hero__copy">
-            <p>HoneySleep exists because the bedroom has become crowded with things that ask for attention. We want to move in the other direction.</p>
-            <p>Our mission is to make genuinely good sleep easier to afford, then build toward a complete sleep system that lets the phone stay outside the bedroom.</p>
-            <p>No settings to change in the middle of the night. The room should know enough to help and be quiet enough to leave you alone.</p>
+            <p>Sleep has been an issue for 1 billion people in the world. Sleep is a basic part of a good life. It should not be reserved for people who can afford a premium mattress, a stack of gadgets, or another subscription.</p>
+            <p>HoneySleep makes practical sleep technology for ordinary bedrooms and real budgets. The goal is simple: help more people sleep well without turning bedtime into a project.</p>
+            <p>Good sleep is worth building for. It should also be within reach.</p>
           </div>
         </div>
       </section>
@@ -57,9 +52,11 @@
         <div class="about-story__inner about-shell">
           <h2 id="founder-title">Tony kept waking up tired.</h2>
           <div class="about-story__copy">
-            <p>Tony started HoneySleep after too many mornings that felt the same. He had spent enough time in bed, but he did not feel rested.</p>
-            <p>He tried the usual gadgets, apps, and routines. The systems that seemed capable were expensive and often came with monthly fees. The affordable ones mostly produced more data and another screen to check.</p>
-            <p>Tony wanted something different: sleep technology people could afford, which handled more of the night without turning sleep into a project. That became the reason for HoneySleep.</p>
+            <p>Tony (CEO of HoneySleep) was a robot product manager, and for years he woke up tired. He could spend a full night in bed and still start the day feeling as if he had missed the part that mattered.</p>
+            <p>During a stay in Silicon Valley, Tony finally slept deeply. The next afternoon, he sat by the lake in Foster City, unhurried for once, and noticed how different a rested body made the whole day feel.</p>
+            <p>That afternoon changed the direction of his work. Designing robots had been meaningful, but building products that improve everyday life felt more useful. He decided to work on sleep.</p>
+            <p>Tony had already tried the usual gadgets, apps, and routines. The systems that genuinely helped were expensive, often with a monthly fee attached. He wanted to use more than a decade of product development experience to make something good enough to matter and affordable enough to live with.</p>
+            <p>That became HoneySleep: thoughtful sleep products that do their job quietly and fit into real lives.</p>
           </div>
         </div>
       </section>
@@ -69,9 +66,8 @@
           <div class="about-culture__statement">
             <h2 id="culture-title">Good sleep within reach. Technology without intrusion.</h2>
           </div>
-          <!-- Founder verification required before public launch: confirm this provisional team description. -->
-          <p class="about-culture__intro">HoneySleep is specialized in Sleep Technology. The team works across research, design, engineering, and the day-to-day work of building the company.</p>
-          <p class="about-culture__explanation">It is the standard behind how we work and make decisions: bring good sleep within reach, while keeping technology from taking more attention than it gives back.</p>
+          <p class="about-culture__intro">We make sleep technology that earns its place in the bedroom. It should help without asking you to manage it.</p>
+          <p class="about-culture__explanation">That standard guides every decision: good sleep within reach, technology without intrusion. The best system is one you can afford, trust, and forget about until morning.</p>
         </div>
       </section>
     </main>
@@ -98,6 +94,7 @@
         <div class="footer__inner">
           <div class="footer__brand">
             <p class="footer__slogan">Your Sleep Is Our<br />Top Priority</p>
+            <p class="footer__copyright">@2026 HoneySleep Technology Corp., Ltd.</p>
           </div>
           <nav class="footer__cols" aria-label="Footer navigation">
             <div class="footer__col">
@@ -112,7 +109,6 @@
               <h3 class="footer__heading">Support</h3>
               <ul class="footer__links">
                 <li><a href="./support.html#contact">Speak to a specialist</a></li>
-                <li><span class="footer__link--disabled" aria-disabled="true">Member login — coming soon</span></li>
               </ul>
             </div>
             <div class="footer__col">

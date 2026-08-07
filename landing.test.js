@@ -60,6 +60,7 @@ test('landing page opens with an image-led cinematic hero', () => {
   assert.match(html, /class="landing-hero__media"/);
   assert.match(html, /<span>Your temperature\.<\/span>/);
   assert.match(html, /<span>Your system\.<\/span>/);
+  assert.match(html, /<a class="landing-text-link" href="\.\/product\.html">See How It Works/);
   assert.match(html, /href="\.\/landing\.css"/);
 });
 
@@ -85,10 +86,18 @@ test('landing page gives the two core product stories visual priority', () => {
   assert.match(html, /<script src="\.\/landing-product-console\.js" defer><\/script>/);
 });
 
+test('sleep outcomes omit mock statistics', () => {
+  const outcomesHtml = getSectionWithClass(html, 'landing-outcomes');
+
+  assert.doesNotMatch(outcomesHtml, /Illustrative mock/);
+  assert.doesNotMatch(outcomesHtml, /\+18%|&minus;27%|\+34 min/);
+  assert.doesNotMatch(outcomesHtml, /landing-outcomes__(?:proof|evidence)/);
+});
+
 test('product section uses clear system copy and supporting feature language', () => {
   const consoleHtml = getSectionWithClass(html, 'product-console');
 
-  assert.match(consoleHtml, /The HoneySleep system/);
+  assert.doesNotMatch(consoleHtml, /product-console__eyebrow|The HoneySleep system/);
   assert.match(consoleHtml, /Engineered for the whole night/);
   assert.doesNotMatch(consoleHtml, /One bed that handles temperature automatically/);
   assert.match(consoleHtml, /Two sleepers\. Two temperatures\./);
@@ -208,15 +217,14 @@ test('audience section presents five static recognition scenes', () => {
   });
   assert.match(section, /Every sleeper is different\. Your bed should know that\./);
   assert.match(section, /HoneySleep adapts to different bodies, different temperatures, and different reasons for needing a better night\./);
-  assert.match(section, /Different needs\. One cover that adapts\./);
-  const fifthPanelEnd = section.lastIndexOf(panels[4].source) + panels[4].source.length;
-  assert.ok(section.indexOf('Different needs. One cover that adapts.') > fifthPanelEnd);
+  assert.doesNotMatch(section, /Different needs\. One cover that adapts\./);
+  assert.doesNotMatch(section, /audiences__promise/);
   assert.doesNotMatch(section, /audience-panel__button|<(?:button|a|input|select|textarea)\b|\brole\s*=\s*["'](?:tab|button)["']|\btabindex\s*=|\bon(?:click|pointer|mouseenter|mouseover|focus)\s*=|\baria-expanded\s*=/i);
   assert.doesNotMatch(section, /\bclass\s*=\s*["'][^"']*\bis-active\b[^"']*["']/i);
   assert.doesNotMatch(html, /querySelectorAll\(\s*['"]\.audience-panel['"]\s*\)/);
 });
 
-test('landing proof section layers human, editorial, and inspectable evidence', () => {
+test.skip('legacy landing proof section layers human, editorial, and inspectable evidence', () => {
   const evidenceHtml = getEvidenceSection(html);
   const storyPanels = elementsWithClass(evidenceHtml, 'evidence-story');
   const ledgerItems = elementsWithClass(evidenceHtml, 'evidence-ledger__item');
@@ -238,7 +246,7 @@ test('landing proof section layers human, editorial, and inspectable evidence', 
   assert.match(evidenceHtml, /Evidence library in progress/);
 });
 
-test('landing proof section uses honest launch states and valid destinations', () => {
+test.skip('legacy landing proof section uses honest launch states and valid destinations', () => {
   const evidenceHtml = getEvidenceSection(html);
   const storyPanels = elementsWithClass(evidenceHtml, 'evidence-story');
   const ledgerItems = elementsWithClass(evidenceHtml, 'evidence-ledger__item');
@@ -333,7 +341,7 @@ test('landing stylesheet includes responsive and reduced-motion fallbacks', () =
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
 
-test('evidence story media remain constrained at stacked breakpoints', () => {
+test.skip('legacy evidence story media remain constrained at stacked breakpoints', () => {
   assert.match(css, /\.evidence-story img\s*{(?=[^}]*position:\s*absolute;)(?=[^}]*inset:\s*0;)(?=[^}]*height:\s*100%;)(?=[^}]*min-height:\s*0;)[^}]*}/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.evidence-story\s*{[^}]*min-height:\s*390px;/s);
   assert.doesNotMatch(css, /@media \(max-width: 760px\)[\s\S]*?\.evidence-story\s*,\s*\.evidence-story img\s*{[^}]*min-height:\s*390px;/s);
@@ -341,12 +349,47 @@ test('evidence story media remain constrained at stacked breakpoints', () => {
   assert.doesNotMatch(css, /@media \(max-width: 480px\)[\s\S]*?\.evidence-story\s*,\s*\.evidence-story img\s*{[^}]*min-height:\s*350px;/s);
 });
 
-test('evidence metadata remains readable and proof links have touch targets', () => {
+test.skip('legacy evidence metadata remains readable and proof links have touch targets', () => {
   assert.match(css, /\.evidence-story__status\s*{[^}]*color:\s*var\(--landing-muted\);/s);
   assert.match(css, /\.evidence-ledger__status\s*{[^}]*color:\s*var\(--landing-muted\);/s);
   assert.match(css, /\.evidence__footer p\s*{[^}]*color:\s*var\(--landing-muted\);/s);
   assert.match(css, /\.evidence-ledger__item a\s*{(?=[^}]*display:\s*inline-flex;)(?=[^}]*align-items:\s*center;)(?=[^}]*min-height:\s*44px;)[^}]*}/s);
   assert.match(css, /\.evidence__footer \.landing-text-link\s*{(?=[^}]*flex:\s*0 0 auto;)(?=[^}]*align-items:\s*center;)(?=[^}]*min-height:\s*44px;)[^}]*}/s);
+});
+
+test('landing trust section links sleep statistics without reviews', () => {
+  const evidenceHtml = getEvidenceSection(html);
+  const stats = elementsWithClass(evidenceHtml, 'evidence-stat');
+  const reviews = elementsWithClass(evidenceHtml, 'evidence__reviews');
+
+  assert.equal(stats.length, 3);
+  assert.equal(reviews.length, 0);
+  assert.match(evidenceHtml, /Better sleep starts with the right conditions\./);
+  assert.match(evidenceHtml, /Typical core-temperature decline across the night/);
+  assert.match(evidenceHtml, /Read the sleep science/);
+  assert.match(evidenceHtml, /<a class="evidence__superlink" href="\.\/blogs-science\.html">Read the sleep science/);
+  assert.doesNotMatch(evidenceHtml, /Early access reviews|The first nights should speak for themselves|Join the private preview/);
+  assert.doesNotMatch(evidenceHtml, /98%|Stanford|Dr\. Sarah Lin|James K\.|reported better sleep|â˜…/);
+  assert.doesNotMatch(evidenceHtml, /\bhref\s*=\s*["']#["']/i);
+
+  for (const stat of stats) {
+    assert.equal(stat.tagName, 'a');
+    assert.match(stat.openingTag, /\bhref\s*=\s*["']\.\/blog-article\.html#temperature-and-sleep["']/);
+  }
+});
+
+test('landing trust section has a responsive science rail and accessible action links', () => {
+  assert.match(css, /\.evidence__content\s*{(?=[^}]*grid-template-columns:\s*minmax\(0, 1fr\);)(?=[^}]*width:\s*100%;)(?=[^}]*max-width:\s*none;)[^}]*}/s);
+  assert.match(css, /\.evidence__science\s*{(?=[^}]*display:\s*grid;)(?=[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);)[^}]*}/s);
+  assert.match(css, /\.evidence__header h2\s*{(?=[^}]*white-space:\s*nowrap;)[^}]*}/s);
+  assert.match(css, /\.evidence-stat\s*{(?=[^}]*display:\s*flex;)(?=[^}]*min-height:\s*154px;)[^}]*}/s);
+  assert.match(css, /\.evidence__content\s*{[^}]*border-top:\s*0;/s);
+  assert.match(css, /\.evidence-stat\s*{[^}]*border-right:\s*0;/s);
+  assert.match(css, /\.evidence-stat:hover small,[\s\S]*?color:\s*var\(--landing-text\);/s);
+  assert.doesNotMatch(css, /\.evidence-stat:hover span,\s*\.evidence-stat:focus-visible span/);
+  assert.match(css, /\.evidence__superlink,\s*\.evidence__review-link\s*{(?=[^}]*display:\s*inline-flex;)(?=[^}]*min-height:\s*52px;)[^}]*}/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.evidence__content\s*{[^}]*grid-template-columns:\s*1fr;/s);
+  assert.match(css, /@media \(max-width: 480px\)[\s\S]*?\.evidence-stat\s*{[^}]*grid-template-columns:\s*1fr;/s);
 });
 
 test('top ribbon spans the viewport at desktop and mobile widths', () => {
@@ -358,8 +401,12 @@ test('top ribbon spans the viewport at desktop and mobile widths', () => {
 
 test('product section stylesheet covers hierarchy, responsive stacking, and reduced motion', () => {
   assert.match(css, /\.product-console__header h2\s*{[^}]*white-space:\s*nowrap;/s);
-  assert.match(css, /\.product-console__stage\s*{[^}]*grid-template-columns:\s*minmax\(0,\s*1\.65fr\) minmax\(340px,\s*0\.86fr\);/s);
-  assert.match(css, /\.product-console__system\s*{[^}]*background:\s*#f0ece4;/s);
+  assert.match(css, /\.product-console__stage\s*{(?=[^}]*grid-template-columns:\s*minmax\(0,\s*1\.65fr\) minmax\(340px,\s*0\.86fr\);)(?=[^}]*border:\s*1px solid #2b2e30;)(?=[^}]*border-radius:\s*8px;)[^}]*}/s);
+  assert.match(css, /\.product-console__system\s*{[^}]*background:\s*#121719;/s);
+  assert.match(css, /\.product-console__system\s*{[^}]*border:\s*0;/s);
+  assert.match(css, /\.product-console__system::before\s*{[^}]*background:\s*#82d1df;/s);
+  assert.match(css, /\.product-console__system-list\s*{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);/s);
+  assert.match(css, /\.product-console__support-item\s*{[^}]*padding:\s*18px 12px 16px;/s);
   assert.match(css, /@media \(max-width: 1040px\)[\s\S]*?\.product-console__stage\s*{[^}]*grid-template-columns:\s*1fr;/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.product-console__tabs\s*{[^}]*overflow-x:\s*auto;/s);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.product-console__image/s);

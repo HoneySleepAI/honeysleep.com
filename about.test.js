@@ -21,30 +21,29 @@ test('about page uses a dedicated editorial surface', () => {
   assert.doesNotMatch(html, /style=/);
 });
 
-test('company overview leads with the approved mission', () => {
-  assert.match(html, /<h1 id="about-title">Sleep should ask less of you\.<\/h1>/);
-  assert.match(html, /HoneySleep exists because the bedroom has become crowded with things that ask for attention\./);
-  assert.match(html, /Our mission is to make genuinely good sleep easier to afford/);
-  assert.match(html, /complete sleep system that lets the phone stay outside the bedroom/);
-  assert.match(html, /The room should know enough to help and be quiet enough to leave you alone\./);
+test('brand premise leads with affordable good sleep', () => {
+  assert.match(html, /<h1 id="about-title">Good sleep should be affordable\.<\/h1>/);
+  assert.match(html, /Sleep is a basic part of a good life\./);
+  assert.match(html, /ordinary bedrooms and real budgets/);
+  assert.match(html, /without turning bedtime into a project/);
   assert.doesNotMatch(main, /about-eyebrow|about-kicker|About HoneySleep<\/p>/);
 });
 
 test('founder story is specific, human, and text-only', () => {
   assert.match(html, /<h2 id="founder-title">Tony kept waking up tired\.<\/h2>/);
-  assert.match(html, /Tony Zhao started HoneySleep after too many mornings that felt the same\./);
-  assert.match(html, /expensive and often came with monthly fees/);
-  assert.match(html, /without turning sleep into a project/);
+  assert.match(html, /Tony Zhao was a robot product manager/);
+  assert.match(html, /Silicon Valley/);
+  assert.match(html, /Foster City/);
+  assert.match(html, /more than a decade of product development experience/);
+  assert.match(html, /thoughtful sleep products that do their job quietly/);
   assert.doesNotMatch(main, /about-founder__media|about-founder__caption|user-hot\.png/);
 });
 
-test('team and culture close the narrative with one core value', () => {
-  assert.match(html, /HoneySleep is still a small, founder-led company\./);
-  assert.match(html, /research, design, engineering, and the day-to-day work of building the company/);
-  assert.match(html, /Founder verification required before public launch/);
+test('culture closes the narrative with one core value', () => {
   assert.match(html, /<h2 id="culture-title">Good sleep within reach\. Technology without intrusion\.<\/h2>/);
   assert.doesNotMatch(main, /好眠可及，科技无扰/);
-  assert.match(html, /keeping technology from taking more attention than it gives back/);
+  assert.match(html, /earns its place in the bedroom/);
+  assert.match(html, /afford, trust, and forget about until morning/);
   assert.equal((main.match(/<h2\b/g) || []).length, 2);
 });
 
@@ -65,10 +64,14 @@ test('old product positioning and visible section labels are removed', () => {
 });
 
 test('navigation and the shared pre-footer waitlist retain accessible behavior', () => {
-  assert.match(html, /class="about-nav-toggle"/);
-  assert.match(html, /aria-controls="about-navigation"/);
-  assert.match(html, /id="about-navigation"/);
+  assert.match(html, /<header class="top-ribbon"/);
+  assert.match(html, /class="support-nav-toggle"/);
+  assert.match(html, /data-ribbon-nav-toggle/);
+  assert.match(html, /aria-controls="aboutGlobalNav"/);
+  assert.match(html, /id="aboutGlobalNav"/);
   assert.match(html, /aria-expanded="false"/);
+  assert.match(html, /src="\.\/top-ribbon\.js" defer/);
+  assert.match(html, /src="\.\/ribbon-nav\.js" defer/);
   assert.equal((html.match(/data-about-waitlist/g) || []).length, 1);
   assert.equal((html.match(/data-about-success/g) || []).length, 1);
   assert.equal((html.match(/data-about-error/g) || []).length, 1);
@@ -78,14 +81,13 @@ test('navigation and the shared pre-footer waitlist retain accessible behavior',
   assert.match(html, /<section class="site-waitlist" id="waitlistFooter"/);
   assert.doesNotMatch(html.match(/<footer class="about-footer[\s\S]*?<\/footer>/)?.[0] || '', /waitlist/);
   assert.doesNotMatch(html, /fetch\("\/api\/waitlist"/);
-  assert.match(js, /Escape/);
   assert.match(js, /document\.querySelectorAll\('\[data-about-waitlist\]'\)\.forEach/);
   assert.match(js, /fetch\('\/api\/waitlist'/);
   assert.match(js, /source:\s*'About'/);
 });
 
 test('metadata, links, and semantics support the company story', () => {
-  assert.match(html, /Meet HoneySleep, read Tony Zhao's founder story, and learn the mission and culture behind a quieter, more accessible way to sleep\./);
+  assert.match(html, /Meet HoneySleep and read Tony Zhao's founder story: why good sleep should be affordable, private, and easy to live with\./);
   assert.match(html, /<section class="about-hero" aria-labelledby="about-title">/);
   assert.match(html, /<section class="about-story" aria-labelledby="founder-title">/);
   assert.match(html, /<section class="about-culture" aria-labelledby="culture-title">/);
@@ -103,7 +105,7 @@ test('responsive styling supports the editorial layout and reduced motion', () =
   assert.match(css, /\.about-story__inner\s*\{[\s\S]*?grid-template-columns:/);
   assert.doesNotMatch(css, /border-block:/);
   assert.match(css, /@media \(max-width: 760px\)/);
-  assert.match(css, /\.about-navigation\.is-open/);
+  assert.match(sharedCss, /body\.about-page \.nav-links\.is-open/);
   assert.match(css, /overflow-wrap:\s*anywhere/);
   assert.match(css, /text-wrap:\s*(?:balance|pretty)/);
   assert.match(css, /prefers-reduced-motion: reduce/);

@@ -129,17 +129,11 @@
   const success = document.querySelector('[data-product-waitlist-success]');
 
   if (form && status && success) {
-    const steps = [...form.querySelectorAll('[data-waitlist-step]')];
-    const indicators = [...form.querySelectorAll('[data-waitlist-indicator]')];
     const errors = new Map([...form.querySelectorAll('[data-field-error]')].map((node) => [node.dataset.fieldError, node]));
     const fieldNames = [
       ['mattressSize', 'Choose a mattress size.'],
-      ['sleepProblem', 'Choose at least one thing you would like to improve.'],
-      ['purchaseTiming', 'Choose a purchase timeframe.'],
       ['email', 'Please enter a valid email address.'],
     ];
-    let currentStep = 0;
-
     const controlsFor = (name) => [...form.elements].filter((control) => control.name === name);
     const valuesFor = (name) => controlsFor(name)
       .filter((control) => control.checked || (control.type !== 'checkbox' && control.type !== 'radio' && control.value))
@@ -160,13 +154,8 @@
       const value = valueFor(name);
       const valid = name === 'email'
         ? Boolean(controls[0]?.validity.valid && value)
-        : name === 'sleepProblem'
-          ? value.length >= 1 && value.length <= 3
-          : Boolean(value);
-      const errorMessage = name === 'sleepProblem' && value.length > 3
-        ? 'Choose up to three.'
-        : message;
-      setError(name, valid ? '' : errorMessage);
+        : Boolean(value);
+      setError(name, valid ? '' : message);
       return valid;
     };
     const validateNames = (names) => {
@@ -179,45 +168,12 @@
       }
       return true;
     };
-    const showStep = (index, { focus = true } = {}) => {
-      currentStep = index;
-      steps.forEach((step, stepIndex) => { step.hidden = stepIndex !== index; });
-      indicators.forEach((indicator, stepIndex) => {
-        if (stepIndex === index) indicator.setAttribute('aria-current', 'step');
-        else indicator.removeAttribute('aria-current');
-      });
-      if (focus) steps[index]?.querySelector('input, select, button')?.focus();
-    };
-
     form.classList.add('is-enhanced');
-    showStep(0, { focus: false });
-
-    controlsFor('sleepProblem').forEach((control) => {
-      control.addEventListener('change', () => {
-        const selected = valuesFor('sleepProblem');
-        if (selected.length > 3) {
-          control.checked = false;
-          setError('sleepProblem', 'Choose up to three.');
-        } else if (selected.length) {
-          setError('sleepProblem');
-        }
-      });
-    });
-
-    form.querySelector('[data-waitlist-next]')?.addEventListener('click', () => {
-      if (!validateNames(['mattressSize', 'sleepProblem'])) return;
-      trackProductEvent('product_waitlist_step_1_completed');
-      showStep(1);
-    });
-    form.querySelector('[data-waitlist-back]')?.addEventListener('click', () => showStep(0));
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (currentStep !== 1) {
-        if (validateNames(['mattressSize', 'sleepProblem'])) showStep(1);
-        return;
-      }
-      if (!validateNames(['purchaseTiming', 'email'])) return;
+      if (!validateNames(['mattressSize', 'email'])) return;
+      trackProductEvent('product_waitlist_form_validated');
       const submitButton = form.querySelector('button[type="submit"]');
       status.textContent = 'Adding you to the private preview...';
       status.classList.remove('is-error');
@@ -233,8 +189,6 @@
             email: valueFor('email'),
             source: 'Product',
             mattressSize: valueFor('mattressSize'),
-            sleepProblem: valueFor('sleepProblem'),
-            purchaseTiming: valueFor('purchaseTiming'),
           }),
         });
         const result = await response.json().catch(() => ({}));

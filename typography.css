@@ -17,14 +17,9 @@
 .landing-hero h1,
 .product-evaluator__heading h1,
 .about-hero h1,
-.blog-hero h1,
 .support-workspace__intro h1,
 .page-shell h1 {
   font-size: var(--type-page-title);
-}
-
-.blog-article__header h1 {
-  font-size: var(--type-article-title);
 }
 
 .support-guide-header h1 {
@@ -43,7 +38,6 @@
 .product-waitlist-section__heading h2,
 .about-story h2,
 .about-culture h2,
-.blog-section__header h2,
 .site-waitlist__copy h2 {
   font-size: var(--type-section-title);
 }
@@ -52,7 +46,6 @@
 .product-console__system h3,
 .product-explorer__panel > h3,
 .product-feature-evaluator__content h3,
-.blog-lead__copy h2,
 .blog-newsletter h2 {
   font-size: var(--type-feature-title);
 }
@@ -63,20 +56,16 @@
 .support-routes h2,
 .support-human h2,
 .support-guide-section h2,
-.blog-article__body h2,
 .product-waitlist-success h3 {
   font-size: var(--type-subsection-title);
 }
 
 .night-story__moment h3,
 .audience-panel__title,
-.audiences__promise h3,
 .evidence-ledger__item h3,
 .product-outcomes__outcome h3,
 .product-setup__step h3,
 .support-guide-step h3,
-.blog-topic-link h3,
-.blog-story__copy h3,
 .blog-article__body h3 {
   font-size: var(--type-card-title);
 }
@@ -90,7 +79,6 @@
 .product-hub-compare__heading > p:last-child,
 .product-faq__heading > p:last-child,
 .product-waitlist-section__heading > p:last-child,
-.blog-hero__intro,
 .support-workspace__intro > p:last-child,
 .support-guide-header > p,
 .site-waitlist__copy > p {
@@ -102,10 +90,6 @@
 .about-story__copy p:first-child,
 .about-culture__intro,
 .about-culture__explanation,
-.blog-lead__copy p,
-.blog-article__body,
-.blog-article__body p,
-.blog-article__body li,
 .support-guide-section > p,
 .support-guide-list li {
   font-size: var(--type-body);
@@ -120,8 +104,6 @@
 .product-outcomes__outcome p,
 .product-feature-evaluator__content > p,
 .product-setup__step p,
-.blog-section__aside,
-.blog-story__copy > p:not(.blog-meta),
 .support-assistant__intro > p,
 .support-routes__header p,
 .support-human p:last-child,
@@ -138,9 +120,6 @@
 .evidence__eyebrow,
 .evidence-story__label,
 .product-kicker,
-.blog-eyebrow,
-.blog-topic,
-.blog-status,
 .support-kicker,
 .support-guide-kicker,
 .support-assistant__eyebrow,
@@ -149,16 +128,9 @@
   font-size: var(--type-label);
 }
 
-.blog-meta,
-.blog-article__breadcrumb {
-  font-size: var(--type-meta);
-}
-
 .nav-link,
 .about-navigation a,
-.blog-navigation a,
-.footer__links a,
-.footer__link--disabled {
+.footer__links a {
   font-size: var(--type-small);
 }
 

@@ -40,7 +40,7 @@ test('product evaluator opens with the preserved explorer and no standalone hero
   assert.match(html, /<h1 id="product-headline">Your whole night, in one system\.<\/h1>/);
   assert.match(html, /data-product-explorer/);
   assert.equal((html.match(/data-explorer-hotspot=/g) || []).length, 5);
-  assert.match(html, /src="\.\/images\/product-angle-perspective\.png"/);
+  assert.match(html, /src="\.\/images\/ren\.png"/);
   assert.ok(
     indexOfOrFail(html, 'id="product-overview"') < indexOfOrFail(html, 'id="product-comparison"'),
     'product overview must precede the category comparison'
@@ -89,55 +89,33 @@ test('category comparison is qualified and category-level', () => {
       .map(([, cell]) => cell.trim().replace(/\s+/g, ' '))
   );
 
-  assert.match(comparison, /<caption(?:\s[^>]*)?>HoneySleep compared with a typical single-purpose sleep product\.<\/caption>/);
+  assert.match(comparison, /<caption(?:\s[^>]*)?>HoneySleep compared with Eight Sleep's publicly described system\.<\/caption>/);
   assert.deepEqual(rows, [
-    ['Capability', 'Typical single-purpose product', 'HoneySleep'],
-    ['Dual-side climate', 'Rarely', 'Included'],
-    ['Automatic overnight adjustment', 'Varies', 'Included'],
-    ['Local core processing', 'Not typical', 'On device by default'],
-    ['Integrated sleep sound', 'Separate device', 'Built into cover'],
-    ['Bedside controls', 'Often app-based', 'Included'],
-    ['Subscription for core use', 'Varies', 'No'],
+    ['Capability', 'Eight Sleep', 'HoneySleep'],
+    ['Dual-side climate', 'Included', 'Included'],
+    ['Automatic overnight adjustment', 'Included', 'Included'],
+    ['Local core processing', 'No', 'Local processing by default'],
+    ['In-cover sound system', 'Not Available', 'Included'],
+    ['Bedside controls', 'Available', 'Included'],
+    ['Subscription for core use', 'Membership required', 'No'],
+    ['Sleep insights', 'In app', 'Bedside companion'],
+    ['Setup without a phone', 'App required', 'No app'],
+    ['Mite cleaning', 'Not Available', 'Scheduled heat cycle'],
   ]);
-  assert.match(comparison, /Typical products vary; this table summarizes common category patterns\./);
-  assert.match(comparison, />Varies<|>Rarely<|>Not typical</);
-  assert.doesNotMatch(comparison, /Eight Sleep|ChiliSleep|Sleep Number/);
+  assert.match(comparison, /Eight Sleep capabilities and membership terms vary by model and may change; confirm current details with the manufacturer\./);
+  assert.match(comparison, /Eight Sleep/);
   assert.doesNotMatch(comparison, /See which parts of the night HoneySleep handles in one place\./);
   assert.match(css, /\.product-category-comparison__heading h2\s*\{[^}]*max-width:\s*none;[^}]*white-space:\s*nowrap;/s);
   assert.match(css, /@media \(max-width:\s*720px\)[\s\S]*?\.product-category-comparison__heading h2\s*\{[^}]*white-space:\s*normal;/s);
 });
 
-test('sleep outcomes bridge comparison to features with qualified benefit copy', () => {
+test('product page leaves sleep outcomes to the landing page', () => {
   const comparisonStart = indexOfOrFail(html, 'id="product-comparison"');
-  const outcomesStart = indexOfOrFail(html, 'id="product-outcomes"', comparisonStart);
-  const featuresStart = indexOfOrFail(html, 'id="product-features"', outcomesStart);
-  const outcomes = html.slice(outcomesStart, featuresStart);
+  const featuresStart = indexOfOrFail(html, 'id="product-features"', comparisonStart);
 
-  assert.ok(comparisonStart < outcomesStart && outcomesStart < featuresStart);
-  assert.match(outcomes, /<p class="product-kicker">Sleep outcomes<\/p>/);
-  assert.match(outcomes, /<h2 id="product-outcomes-heading">Sleep deeper\. Wake more restored\.<\/h2>/);
-  assert.match(outcomes, /Temperature shifts do more than make you uncomfortable\./);
-  assert.deepEqual(
-    [...outcomes.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, heading]) => heading),
-    [
-      'Fall asleep without fighting the heat.',
-      'Protect the deepest part of your night.',
-      'Stay asleep through hot-and-cold swings.',
-      'Wake ready for the day.',
-    ],
-  );
-  assert.match(outcomes, /N3 slow-wave sleep/);
-  assert.match(outcomes, /Automatic adjustments hold your side in a comfortable range/);
-  assert.doesNotMatch(outcomes, /The difference you can feel|Settle faster\.|Wake less\./);
-  assert.doesNotMatch(outcomes, /Less time trying to get comfortable/);
-  assert.match(outcomes, /product-outcomes__proof-group/);
-  assert.match(outcomes, /Why temperature matters/);
-  assert.match(outcomes, /Product verification/);
-  assert.doesNotMatch(outcomes, /clinically proven|guaranteed|increases deep sleep|will improve/i);
-  assert.equal((outcomes.match(/href="\.\/blog-article\.html#temperature-and-sleep"/g) || []).length, 4);
-  assert.match(outcomes, /class="product-outcomes__cta"[^>]*>See the sleep science/);
-  assert.match(outcomes, /href="\.\/blogs-science\.html#noise-verification"/);
-  assert.match(outcomes, /href="\.\/blogs-science\.html#mite-verification"/);
+  assert.ok(comparisonStart < featuresStart);
+  assert.doesNotMatch(html, /\bproduct-outcomes\b/);
+  assert.doesNotMatch(css, /\bproduct-outcomes\b/);
 });
 
 test('every product performance figure links to its journal context', () => {
@@ -152,14 +130,8 @@ test('every product performance figure links to its journal context', () => {
   assert.match(html, />Up to 97% pre-release mite-removal figure<\/a>/);
 });
 
-test('sleep outcomes use an open responsive grid with stable evidence links', () => {
-  assert.match(css, /\.product-outcomes\s*\{[^}]*scroll-margin-top:\s*calc\(/s);
-  assert.match(css, /\.product-outcomes__outcomes\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/s);
-  assert.match(css, /\.product-outcomes__proof\s*\{[^}]*grid-template-columns:\s*3fr\s+2fr;/s);
-  assert.match(css, /\.product-outcomes__outcome\s*\{[^}]*grid-template-columns:\s*46px\s+minmax\(0,\s*1fr\);/s);
-  assert.doesNotMatch(css, /\.product-outcomes__summary/);
+test('product evidence links retain a visible keyboard focus state', () => {
   assert.match(css, /\.product-evidence-link:focus-visible\s*\{[^}]*outline:/s);
-  assert.match(css, /@media \(max-width:\s*720px\)[\s\S]*?\.product-outcomes__outcomes,[\s\S]*?\.product-outcomes__proof\s*\{[^}]*grid-template-columns:\s*1fr;/s);
 });
 
 test('system section explains exactly three physical parts', () => {
@@ -210,7 +182,7 @@ test('seven feature groups stay readable in semantic order', () => {
     ['#feature-climate', '01', 'Dual-side climate'],
     ['#feature-local', '02', 'Local intelligence'],
     ['#feature-quiet', '03', 'Quiet hub'],
-    ['#feature-sound', '04', 'Integrated sound'],
+    ['#feature-sound', '04', 'In-cover sound system'],
     ['#feature-companion', '05', 'Sleep companion'],
     ['#feature-hygiene', '06', 'Hygiene cycle'],
     ['#feature-comfort', '07', 'Comfort and care'],
@@ -318,7 +290,7 @@ test('primary feature panels use one evidence schema', () => {
 });
 
 test('feature media is local and remote placeholder photography is gone', () => {
-  const expectedImages = ['prod_dualtemp.png', 'hub-rendering.png', '30dB.png', 'feature-sound.jpg', 'bedside-screen.png', 'mite-free-v2.png', 'product-angle-top.png'];
+  const expectedImages = ['prod_dualtemp.png', 'hub-rendering.png', '30dB.png', 'sound_dark.png', 'bedside-screen.png', 'mite-free-v2.png', 'product-angle-top.png'];
   const featureStart = indexOfOrFail(html, 'id="product-features"');
   const featureEnd = indexOfOrFail(html, 'id="product-hub"', featureStart);
   const featureSection = html.slice(featureStart, featureEnd);
@@ -334,41 +306,40 @@ test('feature media is local and remote placeholder photography is gone', () => 
   assert.doesNotMatch(html, /under development|PLANNED/i);
 });
 
-test('hub comparison uses the supplied panels with confirmed system details', () => {
+test('hub detail explains edge AI and local system benefits', () => {
   const hubStart = indexOfOrFail(html, '<section class="product-hub-compare"');
   const hub = html.slice(hubStart, indexOfOrFail(html, 'id="product-compatibility"', hubStart));
   assert.match(hub, /<section class="product-hub-compare" id="product-hub"/);
   assert.match(hub, /<header class="product-section-heading product-hub-compare__heading" data-reveal>/);
-  assert.match(hub, /<p class="product-kicker">Hardware comparison<\/p>/);
-  assert.match(hub, /<h2 id="product-hub-heading">Inside the hub\.<\/h2>/);
-  assert.match(hub, /HoneySleep keeps core sleep processing close to the bed and connects the cover, hub, and bedside companion as one system\./);
-  assert.match(hub, /<div class="product-hub-compare__images" data-reveal>/);
-  assert.equal((hub.match(/data-hub-image-slot=/g) || []).length, 2);
-  assert.match(hub, /src="\.\/images\/hub-panel-ordinary\.png"[^>]*width="1127"[^>]*height="1396"[^>]*loading="lazy"[^>]*decoding="async"/);
+  assert.match(hub, /<p class="product-kicker">Edge AI<\/p>/);
+  assert.match(hub, /<h2 id="product-hub-heading">The intelligence stays beside the bed\.<\/h2>/);
+  assert.match(hub, /Sleep staging and dynamic temperature decisions run on the hub under your bed, not in a data center\./);
+  assert.match(hub, /<div class="product-hub-compare__images product-hub-compare__images--single" data-reveal>/);
+  assert.equal((hub.match(/data-hub-image-slot=/g) || []).length, 1);
+  assert.doesNotMatch(hub, /hub-panel-ordinary\.png|Ordinary hub chip panel|data-hub-image-slot="ordinary"/);
   assert.match(hub, /src="\.\/images\/hub-panel-honeysleep\.png"[^>]*width="1122"[^>]*height="1402"[^>]*loading="lazy"[^>]*decoding="async"/);
-  assert.match(hub, /<figcaption>Ordinary hub chip panel<\/figcaption>/);
   assert.match(hub, /<figcaption>HoneySleep hub chip panel<\/figcaption>/);
-  assert.ok(fs.existsSync(path.join(root, 'images', 'hub-panel-ordinary.png')));
   assert.ok(fs.existsSync(path.join(root, 'images', 'hub-panel-honeysleep.png')));
-  assert.equal((hub.match(/data-hub-comparison-row=/g) || []).length, 4);
+  assert.equal((hub.match(/data-hub-comparison-row=/g) || []).length, 5);
   assert.deepEqual(
     [...hub.matchAll(/data-hub-comparison-row="([^"]+)"[\s\S]*?<dt>([^<]+)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)]
       .map(([, key, label, value]) => [key, label, value.replace(/<[^>]+>/g, '').trim()]),
     [
-      ['processing', 'Processing architecture', 'Core sleep processing runs locally on the hub.'],
-      ['thermal', 'Thermal management', 'Four-fan airflow supports the 30 dB design target at 1 metre.'],
-      ['connectivity', 'Connectivity', 'Coordinates the cover and bedside companion as one system.'],
-      ['expansion', 'Expansion support', 'Reserved support for future pillow and blanket accessories.'],
+      ['staging', 'Sleep staging model', 'Runs on the bedside hub, so the model can respond within the room.'],
+      ['temperature', 'Dynamic temperature logic', 'AI adjustment decisions run locally as the night changes.'],
+      ['offline', 'Offline operation', 'Core sleep features continue without a cloud connection.'],
+      ['privacy', 'Privacy by default', 'Sleep data stays on the device unless you choose to share it.'],
+      ['subscription', 'Core use', 'No monthly subscription stands between you and the system.'],
     ]
   );
-  assert.doesNotMatch(hub, /faster|more powerful|superior|\b\d+\s*(?:GHz|GB|TOPS)\b/i);
+  assert.doesNotMatch(hub, /four-fan|30 dB|future pillow|expansion support/i);
 });
 
 test('interactive system explorer maps five features to the reference render', () => {
   assert.equal(packageJson.dependencies?.three, undefined);
   assert.match(html, /data-product-explorer/);
   assert.match(html, /src="\.\/product-explorer\.js"/);
-  assert.match(html, /src="\.\/images\/product-angle-perspective\.png"/);
+  assert.match(html, /src="\.\/images\/ren\.png"/);
   assert.doesNotMatch(html, /product-explorer__canvas/);
   assert.equal((html.match(/data-explorer-part=/g) || []).length, 0);
   assert.equal((html.match(/data-explorer-hotspot=/g) || []).length, 5);
@@ -424,9 +395,9 @@ test('mobile comparison does not require page-level horizontal scrolling', () =>
   const categoryLabels = [...comparison.matchAll(/<td\s+data-category="([^"]+)">/g)]
     .map(([, category]) => category);
 
-  assert.equal(categoryLabels.length, 12);
+  assert.equal(categoryLabels.length, 18);
   assert.deepEqual([...new Set(categoryLabels)], [
-    'Typical single-purpose product',
+    'Eight Sleep',
     'HoneySleep',
   ]);
 });
@@ -441,8 +412,6 @@ test('cinematic styling and decorative radial orbs are removed', () => {
 
 test('Chinese product headings use deliberate responsive line composition', () => {
   assert.match(css, /html\[lang="zh-CN"\] #product-headline,[\s\S]*?white-space:\s*nowrap;/);
-  assert.match(css, /html\[lang="zh-CN"\] #product-outcomes-heading/);
-  assert.match(css, /html\[lang="zh-CN"\] #product-outcomes-heading\s*\{[^}]*max-width:\s*11ch;[^}]*text-wrap:\s*balance;[^}]*white-space:\s*normal;/s);
   assert.match(css, /html\[lang="zh-CN"\] #product-features-heading/);
   assert.match(css, /html\[lang="zh-CN"\] #product-setup-heading/);
   assert.match(css, /html\[lang="zh-CN"\] \.product-faq__heading \.product-kicker\s*\{[^}]*display:\s*none;/s);
@@ -469,14 +438,19 @@ test('explorer keeps compact controls at phone breakpoint and fixed heading sizi
   assert.match(media960, /\.product-explorer__panel > h3\s*\{[^}]*font-size:\s*1\.55rem;/s);
 });
 
-test('compatibility and setup remove fit objections before the form', () => {
+test('simple setup presents the three installation steps without compatibility tabs', () => {
   const compatibilityStart = indexOfOrFail(html, 'id="product-compatibility"');
   const compatibilityEnd = indexOfOrFail(html, 'id="product-specs"', compatibilityStart);
   const compatibility = html.slice(compatibilityStart, compatibilityEnd);
 
-  assert.match(compatibility, /Queen, King, and California King/);
-  assert.match(compatibility, /8&ndash;16 inches/);
-  assert.match(compatibility, /most adjustable bases/);
+  assert.match(compatibility, /<h2 id="product-setup-heading">Simple setup\.<\/h2>/);
+  assert.match(compatibility, /Set up the complete system in three steps\./);
+  assert.doesNotMatch(compatibility, /product-compatibility__facts/);
+  assert.doesNotMatch(compatibility, /Mattress sizes|Mattress depth|Adjustable bases/);
+  assert.match(compatibility, /src="\.\/images\/setup\.png"[^>]*width="1402"[^>]*height="1122"/);
+  assert.match(compatibility, /HoneySleep bed cover, hub, and bedside companion shown in a bedroom setup/);
+  assert.ok(fs.existsSync(path.join(root, 'images', 'setup.png')));
+  assert.match(css, /\.product-setup__media\s*\{[^}]*aspect-ratio:\s*5\s*\/\s*4;/s);
   assert.equal((compatibility.match(/class="product-setup__step"/g) || []).length, 3);
   assert.deepEqual(
     [...compatibility.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, heading]) => heading),
@@ -512,28 +486,24 @@ test('FAQ contains purchase-stage questions without compatibility contradictions
   assert.match(faq, /Queen, King, and California King/);
 });
 
-test('qualified waitlist has two accessible steps and four data fields', () => {
+test('product waitlist asks only for mattress size and email', () => {
   const formStart = indexOfOrFail(html, '<form class="product-waitlist" id="product-waitlist-form" novalidate>');
   const formEnd = indexOfOrFail(html, '</form>', formStart);
   const form = html.slice(formStart, formEnd);
   const successEnd = indexOfOrFail(html, '</div>', formEnd) + '</div>'.length;
   const success = html.slice(formEnd, successEnd);
 
-  assert.equal((form.match(/data-waitlist-step=/g) || []).length, 2);
+  assert.equal((form.match(/<fieldset/g) || []).length, 1);
   assert.deepEqual(
     [...new Set([...form.matchAll(/\bname="([^"]+)"/g)].map(([, name]) => name))],
-    ['mattressSize', 'sleepProblem', 'purchaseTiming', 'email']
+    ['mattressSize', 'email']
   );
   assert.match(form, /value="california-king"/);
-  assert.match(form, /What would you like to improve\?/);
-  assert.match(form, /Choose up to 3\./);
-  assert.equal((form.match(/type="checkbox" name="sleepProblem"/g) || []).length, 5);
-  assert.match(form, /data-max-selections="3"/);
-  assert.match(form, /data-waitlist-next/);
-  assert.match(form, /data-waitlist-back/);
+  assert.match(form, /<legend>Join the private preview<\/legend>/);
+  assert.doesNotMatch(form, /sleepProblem|purchaseTiming|What would you like to improve\?|When are you considering HoneySleep\?/);
   assert.match(form, /No payment required\. Pricing is shared before ordering\./);
-  assert.equal((form.match(/data-field-error=/g) || []).length, 4);
-  assert.match(form, /<fieldset\s+data-waitlist-step="1"(?![^>]*\bhidden\b)[^>]*>/);
+  assert.equal((form.match(/data-field-error=/g) || []).length, 2);
+  assert.doesNotMatch(form, /<fieldset[^>]*\bhidden\b/);
   assert.match(success, /data-product-waitlist-success\s+hidden\s+tabindex="-1"/);
 });
 
@@ -577,18 +547,16 @@ test('legacy email-only waitlists stay separate from the qualified Product form'
 test('product controller has no cinematic runtime dependency', () => {
   assert.doesNotMatch(script, /gsap|ScrollTrigger|data-cinematic|setupCinematicScroll/);
   assert.match(script, /data-product-local-nav/);
-  assert.match(script, /data-waitlist-next/);
+  assert.doesNotMatch(script, /data-waitlist-next|data-waitlist-back|showStep|currentStep/);
   assert.match(script, /mattressSize/);
-  assert.match(script, /sleepProblem/);
-  assert.match(script, /purchaseTiming/);
+  assert.doesNotMatch(script, /sleepProblem|purchaseTiming/);
   assert.doesNotMatch(html, /gsap|ScrollTrigger|data-cinematic/);
 });
 
-test('product form submits qualification data and has inline recovery states', () => {
+test('product form submits reduced waitlist data and has inline recovery states', () => {
   assert.match(script, /source:\s*'Product'/);
   assert.match(script, /mattressSize/);
-  assert.match(script, /sleepProblem/);
-  assert.match(script, /purchaseTiming/);
+  assert.doesNotMatch(script, /sleepProblem|purchaseTiming/);
   assert.match(script, /data-field-error/);
   assert.match(script, /firstInvalid\.focus\(\)/);
   assert.match(script, /data-product-waitlist-success/);

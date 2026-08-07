@@ -26,6 +26,7 @@ test('all blog templates load the dedicated editorial assets', () => {
     assert.match(html, /href="\.\/blog\.css"/ , `${file} needs blog.css`);
     assert.match(html, /src="\.\/blog\.js" defer/ , `${file} needs blog.js`);
     assert.match(html, /<main id="blog-content"/ , `${file} needs a semantic main`);
+    assert.match(html, /DM\+Sans:ital,wght@0,600;1,600/, `${file} needs the canonical italic wordmark face`);
   }
 });
 
