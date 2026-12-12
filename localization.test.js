@@ -18,6 +18,8 @@ const publicPages = [
   'blog-article.html',
   'about.html',
   '404.html',
+  'privacy-policy.html',
+  'user-agreement.html',
 ];
 
 test('every public page loads the shared localization controller once', () => {
@@ -107,6 +109,7 @@ test('Chinese copy covers the functional support guide template', () => {
   assert.equal(translateValue('Set up in three steps', 'zh-CN'), '三步完成设置');
   assert.equal(translateValue('Email your order number', 'zh-CN'), '发送订单号');
   assert.equal(translateValue('HSA/FSA documentation', 'zh-CN'), 'HSA/FSA 报销文件');
+  assert.equal(translateValue('User Agreement', 'zh-CN'), '用户协议');
 });
 
 test('Chinese locale translates accessibility labels and image descriptions', () => {

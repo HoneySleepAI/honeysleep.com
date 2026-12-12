@@ -1,7 +1,10 @@
 (function initLocalization(globalScope) {
+  if (globalScope?.document?.documentElement.classList.contains('is-embedded')) return;
+
   const STORAGE_KEY = 'HoneySleep:locale';
 
   const ZH = {
+    'Home': '首页',
     'Product': '产品',
     'Product features': '\u4ea7\u54c1\u529f\u80fd',
     'Support': '支持',
@@ -133,6 +136,7 @@
     'Return Policy': '退货政策',
     'Warranty Policy': '保修政策',
     'Privacy Policy': '隐私政策',
+    'User Agreement': '用户协议',
     'HSA/FSA': 'HSA/FSA',
     'How can we help?': '\u6211\u4eec\u80fd\u5e2e\u4f60\u4ec0\u4e48\uff1f',
     'Search for a quick answer or ask our concierge.': '\u641c\u7d22\u5feb\u901f\u7b54\u6848\uff0c\u6216\u5411\u7761\u7720\u987e\u95ee\u63d0\u95ee\u3002',

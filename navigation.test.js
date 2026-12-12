@@ -20,6 +20,8 @@ const allRibbonPages = [
   'blogs-science.html',
   'blogs-health.html',
   'blog-article.html',
+  'privacy-policy.html',
+  'user-agreement.html',
 ];
 
 test('top ribbon orders Blogs before Support on every public page', () => {
@@ -152,7 +154,8 @@ test('public footers share a fitted logo and slogan block', () => {
   const footerPages = [
     'index.html', 'product.html', 'about.html', 'blogs.html', 'blogs-health.html',
     'blogs-science.html', 'blog-article.html', 'support.html', 'support-setup.html',
-    'support-shipping.html', 'support-returns.html', 'support-warranty.html'
+    'support-shipping.html', 'support-returns.html', 'support-warranty.html',
+    'privacy-policy.html', 'user-agreement.html'
   ];
 
   footerPages.forEach((file) => {
