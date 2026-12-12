@@ -79,6 +79,9 @@ test('localization and responsive styles preserve access to all sections', () =>
   assert.match(css, /@media \(max-width: 800px\)/);
   assert.match(css, /\.legal-mobile-nav\s*\{[^}]*display:\s*block/s);
   assert.match(css, /\.legal-locale\[hidden\]\s*\{[^}]*display:\s*none/s);
+  assert.match(css, /\.legal-article \.legal-section a\s*\{[^}]*color:\s*var\(--text\)[^}]*font-weight:\s*600/s);
+  assert.match(css, /\.legal-notice\s*\{[^}]*border-left:\s*3px solid var\(--text\)[^}]*background:\s*rgba\(255, 255, 255, 0\.025\)/s);
+  assert.match(css, /\.legal-header \.support-guide-kicker\s*\{[^}]*color:\s*var\(--text\)/s);
 });
 
 test('one canonical URL per policy supports an app content-only embed mode', () => {

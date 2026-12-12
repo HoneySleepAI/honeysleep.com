@@ -93,6 +93,10 @@
   max-width: 16ch;
 }
 
+.legal-header .support-guide-kicker {
+  color: var(--text);
+}
+
 .legal-header > p:last-of-type {
   max-width: var(--legal-measure);
 }
@@ -111,10 +115,10 @@
   max-width: var(--legal-measure);
   margin-top: 28px;
   padding: 20px 22px;
-  border: 1px solid var(--amber-dim);
-  border-left: 3px solid var(--amber);
+  border: 1px solid var(--line-hover);
+  border-left: 3px solid var(--text);
   border-radius: 4px;
-  background: rgba(240, 164, 92, 0.045);
+  background: rgba(255, 255, 255, 0.025);
   color: var(--text);
   font-size: 0.9rem;
   line-height: 1.7;
@@ -217,7 +221,10 @@
   font-weight: 600;
 }
 
-.legal-section a {
+.legal-article .legal-section a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration-color: var(--faint);
   overflow-wrap: anywhere;
 }
 
